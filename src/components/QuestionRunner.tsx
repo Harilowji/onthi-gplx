@@ -8,6 +8,7 @@ import {
   Clock,
   Keyboard,
   Lightbulb,
+  RotateCcw,
   Send,
   ShieldAlert,
   XCircle,
@@ -45,7 +46,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   headerExtra,
   emptyMessage = 'Không có câu hỏi nào phù hợp với bộ lọc hiện tại.',
 }) => {
-  const { settings, recordStudyAnswer, toggleBookmark } = useAppStore();
+  const { settings, recordStudyAnswer, clearStudyAnswer, toggleBookmark } = useAppStore();
   const { answers: studyAnswers, bookmarks, chapters } = useActiveBank();
 
   const [currentIndex, setCurrentIndex] = useState(() =>
@@ -143,6 +144,9 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
       } else if (e.key === 'b' || e.key === 'B') {
         e.preventDefault();
         toggleBookmark(currentQ.id);
+      } else if ((e.key === 'r' || e.key === 'R') && mode === 'study' && selectedOpt !== undefined) {
+        e.preventDefault();
+        clearStudyAnswer(currentQ.id);
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (mode === 'exam') {
@@ -209,19 +213,37 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => toggleBookmark(currentQ.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                isBookmarked
-                  ? 'bg-amber-400/20 border-amber-500/50 dark:border-amber-400/50 text-amber-700 dark:text-amber-300'
-                  : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
-              }`}
-              title="Đánh dấu câu hỏi (Phím B)"
-            >
-              <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 dark:fill-amber-300' : ''}`} />
-              {isBookmarked ? 'Đã đánh dấu' : 'Đánh dấu'}
-            </button>
+            <div className="flex items-center gap-2">
+              {mode === 'study' && selectedOpt !== undefined && (
+                <button
+                  type="button"
+                  data-testid="reload-question-btn"
+                  onClick={() => clearStudyAnswer(currentQ.id)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                    selectedOpt !== currentQ.correctIndex
+                      ? 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/50 text-amber-700 dark:text-amber-300'
+                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
+                  }`}
+                  title="Làm lại câu này để chọn lại đáp án (Phím R)"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Làm lại câu
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => toggleBookmark(currentQ.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  isBookmarked
+                    ? 'bg-amber-400/20 border-amber-500/50 dark:border-amber-400/50 text-amber-700 dark:text-amber-300'
+                    : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                }`}
+                title="Đánh dấu câu hỏi (Phím B)"
+              >
+                <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-500 dark:fill-amber-300' : ''}`} />
+                {isBookmarked ? 'Đã đánh dấu' : 'Đánh dấu'}
+              </button>
+            </div>
           </div>
 
           {/* Question Prompt */}
@@ -319,6 +341,21 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                   <span>{currentQ.tip}</span>
                 </div>
               )}
+              {mode === 'study' && selectedOpt !== undefined && selectedOpt !== currentQ.correctIndex && (
+                <div className="pt-2.5 border-t border-sky-200 dark:border-white/10 flex items-center justify-between gap-3">
+                  <span className="text-xs text-red-600 dark:text-red-300 font-medium">
+                    Bạn vừa chọn chưa đúng — bấm Làm lại để tự chọn lại đáp án đúng cho nhanh nhớ!
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => clearStudyAnswer(currentQ.id)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shrink-0"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    Làm lại ngay (R)
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -348,6 +385,12 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                 )}
                 <span>•</span>
                 <span>[B] Đánh dấu</span>
+                {mode === 'study' && (
+                  <>
+                    <span>•</span>
+                    <span>[R] Làm lại</span>
+                  </>
+                )}
               </div>
             )}
 

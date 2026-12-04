@@ -33,6 +33,7 @@ interface PersistedData {
 
 interface AppState extends PersistedData {
   recordStudyAnswer: (questionId: number, optionIndex: number, isCorrect: boolean) => void;
+  clearStudyAnswer: (questionId: number) => void;
   toggleBookmark: (questionId: number) => void;
   saveExamResult: (result: ExamResult) => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
@@ -108,6 +109,20 @@ export const useAppStore = create<AppState>()(
             answers: { ...state.answers, [questionId]: optionIndex },
             wrongCounts: nextWrongCounts,
           };
+        });
+      },
+
+      clearStudyAnswer: (questionId) => {
+        set((state) => {
+          const bank = getLicenseConfig(state.settings.licenseClass).bank;
+          if (bank === 'oto600') {
+            const nextAnswers = { ...(state.answers600 ?? {}) };
+            delete nextAnswers[questionId];
+            return { answers600: nextAnswers };
+          }
+          const nextAnswers = { ...state.answers };
+          delete nextAnswers[questionId];
+          return { answers: nextAnswers };
         });
       },
 
