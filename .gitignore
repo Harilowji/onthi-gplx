@@ -1,0 +1,9 @@
+node_modules
+dist
+.venv
+data/raw
+debug
+temp_apk
+*.bat
+prompt_*.md
+.DS_Store
