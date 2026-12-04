@@ -11,9 +11,7 @@ import {
 } from 'recharts';
 import { Award, CheckCircle2, Eye, ShieldAlert, TrendingUp, XCircle } from 'lucide-react';
 import type { ExamResult } from '../types';
-import { QUESTIONS } from '../data';
-import { CHAPTERS, EXAM_PASS_SCORE } from '../data/chapters';
-import { useAppStore } from '../store/useAppStore';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
 
 interface AnalyticsViewProps {
   onReviewExam: (result: ExamResult) => void;
@@ -24,23 +22,24 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   onReviewExam,
   onStartExam,
 }) => {
-  const { answers, examHistory, settings } = useAppStore();
+  const settings = useAppStore((s) => s.settings);
+  const { config, questions, chapters, answers, examHistory } = useActiveBank();
   const isDark = settings.theme !== 'light';
 
   const stats = useMemo(() => {
-    const critCorrect = QUESTIONS.filter(
+    const critCorrect = questions.filter(
       (q) => q.isCritical && answers[q.id] === q.correctIndex,
     ).length;
     const totalAnswered = Object.keys(answers).length;
-    const totalCorrect = QUESTIONS.filter((q) => answers[q.id] === q.correctIndex).length;
+    const totalCorrect = questions.filter((q) => answers[q.id] === q.correctIndex).length;
 
     const recent5 = examHistory.slice(0, 5);
     const recent5PassRate = recent5.length
       ? Math.round((recent5.filter((r) => r.passed).length / recent5.length) * 100)
       : 0;
 
-    const chapterStats = CHAPTERS.map((ch) => {
-      const qs = QUESTIONS.filter((q) => q.chapterId === ch.id);
+    const chapterStats = chapters.map((ch) => {
+      const qs = questions.filter((q) => q.chapterId === ch.id);
       const answered = qs.filter((q) => answers[q.id] !== undefined).length;
       const correct = qs.filter((q) => answers[q.id] === q.correctIndex).length;
       const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
@@ -71,7 +70,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       chapterStats,
       chartData,
     };
-  }, [answers, examHistory]);
+  }, [questions, chapters, answers, examHistory]);
 
   return (
     <div className="space-y-6">
@@ -102,15 +101,15 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
           </div>
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">
-              Làm chủ 20 câu điểm liệt
+              Làm chủ {config.criticalTotal} câu điểm liệt
             </div>
             <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              {stats.critCorrect} / 20 câu
+              {stats.critCorrect} / {config.criticalTotal} câu
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
-              {stats.critCorrect === 20
+              {stats.critCorrect === config.criticalTotal
                 ? 'Đã thuộc 100% câu điểm liệt!'
-                : 'Cần đạt 20/20 trước khi đi thi thật'}
+                : `Cần đạt ${config.criticalTotal}/${config.criticalTotal} trước khi đi thi thật`}
             </div>
           </div>
         </div>
@@ -121,12 +120,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
           </div>
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase">
-              Độ phủ 250 câu ôn tập
+              Độ phủ {questions.length} câu ôn tập
             </div>
             <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
-              {stats.totalCorrect} / 250 đúng
+              {stats.totalCorrect} / {questions.length} đúng
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Đã trả lời {stats.totalAnswered}/250 câu</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400">Đã trả lời {stats.totalAnswered}/{questions.length} câu</div>
           </div>
         </div>
       </div>
@@ -139,7 +138,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">Biểu đồ điểm thi thử</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Ngưỡng đạt Hạng A: từ {EXAM_PASS_SCORE}/25 câu trở lên (đường nét đứt)
+                Ngưỡng đạt {config.label}: từ {config.passScore}/{config.totalQuestions} câu trở lên (đường nét đứt)
               </p>
             </div>
             {examHistory.length === 0 && (
@@ -168,7 +167,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                     stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}
                   />
                   <XAxis dataKey="name" stroke={isDark ? '#94A3B8' : '#64748B'} fontSize={11} />
-                  <YAxis domain={[0, 25]} stroke={isDark ? '#94A3B8' : '#64748B'} fontSize={11} />
+                  <YAxis domain={[0, config.totalQuestions]} stroke={isDark ? '#94A3B8' : '#64748B'} fontSize={11} />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: isDark ? '#0F172A' : '#FFFFFF',
@@ -179,10 +178,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                     }}
                   />
                   <ReferenceLine
-                    y={EXAM_PASS_SCORE}
+                    y={config.passScore}
                     stroke="#22C55E"
                     strokeDasharray="5 5"
-                    label={{ value: 'Đạt 23/25', fill: '#22C55E', fontSize: 11, position: 'insideTopRight' }}
+                    label={{ value: `Đạt ${config.passScore}/${config.totalQuestions}`, fill: '#22C55E', fontSize: 11, position: 'insideTopRight' }}
                   />
                   <Area
                     type="monotone"
@@ -206,7 +205,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         {/* Chapter Accuracy Bars */}
         <div className="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">Tỷ lệ làm đúng theo 5 chương</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Tỷ lệ làm đúng theo {chapters.length} chương</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Giúp nhận biết ngay phần đang yếu (Quy tắc, Biển báo hay Sa hình)
             </p>

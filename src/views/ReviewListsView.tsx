@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertCircle, Bookmark, Flame, RefreshCw } from 'lucide-react';
-import { QUESTION_BY_ID, QUESTIONS } from '../data';
-import { useAppStore } from '../store/useAppStore';
+import { useActiveBank } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
 
 interface ReviewListsViewProps {
@@ -9,7 +8,7 @@ interface ReviewListsViewProps {
 }
 
 export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
-  const { answers, wrongCounts, bookmarks } = useAppStore();
+  const { questions, questionById, answers, wrongCounts, bookmarks } = useActiveBank();
 
   // Snapshot IDs for 'current-wrong' on mount/refresh so answering correctly doesn't yank the current card mid-view,
   // while the global store badge updates instantaneously!
@@ -17,10 +16,10 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
 
   const liveWrongIds = useMemo(
     () =>
-      QUESTIONS.filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex).map(
+      questions.filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex).map(
         (q) => q.id,
       ),
-    [answers],
+    [questions, answers],
   );
 
   const [snapshotWrongIds] = useState<number[]>(() => liveWrongIds);
@@ -32,17 +31,17 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
 
   const listQuestions = useMemo(() => {
     if (kind === 'current-wrong') {
-      return displayedWrongIds.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
+      return displayedWrongIds.map((id) => questionById[id]).filter(Boolean);
     }
     if (kind === 'frequent-wrong') {
       return Object.entries(wrongCounts)
         .filter(([, cnt]) => cnt > 0)
         .sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]))
-        .map(([id]) => QUESTION_BY_ID[Number(id)])
+        .map(([id]) => questionById[Number(id)])
         .filter(Boolean);
     }
-    return bookmarks.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
-  }, [kind, displayedWrongIds, wrongCounts, bookmarks]);
+    return bookmarks.map((id) => questionById[id]).filter(Boolean);
+  }, [kind, displayedWrongIds, wrongCounts, bookmarks, questionById]);
 
   const headerInfo = useMemo(() => {
     if (kind === 'current-wrong') {

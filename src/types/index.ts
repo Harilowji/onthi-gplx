@@ -1,7 +1,12 @@
+export type LicenseClass = 'A1' | 'A' | 'B1' | 'B' | 'C1' | 'C' | 'D1' | 'D2' | 'D';
+
+export type QuestionBankKey = 'moto250' | 'oto600';
+
 export interface Question {
   id: number;
-  chapterId: 1 | 2 | 3 | 4 | 5;
+  chapterId: 1 | 2 | 3 | 4 | 5 | 6;
   isCritical: boolean;
+  inHangA?: boolean;
   question: string;
   image?: string;
   imageAlt?: string;
@@ -25,6 +30,8 @@ export interface TrafficSign {
 export interface ExamResult {
   id: string;
   title: string;
+  licenseClass?: LicenseClass;
+  bank?: QuestionBankKey;
   mode: 'random' | 'fixed';
   examSetNumber?: number;
   dateISO: string;
@@ -50,6 +57,6 @@ export type AppView =
   | 'analytics';
 
 export interface StudyLaunchFilter {
-  chapterId?: 1 | 2 | 3 | 4 | 5 | 'all' | 'critical';
+  chapterId?: 1 | 2 | 3 | 4 | 5 | 6 | 'all' | 'critical';
   questionId?: number;
 }

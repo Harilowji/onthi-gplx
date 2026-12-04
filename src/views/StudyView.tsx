@@ -10,33 +10,32 @@ import {
   Search,
   ShieldAlert,
   Signpost,
+  Wrench,
   X,
   Zap,
 } from 'lucide-react';
-import type { StudyLaunchFilter } from '../types';
-import { QUESTIONS } from '../data';
-import { CHAPTERS } from '../data/chapters';
-import { useAppStore } from '../store/useAppStore';
+import type { Question, StudyLaunchFilter } from '../types';
+import { useActiveBank } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
 
 interface StudyViewProps {
   initialFilter?: StudyLaunchFilter;
 }
 
-type TopicScope = 'all' | 'critical' | 1 | 2 | 3 | 4 | 5;
+type TopicScope = 'all' | 'critical' | 1 | 2 | 3 | 4 | 5 | 6;
 type SubFilter = 'all' | 'unanswered' | 'wrong' | 'critical' | 'bookmarked' | 'with-image';
 
 interface TopicCardDef {
   scope: TopicScope;
   title: string;
   icon: React.ReactNode;
-  match: (q: (typeof QUESTIONS)[number]) => boolean;
+  match: (q: Question) => boolean;
 }
 
-const TOPICS: TopicCardDef[] = [
+const TOPICS_250: TopicCardDef[] = [
   {
     scope: 'critical',
-    title: 'Tổng hợp câu điểm liệt',
+    title: 'Tổng hợp câu điểm liệt (20 câu)',
     icon: <Zap className="w-6 h-6 text-sky-400" />,
     match: (q) => q.isCritical,
   },
@@ -72,8 +71,54 @@ const TOPICS: TopicCardDef[] = [
   },
 ];
 
+const TOPICS_600: TopicCardDef[] = [
+  {
+    scope: 'critical',
+    title: 'Tổng hợp câu điểm liệt (60 câu)',
+    icon: <Zap className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.isCritical,
+  },
+  {
+    scope: 1,
+    title: 'Quy định chung và quy tắc GTĐB',
+    icon: <FileCheck2 className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 1,
+  },
+  {
+    scope: 2,
+    title: 'Văn hóa, đạo đức, PCCC & cứu hộ',
+    icon: <Handshake className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 2,
+  },
+  {
+    scope: 3,
+    title: 'Kỹ thuật lái xe',
+    icon: <Gauge className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 3,
+  },
+  {
+    scope: 4,
+    title: 'Cấu tạo và sửa chữa',
+    icon: <Wrench className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 4,
+  },
+  {
+    scope: 5,
+    title: 'Báo hiệu đường bộ',
+    icon: <Signpost className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 5,
+  },
+  {
+    scope: 6,
+    title: 'Sa hình & xử lý tình huống',
+    icon: <Route className="w-6 h-6 text-sky-400" />,
+    match: (q) => q.chapterId === 6,
+  },
+];
+
 export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
-  const { answers, bookmarks } = useAppStore();
+  const { bank, config, questions, chapters, answers, bookmarks } = useActiveBank();
+  const TOPICS = bank === 'oto600' ? TOPICS_600 : TOPICS_250;
 
   const hasExplicitLaunch = Boolean(
     initialFilter?.chapterId !== undefined || initialFilter?.questionId !== undefined,
@@ -94,7 +139,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
 
   const topicStats = useMemo(() => {
     return TOPICS.map((t) => {
-      const qs = QUESTIONS.filter(t.match);
+      const qs = questions.filter(t.match);
       let correct = 0;
       let wrong = 0;
       for (const q of qs) {
@@ -116,11 +161,11 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
         wrongPct: total > 0 ? (wrong / total) * 100 : 0,
       };
     });
-  }, [answers]);
+  }, [TOPICS, questions, answers]);
 
   const filteredQuestions = useMemo(() => {
     const qLower = searchQuery.trim().toLowerCase();
-    return QUESTIONS.filter((q) => {
+    return questions.filter((q) => {
       if (scope === 'critical' && !q.isCritical) return false;
       if (typeof scope === 'number' && q.chapterId !== scope) return false;
 
@@ -141,7 +186,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
       }
       return true;
     });
-  }, [scope, subFilter, searchQuery, answers, bookmarks]);
+  }, [questions, scope, subFilter, searchQuery, answers, bookmarks]);
 
   const initialIndex = useMemo(() => {
     if (!initialFilter?.questionId) return 0;
@@ -156,10 +201,10 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
         <div className="glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-              Học theo chủ đề
+              Học theo chủ đề • {config.label}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-              Chọn 1 trong 6 chủ đề bên dưới để bắt đầu ôn luyện, hoặc mở toàn bộ 250 câu.
+              Chọn 1 trong {TOPICS.length} chủ đề bên dưới để bắt đầu ôn luyện, hoặc mở toàn bộ {questions.length} câu.
             </p>
           </div>
           <button
@@ -168,7 +213,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 dark:border-sky-400/40 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-bold transition"
           >
             <BookOpen className="w-4 h-4" />
-            Ôn toàn bộ 250 câu
+            Ôn toàn bộ {questions.length} câu
           </button>
         </div>
 
@@ -255,7 +300,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
                   : 'bg-slate-100 dark:bg-slate-900/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/5'
               }`}
             >
-              Tất cả (250)
+              Tất cả ({questions.length})
             </button>
             <button
               type="button"
@@ -267,9 +312,9 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
               }`}
             >
               <ShieldAlert className="w-3.5 h-3.5" />
-              20 Điểm liệt
+              {config.criticalTotal} Điểm liệt
             </button>
-            {CHAPTERS.map((ch) => (
+            {chapters.map((ch) => (
               <button
                 key={ch.id}
                 type="button"

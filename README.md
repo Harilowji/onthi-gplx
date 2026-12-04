@@ -1,19 +1,29 @@
-# Ôn Thi Lý Thuyết GPLX Hạng A (250 Câu Hỏi Mới Nhất 2025)
+# Ôn Thi Lý Thuyết GPLX Các Hạng (250 & 600 Câu CSGT 2025)
 
-🌐 **Live Demo Public (24/7):** [https://harilowji.github.io/onthi-gplx-hang-a/](https://harilowji.github.io/onthi-gplx-hang-a/)
+🌐 **Live Demo Public (24/7):** [https://harilowji.github.io/onthi-gplx/](https://harilowji.github.io/onthi-gplx/)
 
-Ứng dụng Web ôn thi sát hạch lý thuyết & thực hành Giấy phép lái xe **Hạng A** theo bộ **250 câu hỏi mới nhất** của Cục CSGT – Bộ Công an (**Công văn 2262/CSGT-P5** & **QĐ 2560/QĐ-C08-P5**, áp dụng từ 01/06/2025).
+Ứng dụng Web ôn thi sát hạch lý thuyết & thực hành Giấy phép lái xe **tất cả các hạng** (**A1, A, B1, B, C1, C, D1, D2, D / E**) theo bộ **250 câu (Mô tô)** và **600 câu (Ô tô)** mới nhất của Cục CSGT – Bộ Công an (**Công văn 2262/CSGT-P5** & **QĐ 2560/QĐ-C08-P5**, áp dụng từ 01/06/2025).
+
+## Hỗ trợ đầy đủ 9 hạng GPLX
+
+| Nhóm hạng | Bộ câu hỏi | Số câu / Thời gian thi | Điểm đạt |
+| :--- | :---: | :---: | :---: |
+| **A1** (Mô tô ≤ 125cc) | 250 câu (20 điểm liệt) | 25 câu / 19 phút | **21 / 25** |
+| **A, B1** (Mô tô > 125cc, 3 bánh) | 250 câu (20 điểm liệt) | 25 câu / 19 phút | **23 / 25** |
+| **B** (Ô tô ≤ 8 chỗ, tải ≤ 3,5T) | 600 câu (60 điểm liệt) | 30 câu / 20 phút | **27 / 30** |
+| **C1** (Tải 3,5T – 7,5T) | 600 câu (60 điểm liệt) | 35 câu / 22 phút | **32 / 35** |
+| **C** (Tải > 7,5T) | 600 câu (60 điểm liệt) | 40 câu / 24 phút | **36 / 40** |
+| **D1, D2, D / E** (Chở người & kéo rơ-moóc) | 600 câu (60 điểm liệt) | 45 câu / 26 phút | **41 / 45** |
 
 ## Tính năng nổi bật
 
-- **Trang chủ (Dashboard):** Theo dõi tiến độ `X / 250 câu`, `20 câu điểm liệt`, số câu đang sai và phím tắt nhanh.
-- **Học tập theo chủ đề:** Lọc theo 250 câu, 20 câu điểm liệt, 5 chương (`100 / 10 / 15 / 90 / 35`), lọc câu có hình ảnh và tìm kiếm nhanh.
-- **Thi thử Hạng A (25 câu / 19 phút):** Chuẩn ngưỡng đạt `>= 23/25` và không sai câu điểm liệt; gồm **Đề ngẫu nhiên** chuẩn ma trận CSGT và **14 Bộ đề cố định**.
+- **Chọn hạng GPLX tức thì:** Chuyển đổi giữa **A1, A, B1, B, C1, C, D1, D2, D** ngay trên Trang chủ; tự động lưu riêng tiến độ ôn tập cho bộ 250 câu & 600 câu.
+- **Học tập theo chủ đề:** Lọc theo toàn bộ 250/600 câu, 20/60 câu điểm liệt, từng chương, câu có hình ảnh và tìm kiếm nhanh.
+- **Thi thử chuẩn CSGT:** Đề ngẫu nhiên chuẩn ma trận & 14–20 bộ đề cố định cho từng hạng, chấm điểm liệt tự động.
 - **Hay sai / Đang sai / Đánh dấu:** Tự động cập nhật, gỡ khỏi `Đang sai` khi trả lời đúng lại, xếp hạng theo số lần sai.
 - **Thư viện Biển báo (QCVN 41:2024):** 95 biển báo & vạch kẻ đường chia 6 nhóm (`P, W, R, I, S, V`), xem chi tiết & nhảy tới câu hỏi liên quan.
-- **Tổng hợp kiến thức:** Mốc số phải nhớ, quy tắc sa hình 5 bước, 20 câu điểm liệt, cặp biển báo dễ nhầm lẫn & thanh chỉnh cỡ chữ.
-- **Thực hành Sa hình Hạng A (>125cc):** Sơ đồ kỹ thuật 4 bài thi liên hoàn (Hình số 8, Vạch thẳng, Ziczac, Gồ ghề) & bảng trừ điểm.
-- **Kết quả & Thống kê:** Chỉ số sẵn sàng thi, biểu đồ điểm Recharts, tỷ lệ đúng theo 5 chương và xem lại lịch sử thi thử.
+- **Tổng hợp kiến thức & Thực hành Sa hình:** Mốc số phải nhớ, sa hình 5 bước, 4 bài thi thực hành mô tô & bảng trừ điểm.
+- **Kết quả & Thống kê:** Chỉ số sẵn sàng thi, biểu đồ điểm Recharts, tỷ lệ đúng theo từng chương và xem lại lịch sử thi thử.
 - **Giao diện Sáng / Tối (Light & Dark Mode):** Chuyển đổi tức thì và lưu tự động trong `localStorage`.
 
 ## Phím tắt toàn cục
@@ -27,24 +37,13 @@
 ## Cài đặt & Chạy Local (Windows PowerShell)
 
 ```powershell
-cd "D:\thi bằng lái xe"
+cd "D:\Project\01_My_GitHub_Repos\onthi-gplx"
 npm install
 npm run dev
 ```
 
-Sau khi chạy, mở trình duyệt truy cập địa chỉ hiển thị trên terminal (mặc định `http://127.0.0.1:5173/`).
-
 Để build bản sản xuất (`dist/`):
 
 ```powershell
-cd "D:\thi bằng lái xe"
 npm run build
 ```
-
-## Cấu trúc dự án
-
-- `src/`: Mã nguồn React + TypeScript + Tailwind CSS + Zustand.
-- `src/data/`: `questions.json` (250 câu hỏi + 20 câu điểm liệt + giải thích & mẹo nhớ), `signs.json` (95 biển báo & vạch kẻ QCVN 41:2024).
-- `public/images/`: 127 hình ảnh minh họa câu hỏi (`questions/q_{id}.png`) và 95 hình ảnh biển báo/vạch kẻ đường (`signs/`).
-- `scripts/`: Pipeline Python trích xuất & kiểm định dữ liệu (`download_data.py`, `inspect_pdf.py`, `extract_questions.py`, `extract_signs.py`, `verify_data.py`).
-- `.github/workflows/deploy.yml`: Tự động build & deploy lên GitHub Pages mỗi khi push nhánh `main`.

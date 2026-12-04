@@ -13,9 +13,8 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { AppView, StudyLaunchFilter } from '../types';
-import { QUESTIONS } from '../data';
-import { CHAPTERS } from '../data/chapters';
-import { useAppStore } from '../store/useAppStore';
+import { LICENSE_LIST } from '../data/chapters';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 
 interface DashboardViewProps {
@@ -27,14 +26,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onNavigate,
   onOpenSettings,
 }) => {
-  const { answers, wrongCounts, bookmarks, examHistory } = useAppStore();
+  const updateSettings = useAppStore((s) => s.updateSettings);
+  const { licenseClass, config, questions, chapters, answers, wrongCounts, bookmarks, examHistory } =
+    useActiveBank();
 
   const stats = useMemo(() => {
     let correct = 0;
     let wrong = 0;
     let critDone = 0;
 
-    for (const q of QUESTIONS) {
+    for (const q of questions) {
       const ans = answers[q.id];
       if (ans !== undefined) {
         if (ans === q.correctIndex) {
@@ -46,12 +47,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       }
     }
     const answered = correct + wrong;
-    const remaining = QUESTIONS.length - answered;
-    const pct = Math.round((answered / QUESTIONS.length) * 100);
+    const remaining = questions.length - answered;
+    const pct = questions.length > 0 ? Math.round((answered / questions.length) * 100) : 0;
     const frequentWrongCount = Object.values(wrongCounts).filter((c) => c > 0).length;
 
     return { correct, wrong, remaining, answered, pct, critDone, frequentWrongCount };
-  }, [answers, wrongCounts]);
+  }, [questions, answers, wrongCounts]);
 
   const latestExam = examHistory[0];
 
@@ -74,14 +75,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  250 câu hỏi Ôn thi lý thuyết GPLX
+                  {questions.length} câu hỏi Ôn thi lý thuyết GPLX
                 </h1>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F5C451] text-slate-950 font-extrabold text-xs tracking-wide shadow">
-                  HẠNG A
+                  {config.label.toUpperCase()}
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                Bộ đề mới nhất của Cục CSGT – Bộ Công an (Công văn 2262 &amp; QĐ 2560, áp dụng từ 01/06/2025)
+                {config.vehicleDesc} • Bộ đề Cục CSGT (Công văn 2262 &amp; QĐ 2560, từ 01/06/2025)
               </p>
             </div>
           </div>
@@ -108,6 +109,37 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </header>
 
+        {/* LICENSE CLASS SELECTOR */}
+        <section className="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+              Chọn hạng GPLX:
+            </span>
+            {LICENSE_LIST.map((item) => {
+              const active = item.code === licenseClass;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  data-testid={`license-${item.code}`}
+                  onClick={() => updateSettings({ licenseClass: item.code })}
+                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition border ${
+                    active
+                      ? 'bg-[#F5C451] text-slate-950 border-amber-400 shadow-sm'
+                      : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10'
+                  }`}
+                >
+                  {item.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            Thi: <strong className="text-slate-800 dark:text-slate-200">{config.totalQuestions} câu / {Math.round(config.durationSec / 60)}p</strong> • Đạt{' '}
+            <strong className="text-emerald-600 dark:text-emerald-400">{config.passScore}/{config.totalQuestions}</strong>
+          </span>
+        </section>
+
         {/* PROGRESS CARD */}
         <section className="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -120,7 +152,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   {stats.answered}
                   <span className="text-base font-semibold text-slate-500 dark:text-slate-400">
                     {' '}
-                    / 250 câu
+                    / {questions.length} câu
                   </span>
                 </span>
                 <span className="text-sm font-bold text-sky-600 dark:text-sky-400">
@@ -135,7 +167,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-red-700 dark:text-red-300 text-xs sm:text-sm font-bold transition"
             >
               <ShieldAlert className="w-4 h-4" />
-              Điểm liệt: {stats.critDone}/20 câu đạt
+              Điểm liệt: {stats.critDone}/{config.criticalTotal} câu đạt
             </button>
           </div>
 
@@ -192,7 +224,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div>
                 <div className="text-lg font-bold text-slate-900 dark:text-white">Học tập</div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Ôn 250 câu theo 6 chủ đề &amp; 20 câu điểm liệt
+                  Ôn {questions.length} câu theo {chapters.length} chương &amp; {config.criticalTotal} câu điểm liệt
                 </p>
               </div>
             </button>
@@ -234,12 +266,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           : 'bg-red-500/20 text-red-700 dark:text-red-300'
                       }`}
                     >
-                      {latestExam.passed ? 'ĐẠT' : 'TRƯỢT'} {latestExam.correctCount}/25
+                      {latestExam.passed ? 'ĐẠT' : 'TRƯỢT'} {latestExam.correctCount}/{latestExam.totalCount}
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Đề ngẫu nhiên &amp; 14 bộ đề cố định (25 câu / 19 phút)
+                  Đề ngẫu nhiên &amp; {config.fixedSetCount} bộ đề cố định ({config.totalQuestions} câu / {Math.round(config.durationSec / 60)} phút)
                 </p>
               </div>
             </button>
@@ -389,15 +421,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <section className="glass-card rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              Ôn nhanh theo 5 chương chuẩn
+              Ôn nhanh theo {chapters.length} chương chuẩn
             </h2>
             <span className="text-xs text-slate-500 dark:text-slate-400">
               Nhấn để mở đúng chương
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            {CHAPTERS.map((ch) => {
-              const chQs = QUESTIONS.filter((q) => q.chapterId === ch.id);
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${chapters.length === 6 ? 'lg:grid-cols-6' : 'lg:grid-cols-5'} gap-2.5`}>
+            {chapters.map((ch) => {
+              const chQs = questions.filter((q) => q.chapterId === ch.id);
               const chCorrect = chQs.filter((q) => answers[q.id] === q.correctIndex).length;
               return (
                 <button

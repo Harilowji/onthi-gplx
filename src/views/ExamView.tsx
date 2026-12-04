@@ -11,14 +11,11 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { ExamResult, Question } from '../types';
-import { QUESTION_BY_ID, QUESTIONS } from '../data';
 import {
   buildFixedExamSets,
   buildRandomExamQuestionIds,
-  EXAM_DURATION_SEC,
-  EXAM_PASS_SCORE,
 } from '../data/chapters';
-import { useAppStore } from '../store/useAppStore';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
 
 interface ExamViewProps {
@@ -32,16 +29,20 @@ export const ExamView: React.FC<ExamViewProps> = ({
   externalReviewResult,
   onClearExternalReview,
 }) => {
-  const { examHistory, saveExamResult } = useAppStore();
-  const fixedSets = useMemo(() => buildFixedExamSets(QUESTIONS), []);
+  const saveExamResult = useAppStore((s) => s.saveExamResult);
+  const { licenseClass, config, bank, questions, questionById, examHistory } = useActiveBank();
+  const fixedSets = useMemo(
+    () => buildFixedExamSets(questions, licenseClass),
+    [questions, licenseClass],
+  );
 
   const [stage, setStage] = useState<ExamStage>(externalReviewResult ? 'result' : 'hub');
   const [activeMode, setActiveMode] = useState<'random' | 'fixed'>('random');
   const [activeSetNumber, setActiveSetNumber] = useState<number | undefined>(undefined);
-  const [activeTitle, setActiveTitle] = useState('Đề ngẫu nhiên chuẩn CSGT');
+  const [activeTitle, setActiveTitle] = useState(`Đề ngẫu nhiên • ${config.label}`);
   const [questionIds, setQuestionIds] = useState<number[]>([]);
   const [examAnswers, setExamAnswers] = useState<Record<number, number>>({});
-  const [remainingSec, setRemainingSec] = useState(EXAM_DURATION_SEC);
+  const [remainingSec, setRemainingSec] = useState(config.durationSec);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [currentResult, setCurrentResult] = useState<ExamResult | null>(
     externalReviewResult ?? null,
@@ -59,13 +60,13 @@ export const ExamView: React.FC<ExamViewProps> = ({
   }, [externalReviewResult]);
 
   const activeQuestions = useMemo(
-    () => questionIds.map((id) => QUESTION_BY_ID[id]).filter(Boolean),
-    [questionIds],
+    () => questionIds.map((id) => questionById[id]).filter(Boolean),
+    [questionIds, questionById],
   );
 
   const finalizeExam = useCallback(() => {
     setShowSubmitModal(false);
-    const qs = questionIds.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
+    const qs = questionIds.map((id) => questionById[id]).filter(Boolean);
     let correctCount = 0;
     let failedCritical = false;
 
@@ -79,14 +80,16 @@ export const ExamView: React.FC<ExamViewProps> = ({
       }
     }
 
-    const passed = correctCount >= EXAM_PASS_SCORE && !failedCritical;
+    const passed = correctCount >= config.passScore && !failedCritical;
     const result: ExamResult = {
       id: `exam-${Date.now()}`,
       title: activeTitle,
+      licenseClass,
+      bank,
       mode: activeMode,
       examSetNumber: activeSetNumber,
       dateISO: new Date().toISOString(),
-      durationUsedSec: EXAM_DURATION_SEC - remainingSec,
+      durationUsedSec: config.durationSec - remainingSec,
       questionIds,
       answers: examAnswers,
       correctCount,
@@ -101,8 +104,12 @@ export const ExamView: React.FC<ExamViewProps> = ({
     setStage('result');
   }, [
     questionIds,
+    questionById,
     examAnswers,
     activeTitle,
+    licenseClass,
+    bank,
+    config,
     activeMode,
     activeSetNumber,
     remainingSec,
@@ -126,16 +133,16 @@ export const ExamView: React.FC<ExamViewProps> = ({
     onClearExternalReview?.();
     const ids =
       mode === 'random'
-        ? buildRandomExamQuestionIds(QUESTIONS)
+        ? buildRandomExamQuestionIds(questions, licenseClass)
         : fixedSets[(setNum ?? 1) - 1];
     setActiveMode(mode);
     setActiveSetNumber(setNum);
     setActiveTitle(
-      mode === 'random' ? 'Đề ngẫu nhiên chuẩn CSGT' : `Bộ đề cố định số ${setNum}`,
+      mode === 'random' ? `Đề ngẫu nhiên • ${config.label}` : `${config.label} • Đề số ${setNum}`,
     );
     setQuestionIds(ids);
     setExamAnswers({});
-    setRemainingSec(EXAM_DURATION_SEC);
+    setRemainingSec(config.durationSec);
     setShowSubmitModal(false);
     setCurrentResult(null);
     setStage('active');
@@ -165,7 +172,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           <div className="flex items-center gap-2.5">
             <ClipboardCheck className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
             <span className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">{activeTitle}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">• Đạt từ 23/25 và không sai câu điểm liệt</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">• Đạt từ {config.passScore}/{config.totalQuestions} và không sai câu điểm liệt</span>
           </div>
           <button
             type="button"
@@ -203,7 +210,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {unanswered > 0
                   ? `Bạn vẫn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
-                  : 'Bạn đã trả lời đầy đủ 25/25 câu hỏi. Nhấn Nộp bài để chấm điểm ngay.'}
+                  : `Bạn đã trả lời đầy đủ ${activeQuestions.length}/${activeQuestions.length} câu hỏi. Nhấn Nộp bài để chấm điểm ngay.`}
               </p>
               <div className="flex items-center justify-end gap-2.5 pt-2">
                 <button
@@ -230,7 +237,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
   if (stage === 'result' && currentResult) {
     const resultQs: Question[] = currentResult.questionIds
-      .map((id) => QUESTION_BY_ID[id])
+      .map((id) => questionById[id])
       .filter(Boolean);
     const reviewQuestions = onlyShowWrong
       ? resultQs.filter((q) => currentResult.answers[q.id] !== q.correctIndex)
@@ -286,7 +293,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                       : 'KHÔNG ĐẠT'}
                 </h2>
                 <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">
-                  Đúng <strong className="text-slate-900 dark:text-white">{currentResult.correctCount}/25</strong> câu
+                  Đúng <strong className="text-slate-900 dark:text-white">{currentResult.correctCount}/{currentResult.totalCount}</strong> câu
                   {' • '}Thời gian làm bài:{' '}
                   <strong className="text-slate-900 dark:text-white">
                     {minsUsed} phút {secsUsed} giây
@@ -333,7 +340,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
               </span>
               <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-300 font-semibold">
                 <XCircle className="w-4 h-4" />
-                Sai / Chưa làm: {25 - currentResult.correctCount}
+                Sai / Chưa làm: {currentResult.totalCount - currentResult.correctCount}
               </span>
               {currentResult.failedCritical && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 text-red-700 dark:text-red-200 font-bold text-xs">
@@ -350,7 +357,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                 onChange={(e) => setOnlyShowWrong(e.target.checked)}
                 className="accent-red-500 w-4 h-4"
               />
-              Chỉ xem câu sai ({25 - currentResult.correctCount})
+              Chỉ xem câu sai ({currentResult.totalCount - currentResult.correctCount})
             </label>
           </div>
         </div>
@@ -359,7 +366,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           questions={reviewQuestions}
           mode="review"
           examAnswers={currentResult.answers}
-          emptyMessage="Chúc mừng! Bạn đã làm đúng toàn bộ 25/25 câu trong bài thi này."
+          emptyMessage={`Chúc mừng! Bạn đã làm đúng toàn bộ ${currentResult.totalCount}/${currentResult.totalCount} câu trong bài thi này.`}
         />
       </div>
     );
@@ -371,9 +378,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
       {/* Header matching 475.jpg */}
       <div className="flex items-center justify-between gap-3 px-1">
         <div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Thi thử • Hạng A</h2>
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Thi thử • {config.label}</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            25 câu / 19 phút • Đạt từ 23/25 trở lên và không sai câu điểm liệt
+            {config.totalQuestions} câu / {Math.round(config.durationSec / 60)} phút • Đạt từ {config.passScore}/{config.totalQuestions} trở lên và không sai câu điểm liệt
           </p>
         </div>
 
@@ -434,15 +441,15 @@ export const ExamView: React.FC<ExamViewProps> = ({
               </span>
               {!prev ? (
                 <span className="text-xs sm:text-sm font-semibold text-slate-400 tabular-nums">
-                  -- / 25
+                  -- / {config.totalQuestions}
                 </span>
               ) : prev.passed ? (
                 <span className="text-xs sm:text-sm font-extrabold text-[#22C55E] tabular-nums">
-                  {prev.correctCount} / 25
+                  {prev.correctCount} / {prev.totalCount}
                 </span>
               ) : (
                 <span className="text-xs sm:text-sm font-extrabold text-[#EF4444] tabular-nums">
-                  {prev.correctCount} / 25{prev.failedCritical ? ' (Liệt)' : ''}
+                  {prev.correctCount} / {prev.totalCount}{prev.failedCritical ? ' (Liệt)' : ''}
                 </span>
               )}
             </button>

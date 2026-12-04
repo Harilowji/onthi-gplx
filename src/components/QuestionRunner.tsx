@@ -13,8 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { Question } from '../types';
-import { CHAPTERS } from '../data/chapters';
-import { useAppStore } from '../store/useAppStore';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { QuestionImageFrame } from './QuestionImageFrame';
 
 export type RunnerMode = 'study' | 'exam' | 'review';
@@ -46,13 +45,8 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   headerExtra,
   emptyMessage = 'Không có câu hỏi nào phù hợp với bộ lọc hiện tại.',
 }) => {
-  const {
-    answers: studyAnswers,
-    bookmarks,
-    settings,
-    recordStudyAnswer,
-    toggleBookmark,
-  } = useAppStore();
+  const { settings, recordStudyAnswer, toggleBookmark } = useAppStore();
+  const { answers: studyAnswers, bookmarks, chapters } = useActiveBank();
 
   const [currentIndex, setCurrentIndex] = useState(() =>
     Math.min(Math.max(0, initialIndex), Math.max(0, questions.length - 1)),
@@ -94,8 +88,8 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   const isBookmarked = currentQ ? bookmarks.includes(currentQ.id) : false;
 
   const chapterMeta = useMemo(
-    () => (currentQ ? CHAPTERS.find((c) => c.id === currentQ.chapterId) : undefined),
-    [currentQ],
+    () => (currentQ ? chapters.find((c) => c.id === currentQ.chapterId) : undefined),
+    [currentQ, chapters],
   );
 
   const handleChooseOption = (optIdx: number) => {
