@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, BarChart3, Settings } from 'lucide-react';
 import type { AppView } from '../types';
+import { useActiveBank } from '../store/useAppStore';
 import { ThemeToggleButton } from './ThemeToggleButton';
 
 interface TopNavProps {
@@ -27,6 +28,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   onNavigate,
   onOpenSettings,
 }) => {
+  const { config } = useActiveBank();
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -44,8 +46,8 @@ export const TopNav: React.FC<TopNavProps> = ({
               <h1 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
                 {title}
               </h1>
-              <span className="hidden sm:inline-flex px-2 py-0.5 rounded bg-[#F5C451] text-slate-950 font-extrabold text-[10px] tracking-wide">
-                HẠNG A
+              <span className="hidden sm:inline-flex px-2 py-0.5 rounded bg-[#F5C451] text-slate-950 font-extrabold text-[10px] tracking-wide shrink-0">
+                {config.label.toUpperCase()}
               </span>
             </div>
             {subtitle && (

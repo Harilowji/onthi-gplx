@@ -23,8 +23,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   onStartExam,
 }) => {
   const settings = useAppStore((s) => s.settings);
-  const { config, questions, chapters, answers, examHistory } = useActiveBank();
+  const { licenseClass, config, questions, chapters, answers, examHistory } = useActiveBank();
   const isDark = settings.theme !== 'light';
+
+  const classExamHistory = useMemo(
+    () => examHistory.filter((r) => (r.licenseClass ?? 'A') === licenseClass),
+    [examHistory, licenseClass],
+  );
 
   const stats = useMemo(() => {
     const critCorrect = questions.filter(
@@ -33,7 +38,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
     const totalAnswered = Object.keys(answers).length;
     const totalCorrect = questions.filter((q) => answers[q.id] === q.correctIndex).length;
 
-    const recent5 = examHistory.slice(0, 5);
+    const recent5 = classExamHistory.slice(0, 5);
     const recent5PassRate = recent5.length
       ? Math.round((recent5.filter((r) => r.passed).length / recent5.length) * 100)
       : 0;
@@ -52,7 +57,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       };
     });
 
-    const chartData = [...examHistory]
+    const chartData = [...classExamHistory]
       .slice(0, 15)
       .reverse()
       .map((r, i) => ({
@@ -70,7 +75,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
       chapterStats,
       chartData,
     };
-  }, [questions, chapters, answers, examHistory]);
+  }, [questions, chapters, answers, classExamHistory]);
 
   return (
     <div className="space-y-6">

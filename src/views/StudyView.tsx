@@ -129,11 +129,40 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
   const [scope, setScope] = useState<TopicScope>(initialFilter?.chapterId ?? 'all');
   const [subFilter, setSubFilter] = useState<SubFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [snapshotIds, setSnapshotIds] = useState<Set<number> | null>(null);
+
+  const computeSnapshot = (nextSub: SubFilter): Set<number> | null => {
+    if (nextSub === 'unanswered') {
+      return new Set(questions.filter((q) => answers[q.id] === undefined).map((q) => q.id));
+    }
+    if (nextSub === 'wrong') {
+      return new Set(
+        questions
+          .filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex)
+          .map((q) => q.id),
+      );
+    }
+    if (nextSub === 'bookmarked') {
+      return new Set(bookmarks);
+    }
+    return null;
+  };
+
+  const selectScope = (nextScope: TopicScope) => {
+    setScope(nextScope);
+    setSnapshotIds(computeSnapshot(subFilter));
+  };
+
+  const selectSubFilter = (nextSub: SubFilter) => {
+    setSubFilter(nextSub);
+    setSnapshotIds(computeSnapshot(nextSub));
+  };
 
   const openTopic = (nextScope: TopicScope) => {
     setScope(nextScope);
     setSubFilter('all');
     setSearchQuery('');
+    setSnapshotIds(null);
     setViewMode('runner');
   };
 
@@ -169,15 +198,10 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
       if (scope === 'critical' && !q.isCritical) return false;
       if (typeof scope === 'number' && q.chapterId !== scope) return false;
 
-      if (subFilter === 'unanswered' && answers[q.id] !== undefined) return false;
-      if (
-        subFilter === 'wrong' &&
-        (answers[q.id] === undefined || answers[q.id] === q.correctIndex)
-      ) {
-        return false;
+      if (subFilter === 'unanswered' || subFilter === 'wrong' || subFilter === 'bookmarked') {
+        if (snapshotIds && !snapshotIds.has(q.id)) return false;
       }
       if (subFilter === 'critical' && !q.isCritical) return false;
-      if (subFilter === 'bookmarked' && !bookmarks.includes(q.id)) return false;
       if (subFilter === 'with-image' && !q.image) return false;
 
       if (qLower) {
@@ -186,7 +210,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
       }
       return true;
     });
-  }, [questions, scope, subFilter, searchQuery, answers, bookmarks]);
+  }, [questions, scope, subFilter, searchQuery, snapshotIds]);
 
   const initialIndex = useMemo(() => {
     if (!initialFilter?.questionId) return 0;
@@ -293,7 +317,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
 
             <button
               type="button"
-              onClick={() => setScope('all')}
+              onClick={() => selectScope('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                 scope === 'all'
                   ? 'bg-sky-500/20 border-sky-500/50 dark:border-sky-400/50 text-sky-700 dark:text-sky-300'
@@ -304,7 +328,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
             </button>
             <button
               type="button"
-              onClick={() => setScope('critical')}
+              onClick={() => selectScope('critical')}
               className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                 scope === 'critical'
                   ? 'bg-red-500/25 border-red-500 dark:border-red-400 text-red-800 dark:text-red-200 shadow-sm shadow-red-500/20'
@@ -318,7 +342,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
               <button
                 key={ch.id}
                 type="button"
-                onClick={() => setScope(ch.id)}
+                onClick={() => selectScope(ch.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
                   scope === ch.id
                     ? 'bg-sky-500/20 border-sky-500/50 dark:border-sky-400/50 text-sky-700 dark:text-sky-300'
@@ -369,7 +393,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
             <button
               key={key}
               type="button"
-              onClick={() => setSubFilter(key)}
+              onClick={() => selectSubFilter(key)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                 subFilter === key
                   ? 'bg-slate-200 dark:bg-white/15 text-slate-900 dark:text-white border border-slate-300 dark:border-white/25'
@@ -381,7 +405,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
           ))}
           <button
             type="button"
-            onClick={() => setSubFilter(subFilter === 'with-image' ? 'all' : 'with-image')}
+            onClick={() => selectSubFilter(subFilter === 'with-image' ? 'all' : 'with-image')}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
               subFilter === 'with-image'
                 ? 'bg-amber-400/20 border-amber-500/50 dark:border-amber-400/50 text-amber-800 dark:text-amber-200'

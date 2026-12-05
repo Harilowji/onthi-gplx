@@ -7,7 +7,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { StudyLaunchFilter } from '../types';
-import { useAppStore } from '../store/useAppStore';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { resolveAssetUrl } from '../utils/assets';
 
 interface CheatSheetViewProps {
@@ -156,7 +156,9 @@ function formatScaleLabel(scale: number): string {
 }
 
 export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy }) => {
-  const { settings, updateSettings } = useAppStore();
+  const settings = useAppStore((s) => s.settings);
+  const updateSettings = useAppStore((s) => s.updateSettings);
+  const { bank, config, questions } = useActiveBank();
   const fontScale = settings.cheatSheetFontScale ?? 100;
 
   const setFontScale = (next: number) => {
@@ -169,7 +171,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
       {/* Main Coral Header matching 476.jpg */}
       <div className="space-y-2 px-1">
         <h2 className="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-rose-500 dark:text-[#F4A29E]">
-          GHI NHỚ NHANH 250 CÂU MÔ TÔ
+          GHI NHỚ NHANH {questions.length} CÂU ({config.label.toUpperCase()})
         </h2>
         <div className="flex items-center gap-2 text-base sm:text-lg font-bold text-sky-600 dark:text-[#60A5FA]">
           <span aria-hidden="true">🎯</span>
@@ -254,7 +256,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="w-5 h-5 text-red-500 dark:text-red-400 shrink-0" />
             <h3 className="text-[1.05em] font-bold text-slate-900 dark:text-white">
-              Mẹo nhận diện nhanh 20 câu điểm liệt (14–21, 23, 39–40, 43–44, 49–51, 54, 56–58)
+              Mẹo nhận diện nhanh {config.criticalTotal} câu điểm liệt ({bank === 'oto600' ? 'bộ 600 câu' : '14–21, 23, 39–40, 43–44, 49–51, 54, 56–58'})
             </h3>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[0.9em] text-slate-700 dark:text-slate-200">
@@ -279,7 +281,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white font-bold text-xs sm:text-sm transition"
           >
             <ShieldAlert className="w-4 h-4" />
-            Mở ôn ngay 20 câu điểm liệt
+            Mở ôn ngay {config.criticalTotal} câu điểm liệt
           </button>
         </section>
 

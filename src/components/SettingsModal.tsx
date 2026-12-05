@@ -24,8 +24,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     const dateStr = new Date().toISOString().slice(0, 10);
+    const clsSlug = (settings.licenseClass ?? 'A').toLowerCase();
     a.href = url;
-    a.download = `tien-do-gplx-hang-a-${dateStr}.json`;
+    a.download = `tien-do-gplx-${clsSlug}-${dateStr}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setStatusMsg({ ok: true, text: 'Đã xuất file JSON sao lưu tiến độ thành công.' });

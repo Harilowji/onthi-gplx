@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import type { SignGroup, StudyLaunchFilter, TrafficSign } from '../types';
-import { SIGNS } from '../data';
+import { QUESTION_BY_ID_250, QUESTIONS_600, SIGNS } from '../data';
+import { useActiveBank } from '../store/useAppStore';
 import { resolveAssetUrl } from '../utils/assets';
 
 interface SignsLibraryViewProps {
@@ -28,9 +29,25 @@ const GROUP_BADGE: Record<SignGroup, string> = {
 };
 
 export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQuestion }) => {
+  const { bank, questions } = useActiveBank();
   const [group, setGroup] = useState<'ALL' | SignGroup>('ALL');
   const [query, setQuery] = useState('');
   const [selectedSign, setSelectedSign] = useState<TrafficSign | null>(null);
+
+  const resolvedRelatedIds = useMemo(() => {
+    if (!selectedSign) return [];
+    if (bank !== 'oto600') return selectedSign.relatedQuestionIds;
+    const norm = (s: string) => s.toLowerCase().replace(/[\s.,;:!?]+/g, ' ').trim();
+    const mapped: number[] = [];
+    for (const oldId of selectedSign.relatedQuestionIds) {
+      const oldQ = QUESTION_BY_ID_250[oldId];
+      if (!oldQ) continue;
+      const target = norm(oldQ.question);
+      const match = QUESTIONS_600.find((q) => norm(q.question) === target);
+      if (match && !mapped.includes(match.id)) mapped.push(match.id);
+    }
+    return mapped;
+  }, [selectedSign, bank]);
 
   const countsByGroup = useMemo(() => {
     const counts: Record<string, number> = { ALL: SIGNS.length };
@@ -191,13 +208,13 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
               {selectedSign.description}
             </p>
 
-            {selectedSign.relatedQuestionIds.length > 0 && (
+            {resolvedRelatedIds.length > 0 && (
               <div className="pt-3 border-t border-slate-200 dark:border-white/10 space-y-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Câu hỏi liên quan trong bộ 250 câu
+                  Câu hỏi liên quan trong bộ {questions.length} câu
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {selectedSign.relatedQuestionIds.map((qid) => (
+                  {resolvedRelatedIds.map((qid) => (
                     <button
                       key={qid}
                       type="button"

@@ -174,7 +174,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
 
   if (questions.length === 0 || !currentQ) {
     return (
-      <div className="glass-card rounded-2xl p-10 text-center text-slate-300">
+      <div className="glass-card rounded-2xl p-10 text-center text-slate-600 dark:text-slate-300">
         <p className="text-base font-medium">{emptyMessage}</p>
       </div>
     );

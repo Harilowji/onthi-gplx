@@ -148,20 +148,25 @@ export const ExamView: React.FC<ExamViewProps> = ({
     setStage('active');
   };
 
-  // Latest result per fixed exam set (1..14)
+  // Latest result per fixed exam set for current licenseClass
+  const classExamHistory = useMemo(
+    () => examHistory.filter((r) => (r.licenseClass ?? 'A') === licenseClass),
+    [examHistory, licenseClass],
+  );
+
   const latestBySet = useMemo(() => {
     const map: Record<number, ExamResult> = {};
-    for (const r of examHistory) {
+    for (const r of classExamHistory) {
       if (r.mode === 'fixed' && r.examSetNumber && !map[r.examSetNumber]) {
         map[r.examSetNumber] = r;
       }
     }
     return map;
-  }, [examHistory]);
+  }, [classExamHistory]);
 
   const randomPassedCount = useMemo(
-    () => examHistory.filter((r) => r.mode === 'random' && r.passed).length,
-    [examHistory],
+    () => classExamHistory.filter((r) => r.mode === 'random' && r.passed).length,
+    [classExamHistory],
   );
 
   if (stage === 'active') {

@@ -54,7 +54,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return { correct, wrong, remaining, answered, pct, critDone, frequentWrongCount };
   }, [questions, answers, wrongCounts]);
 
-  const latestExam = examHistory[0];
+  const latestExam = examHistory.find((r) => (r.licenseClass ?? 'A') === licenseClass);
+  const classExamCount = examHistory.filter((r) => (r.licenseClass ?? 'A') === licenseClass).length;
 
   return (
     <div className="min-h-screen pb-12">
@@ -410,7 +411,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   Kết quả &amp; Thống kê
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Độ sẵn sàng đi thi, biểu đồ điểm &amp; xem lại lịch sử ({examHistory.length} đề)
+                  Độ sẵn sàng đi thi, biểu đồ điểm &amp; xem lại lịch sử ({classExamCount} đề)
                 </p>
               </div>
             </button>
