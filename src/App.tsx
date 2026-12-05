@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AppView, ExamResult, StudyLaunchFilter } from './types';
-import { useAppStore } from './store/useAppStore';
+import { useActiveBank, useAppStore } from './store/useAppStore';
 import { TopNav } from './components/TopNav';
 import { SettingsModal } from './components/SettingsModal';
 import { DashboardView } from './views/DashboardView';
@@ -58,6 +58,7 @@ export function App() {
   const [examReviewTarget, setExamReviewTarget] = useState<ExamResult | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const theme = useAppStore((s) => s.settings.theme ?? 'dark');
+  const { config, questions } = useActiveBank();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme !== 'light');
@@ -80,8 +81,18 @@ export function App() {
       {view !== 'dashboard' && (
         <TopNav
           currentView={view}
-          title={VIEW_TITLES[view].title}
-          subtitle={VIEW_TITLES[view].subtitle}
+          title={
+            view === 'study'
+              ? `Học tập ${questions.length} câu hỏi GPLX ${config.label}`
+              : view === 'exam'
+                ? `Thi thử • ${config.label}`
+                : VIEW_TITLES[view].title
+          }
+          subtitle={
+            view === 'exam'
+              ? `${config.totalQuestions} câu / ${Math.round(config.durationSec / 60)} phút • Đạt từ ${config.passScore}/${config.totalQuestions} và không sai câu điểm liệt`
+              : VIEW_TITLES[view].subtitle
+          }
           onNavigate={(v) => navigate(v)}
           onOpenSettings={() => setSettingsOpen(true)}
         />

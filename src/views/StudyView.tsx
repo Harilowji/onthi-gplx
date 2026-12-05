@@ -399,6 +399,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
       </div>
 
       <QuestionRunner
+        key={`${scope}-${subFilter}`}
         questions={filteredQuestions}
         mode="study"
         initialIndex={initialIndex}

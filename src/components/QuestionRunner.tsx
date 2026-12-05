@@ -55,22 +55,33 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const autoAdvanceTimer = useRef<number | null>(null);
 
-  // Sync index when filtered list or requested initialIndex changes
-  useEffect(() => {
-    setCurrentIndex((prev) => {
-      if (questions.length === 0) return 0;
-      if (initialIndex >= 0 && initialIndex < questions.length && prev >= questions.length) {
-        return initialIndex;
-      }
-      return Math.min(prev, questions.length - 1);
-    });
-  }, [questions.length, initialIndex]);
+  const listKey = useMemo(() => questions.map((q) => q.id).join(','), [questions]);
+  const prevInitialIndexRef = useRef(initialIndex);
+  const prevListKeyRef = useRef(listKey);
 
+  // Only update currentIndex when initialIndex changes or the actual list of IDs changes
   useEffect(() => {
-    if (initialIndex >= 0 && initialIndex < questions.length) {
-      setCurrentIndex(initialIndex);
+    const initialChanged = prevInitialIndexRef.current !== initialIndex;
+    const listChanged = prevListKeyRef.current !== listKey;
+    prevInitialIndexRef.current = initialIndex;
+    prevListKeyRef.current = listKey;
+
+    if (questions.length === 0) {
+      setCurrentIndex(0);
+      return;
     }
-  }, [initialIndex, questions]);
+
+    if (initialChanged) {
+      if (initialIndex >= 0 && initialIndex < questions.length) {
+        setCurrentIndex(initialIndex);
+      }
+      return;
+    }
+
+    if (listChanged) {
+      setCurrentIndex((prev) => Math.min(Math.max(0, prev), questions.length - 1));
+    }
+  }, [listKey, initialIndex, questions.length]);
 
   useEffect(() => {
     setLightboxOpen(false);
