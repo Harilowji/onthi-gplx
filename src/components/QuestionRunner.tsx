@@ -131,9 +131,10 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
     if (!currentQ) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (lightboxOpen) return;
+      if (document.querySelector('[role="dialog"]')) return;
 
       if (e.key >= '1' && e.key <= '4') {
         const idx = Number(e.key) - 1;
@@ -174,8 +175,11 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
 
   if (questions.length === 0 || !currentQ) {
     return (
-      <div className="glass-card rounded-2xl p-10 text-center text-slate-600 dark:text-slate-300">
-        <p className="text-base font-medium">{emptyMessage}</p>
+      <div className="glass-card rounded-2xl p-10 text-center flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
+        <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
+          <CheckCircle2 className="w-6 h-6" />
+        </div>
+        <p className="text-base font-semibold max-w-md leading-relaxed">{emptyMessage}</p>
       </div>
     );
   }
@@ -199,9 +203,9 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
           {/* Question Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-white/10">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/35 dark:border-sky-400/30 text-sky-700 dark:text-sky-300 font-bold text-sm">
+              <span className="inline-flex items-center px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/35 dark:border-sky-400/30 text-sky-700 dark:text-sky-300 font-bold text-sm tabular-nums">
                 Câu {currentQ.id}
-                <span className="ml-1.5 text-xs font-normal text-sky-600/80 dark:text-sky-400/80">
+                <span className="ml-1.5 text-xs font-normal text-sky-600/80 dark:text-sky-400/80 tabular-nums">
                   ({currentIndex + 1}/{questions.length})
                 </span>
               </span>
@@ -258,7 +262,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
           </div>
 
           {/* Question Prompt */}
-          <h2 className="mt-4 text-lg sm:text-xl font-semibold leading-relaxed text-slate-900 dark:text-white">
+          <h2 className="mt-4 max-w-[72ch] text-lg sm:text-xl font-semibold leading-relaxed text-slate-900 dark:text-white">
             {currentQ.question}
           </h2>
 
@@ -309,7 +313,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                   type="button"
                   onClick={() => handleChooseOption(idx)}
                   disabled={mode === 'review'}
-                  className={`w-full text-left flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border transition-all ${cardCls} ${
+                  className={`w-full min-h-[44px] text-left flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border transition-all ${cardCls} ${
                     mode === 'review' ? 'cursor-default' : 'cursor-pointer'
                   }`}
                 >
@@ -339,7 +343,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                   <div className="text-xs uppercase tracking-wider font-bold text-amber-700 dark:text-amber-300 mb-1">
                     Giải thích chi tiết
                   </div>
-                  <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                  <p className="max-w-[72ch] text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                     {currentQ.explanation}
                   </p>
                 </div>
@@ -470,7 +474,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1">
+          <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto scroll-pt-2 pr-1">
             {questions.map((q, idx) => {
               const ans = activeAnswers[q.id];
               const isCurrent = idx === currentIndex;

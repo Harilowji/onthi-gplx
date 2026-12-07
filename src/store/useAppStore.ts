@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import type { ExamResult, LicenseClass } from '../types';
 import {
   QUESTIONS_250,
@@ -82,6 +82,30 @@ function cleanRecord(
   }
   return out;
 }
+
+const safeLocalStorage: StateStorage = {
+  getItem: (name) => {
+    try {
+      return window.localStorage.getItem(name);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (name, value) => {
+    try {
+      window.localStorage.setItem(name, value);
+    } catch {
+      // Ignore quota / private-mode storage errors
+    }
+  },
+  removeItem: (name) => {
+    try {
+      window.localStorage.removeItem(name);
+    } catch {
+      // Ignore
+    }
+  },
+};
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -281,6 +305,7 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'gplx-hang-a-2025-v1',
+      storage: createJSONStorage(() => safeLocalStorage),
     },
   ),
 );

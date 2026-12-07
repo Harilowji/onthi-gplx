@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -48,6 +48,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     externalReviewResult ?? null,
   );
   const [onlyShowWrong, setOnlyShowWrong] = useState(false);
+  const submittedRef = useRef(false);
 
   useEffect(() => {
     if (externalReviewResult) {
@@ -65,6 +66,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
   );
 
   const finalizeExam = useCallback(() => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
     setShowSubmitModal(false);
     const qs = questionIds.map((id) => questionById[id]).filter(Boolean);
     let correctCount = 0;
@@ -116,6 +119,19 @@ export const ExamView: React.FC<ExamViewProps> = ({
     saveExamResult,
   ]);
 
+  // Close submit modal with Escape
+  useEffect(() => {
+    if (!showSubmitModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setShowSubmitModal(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showSubmitModal]);
+
   // Countdown timer while active
   useEffect(() => {
     if (stage !== 'active') return;
@@ -130,6 +146,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
   }, [stage, remainingSec, finalizeExam]);
 
   const startExam = (mode: 'random' | 'fixed', setNum?: number) => {
+    submittedRef.current = false;
     onClearExternalReview?.();
     const ids =
       mode === 'random'
@@ -203,6 +220,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
             onClick={() => setShowSubmitModal(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Xác nhận nộp bài thi"
           >
             <div
               className="w-full max-w-md glass-card rounded-2xl p-6 space-y-4 border border-slate-200 dark:border-white/15"

@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   GitMerge,
   ShieldAlert,
+  Target,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -167,14 +168,14 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
   };
 
   return (
-    <div className="max-w-4xl mx-auto pb-24 space-y-6">
+    <div className="max-w-4xl mx-auto pb-28 space-y-6">
       {/* Main Coral Header matching 476.jpg */}
       <div className="space-y-2 px-1">
         <h2 className="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-rose-500 dark:text-[#F4A29E]">
           GHI NHỚ NHANH {questions.length} CÂU ({config.label.toUpperCase()})
         </h2>
         <div className="flex items-center gap-2 text-base sm:text-lg font-bold text-sky-600 dark:text-[#60A5FA]">
-          <span aria-hidden="true">🎯</span>
+          <Target className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span>Mốc số phải nhớ</span>
         </div>
       </div>

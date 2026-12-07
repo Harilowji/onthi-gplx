@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import type { SignGroup, StudyLaunchFilter, TrafficSign } from '../types';
 import { QUESTION_BY_ID_250, QUESTIONS_600, SIGNS } from '../data';
@@ -33,6 +33,18 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
   const [group, setGroup] = useState<'ALL' | SignGroup>('ALL');
   const [query, setQuery] = useState('');
   const [selectedSign, setSelectedSign] = useState<TrafficSign | null>(null);
+
+  useEffect(() => {
+    if (!selectedSign) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSelectedSign(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedSign]);
 
   const resolvedRelatedIds = useMemo(() => {
     if (!selectedSign) return [];
