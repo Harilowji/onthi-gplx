@@ -126,52 +126,54 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
     }
   };
 
-  // Global desktop keyboard shortcuts
-  useEffect(() => {
+  // Global desktop keyboard shortcuts (bound once; reads latest state via ref)
+  const keydownHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keydownHandlerRef.current = (e: KeyboardEvent) => {
     if (!currentQ) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (lightboxOpen) return;
-      if (document.querySelector('[role="dialog"]')) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (lightboxOpen) return;
+    if (document.querySelector('[role="dialog"]')) return;
 
-      if (e.key >= '1' && e.key <= '4') {
-        const idx = Number(e.key) - 1;
-        if (idx < currentQ.options.length && mode !== 'review') {
-          e.preventDefault();
-          handleChooseOption(idx);
-        }
-      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+    if (e.key >= '1' && e.key <= '4') {
+      const idx = Number(e.key) - 1;
+      if (idx < currentQ.options.length && mode !== 'review') {
         e.preventDefault();
-        setCurrentIndex((i) => Math.max(0, i - 1));
-      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-        e.preventDefault();
-        setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
-      } else if (e.key === 'z' || e.key === 'Z') {
-        if (currentQ.image) {
-          e.preventDefault();
-          setLightboxOpen(true);
-        }
-      } else if (e.key === 'b' || e.key === 'B') {
-        e.preventDefault();
-        toggleBookmark(currentQ.id);
-      } else if ((e.key === 'r' || e.key === 'R') && mode === 'study' && selectedOpt !== undefined) {
-        e.preventDefault();
-        clearStudyAnswer(currentQ.id);
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        if (mode === 'exam') {
-          onRequestSubmitExam?.();
-        } else if (currentIndex < questions.length - 1) {
-          setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
-        }
+        handleChooseOption(idx);
       }
-    };
+    } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      e.preventDefault();
+      setCurrentIndex((i) => Math.max(0, i - 1));
+    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      e.preventDefault();
+      setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
+    } else if (e.key === 'z' || e.key === 'Z') {
+      if (currentQ.image) {
+        e.preventDefault();
+        setLightboxOpen(true);
+      }
+    } else if (e.key === 'b' || e.key === 'B') {
+      e.preventDefault();
+      toggleBookmark(currentQ.id);
+    } else if ((e.key === 'r' || e.key === 'R') && mode === 'study' && selectedOpt !== undefined) {
+      e.preventDefault();
+      clearStudyAnswer(currentQ.id);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (mode === 'exam') {
+        onRequestSubmitExam?.();
+      } else if (currentIndex < questions.length - 1) {
+        setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
+      }
+    }
+  };
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => keydownHandlerRef.current(e);
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  });
+  }, []);
 
   if (questions.length === 0 || !currentQ) {
     return (

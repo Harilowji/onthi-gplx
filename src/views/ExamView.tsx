@@ -17,6 +17,7 @@ import {
 } from '../data/chapters';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
+import { evaluateExamAnswers } from '../utils/examScoring';
 
 interface ExamViewProps {
   externalReviewResult?: ExamResult | null;
@@ -70,20 +71,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
     submittedRef.current = true;
     setShowSubmitModal(false);
     const qs = questionIds.map((id) => questionById[id]).filter(Boolean);
-    let correctCount = 0;
-    let failedCritical = false;
-
-    for (const q of qs) {
-      const chosen = examAnswers[q.id];
-      const isRight = chosen !== undefined && chosen === q.correctIndex;
-      if (isRight) {
-        correctCount++;
-      } else if (q.isCritical) {
-        failedCritical = true;
-      }
-    }
-
-    const passed = correctCount >= config.passScore && !failedCritical;
+    const { correctCount, totalCount, failedCritical, passed } = evaluateExamAnswers(
+      qs,
+      examAnswers,
+      config.passScore,
+    );
     const result: ExamResult = {
       id: `exam-${Date.now()}`,
       title: activeTitle,
@@ -96,7 +88,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
       questionIds,
       answers: examAnswers,
       correctCount,
-      totalCount: qs.length,
+      totalCount,
       failedCritical,
       passed,
     };

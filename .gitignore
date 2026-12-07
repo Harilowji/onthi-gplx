@@ -6,4 +6,5 @@ debug
 temp_apk
 *.bat
 prompt_*.md
+tsconfig.tsbuildinfo
 .DS_Store

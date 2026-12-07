@@ -86,12 +86,18 @@ export function App() {
               ? `Học tập ${questions.length} câu hỏi GPLX ${config.label}`
               : view === 'exam'
                 ? `Thi thử • ${config.label}`
-                : VIEW_TITLES[view].title
+                : view === 'practical'
+                  ? `Thực hành Sa hình • ${config.label}`
+                  : VIEW_TITLES[view].title
           }
           subtitle={
             view === 'exam'
               ? `${config.totalQuestions} câu / ${Math.round(config.durationSec / 60)} phút • Đạt từ ${config.passScore}/${config.totalQuestions} và không sai câu điểm liệt`
-              : VIEW_TITLES[view].subtitle
+              : view === 'cheatsheet'
+                ? `Tốc độ, sa hình, ${config.criticalTotal} câu điểm liệt & cặp biển hay nhầm (${config.label})`
+                : view === 'practical'
+                  ? `Hướng dẫn bài thi thực hành cho ${config.vehicleDesc} & quy định trừ điểm`
+                  : VIEW_TITLES[view].subtitle
           }
           onNavigate={(v) => navigate(v)}
           onOpenSettings={() => setSettingsOpen(true)}
