@@ -2,7 +2,7 @@
 
 🌐 **Live Demo Public (24/7):** [https://harilowji.github.io/onthi-gplx/](https://harilowji.github.io/onthi-gplx/)
 
-Ứng dụng Web ôn thi sát hạch lý thuyết & thực hành Giấy phép lái xe **tất cả các hạng** (**A1, A, B1, B, C1, C, D1, D2, D / E**) theo bộ **250 câu (Mô tô)** và **600 câu (Ô tô)** mới nhất của Cục CSGT – Bộ Công an (**Công văn 2262/CSGT-P5** & **QĐ 2560/QĐ-C08-P5**, áp dụng từ 01/06/2025).
+Ứng dụng Web ôn thi sát hạch lý thuyết & thực hành Giấy phép lái xe tất cả các hạng (A1, A, B1, B, C1, C, D1, D2, D / E) theo bộ 250 câu (Mô tô) và 600 câu (Ô tô) mới nhất của Cục CSGT – Bộ Công an (Công văn 2262/CSGT-P5 & QĐ 2560/QĐ-C08-P5, áp dụng từ 01/06/2025).
 
 ## Hỗ trợ đầy đủ 9 hạng GPLX
 
@@ -17,7 +17,7 @@
 
 ## Tính năng nổi bật
 
-- **Chọn hạng GPLX tức thì:** Chuyển đổi giữa **A1, A, B1, B, C1, C, D1, D2, D** ngay trên Trang chủ; tự động lưu riêng tiến độ ôn tập cho bộ 250 câu & 600 câu.
+- **Chọn hạng GPLX tức thì:** Chuyển đổi giữa A1, A, B1, B, C1, C, D1, D2, D ngay trên Trang chủ; tự động lưu riêng tiến độ ôn tập cho bộ 250 câu & 600 câu.
 - **Học tập theo chủ đề:** Lọc theo toàn bộ 250/600 câu, 20/60 câu điểm liệt, từng chương, câu có hình ảnh và tìm kiếm nhanh.
 - **Thi thử chuẩn CSGT:** Đề ngẫu nhiên chuẩn ma trận & 14–20 bộ đề cố định cho từng hạng, chấm điểm liệt tự động.
 - **Hay sai / Đang sai / Đánh dấu:** Tự động cập nhật, gỡ khỏi `Đang sai` khi trả lời đúng lại, xếp hạng theo số lần sai.
