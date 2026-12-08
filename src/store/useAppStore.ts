@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
-import type { ExamResult, LicenseClass } from '../types';
+import type { ExamResult } from '../types';
 import {
   QUESTIONS_250,
   QUESTIONS_600,
@@ -9,27 +9,17 @@ import {
   getQuestionsForBank,
 } from '../data';
 import { getChaptersForBank, getLicenseConfig } from '../data/chapters';
+import {
+  DEFAULT_PERSISTED,
+  STORE_PERSIST_VERSION,
+  migratePersistedState,
+  parseAndValidateProgressJson,
+  type AppSettings,
+  type PersistedData,
+  type ThemeMode,
+} from './storeSanitizers';
 
-export type ThemeMode = 'dark' | 'light';
-
-export interface AppSettings {
-  autoAdvanceOnCorrect: boolean;
-  showKeyboardHints: boolean;
-  cheatSheetFontScale?: number;
-  theme?: ThemeMode;
-  licenseClass?: LicenseClass;
-}
-
-interface PersistedData {
-  answers: Record<number, number>;
-  wrongCounts: Record<number, number>;
-  bookmarks: number[];
-  answers600: Record<number, number>;
-  wrongCounts600: Record<number, number>;
-  bookmarks600: number[];
-  examHistory: ExamResult[];
-  settings: AppSettings;
-}
+export type { AppSettings, ThemeMode };
 
 interface AppState extends PersistedData {
   recordStudyAnswer: (questionId: number, optionIndex: number, isCorrect: boolean) => void;
@@ -42,46 +32,8 @@ interface AppState extends PersistedData {
   importProgressJson: (raw: string) => { ok: boolean; error?: string };
 }
 
-const DEFAULT_PERSISTED: PersistedData = {
-  answers: {},
-  wrongCounts: {},
-  bookmarks: [],
-  answers600: {},
-  wrongCounts600: {},
-  bookmarks600: [],
-  examHistory: [],
-  settings: {
-    autoAdvanceOnCorrect: false,
-    showKeyboardHints: true,
-    cheatSheetFontScale: 100,
-    theme: 'dark',
-    licenseClass: 'A',
-  },
-};
-
 const VALID_IDS_250 = new Set(QUESTIONS_250.map((q) => q.id));
 const VALID_IDS_600 = new Set(QUESTIONS_600.map((q) => q.id));
-
-function cleanRecord(
-  raw: unknown,
-  validIds: Set<number>,
-  maxVal?: number,
-): Record<number, number> {
-  const out: Record<number, number> = {};
-  if (raw && typeof raw === 'object') {
-    for (const [k, v] of Object.entries(raw)) {
-      const id = Number(k);
-      if (
-        validIds.has(id) &&
-        typeof v === 'number' &&
-        (maxVal === undefined ? v > 0 : v >= 0 && v <= maxVal)
-      ) {
-        out[id] = maxVal === undefined ? Math.floor(v) : v;
-      }
-    }
-  }
-  return out;
-}
 
 const safeLocalStorage: StateStorage = {
   getItem: (name) => {
@@ -246,66 +198,33 @@ export const useAppStore = create<AppState>()(
       },
 
       importProgressJson: (raw) => {
-        try {
-          const parsed = JSON.parse(raw) as Partial<PersistedData>;
-          if (!parsed || typeof parsed !== 'object') {
-            return { ok: false, error: 'Định dạng JSON không hợp lệ.' };
-          }
-          const cleanAnswers = cleanRecord(parsed.answers, VALID_IDS_250, 3);
-          const cleanWrongCounts = cleanRecord(parsed.wrongCounts, VALID_IDS_250);
-          const cleanBookmarks = Array.isArray(parsed.bookmarks)
-            ? Array.from(
-                new Set(parsed.bookmarks.map(Number).filter((id) => VALID_IDS_250.has(id))),
-              ).sort((a, b) => a - b)
-            : [];
-
-          const cleanAnswers600 = cleanRecord(parsed.answers600, VALID_IDS_600, 3);
-          const cleanWrongCounts600 = cleanRecord(parsed.wrongCounts600, VALID_IDS_600);
-          const cleanBookmarks600 = Array.isArray(parsed.bookmarks600)
-            ? Array.from(
-                new Set(parsed.bookmarks600.map(Number).filter((id) => VALID_IDS_600.has(id))),
-              ).sort((a, b) => a - b)
-            : [];
-
-          const cleanHistory = Array.isArray(parsed.examHistory)
-            ? parsed.examHistory.slice(0, 100)
-            : [];
-          const cleanSettings: AppSettings = {
-            autoAdvanceOnCorrect: Boolean(parsed.settings?.autoAdvanceOnCorrect),
-            showKeyboardHints:
-              parsed.settings?.showKeyboardHints === undefined
-                ? true
-                : Boolean(parsed.settings.showKeyboardHints),
-            cheatSheetFontScale:
-              typeof parsed.settings?.cheatSheetFontScale === 'number'
-                ? Math.min(140, Math.max(85, parsed.settings.cheatSheetFontScale))
-                : 100,
-            theme: parsed.settings?.theme === 'light' ? 'light' : 'dark',
-            licenseClass: parsed.settings?.licenseClass ?? 'A',
-          };
-          if (typeof document !== 'undefined') {
-            document.documentElement.classList.toggle('dark', cleanSettings.theme !== 'light');
-          }
-
-          set({
-            answers: cleanAnswers,
-            wrongCounts: cleanWrongCounts,
-            bookmarks: cleanBookmarks,
-            answers600: cleanAnswers600,
-            wrongCounts600: cleanWrongCounts600,
-            bookmarks600: cleanBookmarks600,
-            examHistory: cleanHistory,
-            settings: cleanSettings,
-          });
-          return { ok: true };
-        } catch {
-          return { ok: false, error: 'Không thể đọc tệp JSON tiến độ.' };
+        const result = parseAndValidateProgressJson(raw, VALID_IDS_250, VALID_IDS_600);
+        if (!result.ok) {
+          return { ok: false, error: result.error };
         }
+        if (typeof document !== 'undefined') {
+          document.documentElement.classList.toggle('dark', result.data.settings.theme !== 'light');
+        }
+        set(result.data);
+        return { ok: true };
       },
     }),
     {
       name: 'gplx-hang-a-2025-v1',
+      version: STORE_PERSIST_VERSION,
       storage: createJSONStorage(() => safeLocalStorage),
+      migrate: (persistedState, version) =>
+        migratePersistedState(persistedState, version, VALID_IDS_250, VALID_IDS_600),
+      partialize: (state): PersistedData => ({
+        answers: state.answers,
+        wrongCounts: state.wrongCounts,
+        bookmarks: state.bookmarks,
+        answers600: state.answers600,
+        wrongCounts600: state.wrongCounts600,
+        bookmarks600: state.bookmarks600,
+        examHistory: state.examHistory,
+        settings: state.settings,
+      }),
     },
   ),
 );

@@ -3229,7 +3229,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, xe nào chấp hành đúng quy tắc giao thông?",
-    "image": "./images/questions/q_216.png",
+    "image": "./images/questions/q_216.webp",
     "options": [
       "Xe khách, xe tải, xe mô tô.",
       "Xe tải, xe mô tô.",
@@ -3245,7 +3245,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_217.png",
+    "image": "./images/questions/q_217.webp",
     "options": [
       "Xe tải, xe khách, xe con, xe mô tô.",
       "Xe tải, xe mô tô, xe khách, xe con.",
@@ -3262,7 +3262,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_218.png",
+    "image": "./images/questions/q_218.webp",
     "options": [
       "Xe tải, xe con, xe mô tô.",
       "Xe con, xe tải, xe mô tô.",
@@ -3279,7 +3279,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trường hợp này xe nào được quyền đi trước?",
-    "image": "./images/questions/q_219.png",
+    "image": "./images/questions/q_219.webp",
     "options": [
       "Xe mô tô.",
       "Xe con."
@@ -3294,7 +3294,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào được quyền đi trước trong trường hợp này?",
-    "image": "./images/questions/q_220.png",
+    "image": "./images/questions/q_220.webp",
     "options": [
       "Xe mô tô.",
       "Xe cứu thương đi làm nhiệm vụ cấp cứu."
@@ -3309,7 +3309,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo tín hiệu đèn, xe nào được phép đi?",
-    "image": "./images/questions/q_221.png",
+    "image": "./images/questions/q_221.webp",
     "options": [
       "Xe con và xe khách.",
       "Xe mô tô."
@@ -3324,7 +3324,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo tín hiệu đèn, xe nào đi là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_222.png",
+    "image": "./images/questions/q_222.webp",
     "options": [
       "Xe khách, xe mô tô.",
       "Xe con, xe tải.",
@@ -3340,7 +3340,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo hướng mũi tên, những xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_223.png",
+    "image": "./images/questions/q_223.webp",
     "options": [
       "Xe khách, xe tải, xe mô tô.",
       "Xe tải, xe con, xe mô tô.",
@@ -3356,7 +3356,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_224.png",
+    "image": "./images/questions/q_224.webp",
     "options": [
       "Xe khách, xe tải, xe mô tô, xe con.",
       "Xe con, xe khách, xe tải, xe mô tô.",
@@ -3373,7 +3373,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong trường hợp này xe nào đỗ vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_225.png",
+    "image": "./images/questions/q_225.webp",
     "options": [
       "Xe tải.",
       "Xe con và mô tô.",
@@ -3390,7 +3390,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, những hướng nào xe gắn máy được phép đi?",
-    "image": "./images/questions/q_226.png",
+    "image": "./images/questions/q_226.webp",
     "options": [
       "Cả ba hướng.",
       "Chỉ hướng 1 và 3.",
@@ -3406,7 +3406,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào đỗ vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_227.png",
+    "image": "./images/questions/q_227.webp",
     "options": [
       "Cả hai xe.",
       "Không xe nào vi phạm.",
@@ -3423,7 +3423,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào đỗ vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_228.png",
+    "image": "./images/questions/q_228.webp",
     "options": [
       "Chỉ xe mô tô.",
       "Chỉ xe tải.",
@@ -3440,7 +3440,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào được quyền đi trước trong trường hợp này?",
-    "image": "./images/questions/q_229.png",
+    "image": "./images/questions/q_229.webp",
     "options": [
       "Xe con.",
       "Xe mô tô."
@@ -3455,7 +3455,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_230.png",
+    "image": "./images/questions/q_230.webp",
     "options": [
       "Xe con (A), xe mô tô, xe con (B), xe đạp.",
       "Xe con (B), xe đạp, xe mô tô, xe con (A).",
@@ -3472,7 +3472,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào được quyền đi trước trong trường hợp này?",
-    "image": "./images/questions/q_231.png",
+    "image": "./images/questions/q_231.webp",
     "options": [
       "Xe mô tô.",
       "Xe con."
@@ -3487,7 +3487,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_232.png",
+    "image": "./images/questions/q_232.webp",
     "options": [
       "Xe khách.",
       "Xe mô tô.",
@@ -3504,7 +3504,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_233.png",
+    "image": "./images/questions/q_233.webp",
     "options": [
       "Các xe ở phía tay phải và tay trái của người điều khiển được phép đi thẳng.",
       "Cho phép các xe ở mọi hướng được phép rẽ phải.",
@@ -3520,7 +3520,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, xe nào được phép đi?",
-    "image": "./images/questions/q_234.png",
+    "image": "./images/questions/q_234.webp",
     "options": [
       "Xe mô tô, xe con.",
       "Xe con, xe tải.",
@@ -3537,7 +3537,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong hình dưới đây, xe nào chấp hành đúng quy tắc giao thông?",
-    "image": "./images/questions/q_235.png",
+    "image": "./images/questions/q_235.webp",
     "options": [
       "Chỉ xe khách, xe mô tô.",
       "Tất cả các loại xe trên.",
@@ -3553,7 +3553,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo hướng mũi tên, những hướng nào xe mô tô được phép đi?",
-    "image": "./images/questions/q_236.png",
+    "image": "./images/questions/q_236.webp",
     "options": [
       "Cả ba hướng.",
       "Hướng 1 và 2.",
@@ -3570,7 +3570,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong trường hợp này, thứ tự xe đi như thế nào là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_237.png",
+    "image": "./images/questions/q_237.webp",
     "options": [
       "Xe công an đi làm nhiệm vụ khẩn cấp, xe quân sự đi làm nhiệm vụ khẩn cấp, xe con + xe mô tô.",
       "Xe quân sự đi làm nhiệm vụ khẩn cấp, xe công an đi làm nhiệm vụ khẩn cấp, xe con + xe mô tô.",
@@ -3586,7 +3586,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong hình dưới, những xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_238.png",
+    "image": "./images/questions/q_238.webp",
     "options": [
       "Xe con (E), xe mô tô (C).",
       "Xe tải (A), xe mô tô (D).",
@@ -3603,7 +3603,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong hình dưới, những xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_239.png",
+    "image": "./images/questions/q_239.webp",
     "options": [
       "Xe con (B), xe mô tô (C).",
       "Xe con (A), xe mô tô (C).",
@@ -3620,7 +3620,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo tín hiệu đèn, xe nào phải dừng lại là đúng quy tắc giao thông?",
-    "image": "./images/questions/q_240.png",
+    "image": "./images/questions/q_240.webp",
     "options": [
       "Xe khách, xe mô tô.",
       "Xe tải, xe mô tô.",
@@ -3636,7 +3636,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Bạn có được phép vượt xe mô tô phía trước không?",
-    "image": "./images/questions/q_241.png",
+    "image": "./images/questions/q_241.webp",
     "options": [
       "Cho phép.",
       "Không được vượt."
@@ -3651,7 +3651,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Theo tín hiệu đèn của xe cơ giới, xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_242.png",
+    "image": "./images/questions/q_242.webp",
     "options": [
       "Xe mô tô.",
       "Xe ô tô con.",
@@ -3668,7 +3668,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo hướng mũi tên, xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_243.png",
+    "image": "./images/questions/q_243.webp",
     "options": [
       "Xe con.",
       "Xe tải.",
@@ -3684,7 +3684,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo hướng mũi tên, xe nào vi phạm quy tắc giao thông?",
-    "image": "./images/questions/q_244.png",
+    "image": "./images/questions/q_244.webp",
     "options": [
       "Xe tải, xe con",
       "Xe khách, xe con",
@@ -3700,7 +3700,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo hướng mũi tên, xe nào chấp hành đúng quy tắc giao thông?",
-    "image": "./images/questions/q_245.png",
+    "image": "./images/questions/q_245.webp",
     "options": [
       "Xe tải, xe mô tô.",
       "Xe khách, xe mô tô.",
@@ -3717,7 +3717,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
-    "image": "./images/questions/q_246.png",
+    "image": "./images/questions/q_246.webp",
     "options": [
       "Xe của bạn, xe mô tô, xe con.",
       "Xe con, xe của bạn, xe mô tô.",
@@ -3733,7 +3733,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
-    "image": "./images/questions/q_247.png",
+    "image": "./images/questions/q_247.webp",
     "options": [
       "Xe của bạn, xe mô tô, xe con.",
       "Xe con, xe của bạn, xe mô tô.",
@@ -3749,7 +3749,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
-    "image": "./images/questions/q_248.png",
+    "image": "./images/questions/q_248.webp",
     "options": [
       "Xe của bạn, xe mô tô, xe đạp.",
       "Xe mô tô, xe đạp, xe của bạn.",
@@ -3765,7 +3765,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Xe nào dừng đúng theo quy tắc giao thông?",
-    "image": "./images/questions/q_249.png",
+    "image": "./images/questions/q_249.webp",
     "options": [
       "Xe con.",
       "Xe mô tô.",
@@ -3781,7 +3781,7 @@
     "chapterId": 5,
     "isCritical": false,
     "question": "Trong tình huống dưới đây, xe đầu kéo kéo rơ moóc (xe container) đang rẽ phải, xe con màu xanh và xe máy phía sau xe container đi như thế nào để bảo đảm an toàn?",
-    "image": "./images/questions/q_250.png",
+    "image": "./images/questions/q_250.webp",
     "options": [
       "Vượt về phía bên phải để đi tiếp.",
       "Giảm tốc độ chờ xe container rẽ xong rồi tiếp tục đi.",

@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  cleanRecord,
+  migratePersistedState,
+  parseAndValidateProgressJson,
+} from '../src/store/storeSanitizers.ts';
+
+const VALID_250 = new Set([1, 2, 3, 10, 25]);
+const VALID_600 = new Set([1, 2, 3, 100, 600]);
+
+test('cleanRecord blocks Infinity, NaN, floats, and out-of-range values while keeping 0 for answer A', () => {
+  const answers = cleanRecord(
+    {
+      1: 0, // Đáp án A (phải giữ nguyên)
+      2: 3, // Đáp án D hợp lệ
+      3: 1.5, // Số lẻ -> chặn
+      10: Number.POSITIVE_INFINITY, // Infinity -> chặn
+      25: Number.NaN, // NaN -> chặn
+      999: 1, // ID không tồn tại -> chặn
+    },
+    VALID_250,
+    3,
+  );
+  assert.deepEqual(answers, { 1: 0, 2: 3 });
+
+  const wrongCounts = cleanRecord(
+    {
+      1: 0, // wrongCounts phải > 0 -> chặn
+      2: 4, // hợp lệ
+      3: 2.5, // số lẻ -> chặn
+      10: Number.POSITIVE_INFINITY, // Infinity -> chặn
+      25: -2, // âm -> chặn
+    },
+    VALID_250,
+  );
+  assert.deepEqual(wrongCounts, { 2: 4 });
+});
+
+test('migratePersistedState preserves legacy v0 localStorage data and fills v2 fields safely', () => {
+  const legacyV0 = {
+    answers: { 1: 0, 2: 2, 3: Number.POSITIVE_INFINITY },
+    wrongCounts: { 2: 3, 10: 1.5 },
+    bookmarks: [2, 1, 999, 2],
+    examHistory: [
+      {
+        id: 'ex-1',
+        title: 'Đề 1',
+        mode: 'fixed',
+        dateISO: '2026-01-01T00:00:00.000Z',
+        durationUsedSec: 320,
+        questionIds: [1, 2],
+        answers: { 1: 0, 2: 1 },
+        correctCount: 2,
+        totalCount: 2,
+        failedCritical: false,
+        passed: true,
+      },
+      { id: '', broken: true }, // phần tử hỏng sẽ bị lọc khi migrate
+    ],
+    settings: {
+      autoAdvanceOnCorrect: true,
+      theme: 'light',
+      licenseClass: 'INVALID_CLASS',
+    },
+  };
+
+  const migrated = migratePersistedState(legacyV0, 0, VALID_250, VALID_600);
+  assert.deepEqual(migrated.answers, { 1: 0, 2: 2 });
+  assert.deepEqual(migrated.wrongCounts, { 2: 3 });
+  assert.deepEqual(migrated.bookmarks, [1, 2]);
+  assert.deepEqual(migrated.answers600, {});
+  assert.deepEqual(migrated.wrongCounts600, {});
+  assert.deepEqual(migrated.bookmarks600, []);
+  assert.equal(migrated.examHistory.length, 1);
+  assert.equal(migrated.examHistory[0].id, 'ex-1');
+  assert.equal(migrated.settings.licenseClass, 'A');
+  assert.equal(migrated.settings.theme, 'light');
+  assert.equal(migrated.settings.autoAdvanceOnCorrect, true);
+  assert.equal(migrated.settings.showKeyboardHints, true);
+});
+
+test('importProgressJson rejects invalid licenseClass and malformed examHistory schemas', () => {
+  const badLicense = parseAndValidateProgressJson(
+    JSON.stringify({ settings: { licenseClass: 'Z99' } }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(badLicense.ok, false);
+
+  const badHistoryType = parseAndValidateProgressJson(
+    JSON.stringify({ examHistory: 'not-an-array' }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(badHistoryType.ok, false);
+
+  const badHistoryItem = parseAndValidateProgressJson(
+    JSON.stringify({
+      examHistory: [
+        {
+          id: 'ex-bad',
+          title: 'Đề lỗi',
+          mode: 'unknown_mode',
+          dateISO: '2026-01-01T00:00:00.000Z',
+          durationUsedSec: 100,
+          questionIds: [1],
+          answers: { 1: 0 },
+          correctCount: 5,
+          totalCount: 1,
+          failedCritical: false,
+          passed: true,
+        },
+      ],
+    }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(badHistoryItem.ok, false);
+
+  const validImport = parseAndValidateProgressJson(
+    JSON.stringify({
+      answers: { 1: 0, 2: 3 },
+      wrongCounts: { 2: 1 },
+      bookmarks: [1],
+      settings: { licenseClass: 'B', theme: 'light', cheatSheetFontScale: 110 },
+      examHistory: [
+        {
+          id: 'ex-ok',
+          title: 'Đề chuẩn B',
+          licenseClass: 'B',
+          bank: 'oto600',
+          mode: 'random',
+          dateISO: '2026-06-01T10:00:00.000Z',
+          durationUsedSec: 450,
+          questionIds: [1, 2],
+          answers: { 1: 0, 2: 2 },
+          correctCount: 2,
+          totalCount: 2,
+          failedCritical: false,
+          passed: true,
+        },
+      ],
+    }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(validImport.ok, true);
+  if (validImport.ok) {
+    assert.deepEqual(validImport.data.answers, { 1: 0, 2: 3 });
+    assert.equal(validImport.data.settings.licenseClass, 'B');
+    assert.equal(validImport.data.examHistory.length, 1);
+  }
+});
