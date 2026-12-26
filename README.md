@@ -32,18 +32,21 @@
 - `[← / →]` hoặc `[A / D]`: Chuyển câu trước / sau
 - `[Z]`: Phóng to ảnh minh họa (100%–250%)
 - `[B]`: Đánh dấu (Bookmark) câu hỏi
+- `[R]`: Làm lại câu hiện tại (trong chế độ Học tập)
 - `[Enter]`: Câu tiếp theo / Nộp bài
 
-## Cài đặt & Chạy Local (Windows PowerShell)
+## Cài đặt & Chạy Local
 
 ```powershell
-cd "D:\Project\01_My_GitHub_Repos\onthi-gplx"
+cd onthi-gplx
 npm install
 npm run dev
 ```
 
-Để build bản sản xuất (`dist/`):
+Kiểm tra typecheck, unit test và build bản sản xuất (`dist/`):
 
 ```powershell
+npm run typecheck
+npm test
 npm run build
 ```

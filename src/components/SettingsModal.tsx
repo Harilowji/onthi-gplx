@@ -47,6 +47,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setStatusMsg({ ok: false, text: 'Tệp JSON vượt quá kích thước cho phép (tối đa 5MB).' });
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const res = importProgressJson(String(reader.result || ''));
@@ -55,6 +60,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
       } else {
         setStatusMsg({ ok: false, text: res.error || 'Nhập JSON thất bại.' });
       }
+    };
+    reader.onerror = () => {
+      setStatusMsg({ ok: false, text: 'Không thể đọc tệp từ thiết bị. Vui lòng thử lại.' });
     };
     reader.readAsText(file, 'utf-8');
     e.target.value = '';

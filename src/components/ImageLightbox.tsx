@@ -13,6 +13,31 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const dragging = useRef(false);
   const lastPos = useRef({ x: 0, y: 0 });
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      setZoom((prev) => {
+        const next = Math.max(1, Math.min(2.5, Number((prev + delta).toFixed(2))));
+        if (next === 1) setOffset({ x: 0, y: 0 });
+        return next;
+      });
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -35,16 +60,6 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
-
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    const delta = e.deltaY < 0 ? 0.2 : -0.2;
-    setZoom((prev) => {
-      const next = Math.max(1, Math.min(2.5, Number((prev + delta).toFixed(2))));
-      if (next === 1) setOffset({ x: 0, y: 0 });
-      return next;
-    });
-  };
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (zoom <= 1) return;
@@ -98,6 +113,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
             disabled={zoom <= 1}
             className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 transition"
             title="Thu nhỏ (-)"
+            aria-label="Thu nhỏ ảnh"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -110,6 +126,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
             disabled={zoom >= 2.5}
             className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 transition"
             title="Phóng to (+)"
+            aria-label="Phóng to ảnh"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -118,6 +135,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
             onClick={resetZoom}
             className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition"
             title="Đặt lại 100%"
+            aria-label="Đặt lại tỷ lệ 100%"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -134,9 +152,9 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, caption,
 
       {/* Light white stage so dark arrows, Biển 1/2/3 text, and lane lines pop cleanly */}
       <div
+        ref={stageRef}
         className="relative w-full max-w-5xl max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl bg-white p-4 sm:p-6 shadow-2xl border border-white/30 select-none"
         onClick={(e) => e.stopPropagation()}
-        onWheel={handleWheel}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={stopDrag}

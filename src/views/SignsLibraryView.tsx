@@ -28,6 +28,33 @@ const GROUP_BADGE: Record<SignGroup, string> = {
   V: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35',
 };
 
+const normalizeQuestionText = (s: string) =>
+  s.toLowerCase().replace(/[\s.,;:!?]+/g, ' ').trim();
+
+// Precompute normalized question-text -> ID index for O(1) cross-bank lookup
+const QUESTION_600_ID_BY_TEXT: Map<string, number> = (() => {
+  const map = new Map<string, number>();
+  for (const q of QUESTIONS_600) {
+    const key = normalizeQuestionText(q.question);
+    if (!map.has(key)) map.set(key, q.id);
+  }
+  return map;
+})();
+
+function getRelatedIdsForBank(sign: TrafficSign, bank: 'moto250' | 'oto600'): number[] {
+  if (bank !== 'oto600') return sign.relatedQuestionIds;
+  const mapped: number[] = [];
+  for (const oldId of sign.relatedQuestionIds) {
+    const oldQ = QUESTION_BY_ID_250[oldId];
+    if (!oldQ) continue;
+    const matchId = QUESTION_600_ID_BY_TEXT.get(normalizeQuestionText(oldQ.question));
+    if (matchId !== undefined && !mapped.includes(matchId)) {
+      mapped.push(matchId);
+    }
+  }
+  return mapped;
+}
+
 export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQuestion }) => {
   const { bank, questions } = useActiveBank();
   const [group, setGroup] = useState<'ALL' | SignGroup>('ALL');
@@ -46,20 +73,15 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
     return () => window.removeEventListener('keydown', onKey);
   }, [selectedSign]);
 
-  const resolvedRelatedIds = useMemo(() => {
-    if (!selectedSign) return [];
-    if (bank !== 'oto600') return selectedSign.relatedQuestionIds;
-    const norm = (s: string) => s.toLowerCase().replace(/[\s.,;:!?]+/g, ' ').trim();
-    const mapped: number[] = [];
-    for (const oldId of selectedSign.relatedQuestionIds) {
-      const oldQ = QUESTION_BY_ID_250[oldId];
-      if (!oldQ) continue;
-      const target = norm(oldQ.question);
-      const match = QUESTIONS_600.find((q) => norm(q.question) === target);
-      if (match && !mapped.includes(match.id)) mapped.push(match.id);
+  const relatedIdsBySignCode = useMemo(() => {
+    const map: Record<string, number[]> = {};
+    for (const s of SIGNS) {
+      map[s.code] = getRelatedIdsForBank(s, bank);
     }
-    return mapped;
-  }, [selectedSign, bank]);
+    return map;
+  }, [bank]);
+
+  const resolvedRelatedIds = selectedSign ? (relatedIdsBySignCode[selectedSign.code] ?? []) : [];
 
   const countsByGroup = useMemo(() => {
     const counts: Record<string, number> = { ALL: SIGNS.length };
@@ -165,9 +187,9 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
                   {sign.name}
                 </h3>
-                {sign.relatedQuestionIds.length > 0 && (
+                {(relatedIdsBySignCode[sign.code]?.length ?? 0) > 0 && (
                   <div className="pt-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
-                    {sign.relatedQuestionIds.length} câu hỏi liên quan →
+                    {relatedIdsBySignCode[sign.code].length} câu hỏi liên quan →
                   </div>
                 )}
               </div>

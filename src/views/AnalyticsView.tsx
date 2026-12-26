@@ -146,7 +146,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                 Ngưỡng đạt {config.label}: từ {config.passScore}/{config.totalQuestions} câu trở lên (đường nét đứt)
               </p>
             </div>
-            {examHistory.length === 0 && (
+            {classExamHistory.length === 0 && (
               <button
                 type="button"
                 onClick={onStartExam}
@@ -200,8 +200,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                Chưa có dữ liệu thi thử. Hoàn thành một bài thi 25 câu để xem biểu đồ tiến bộ!
+              <div className="h-full flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-white/10 text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-4 text-center">
+                Chưa có dữ liệu thi thử {config.label}. Hoàn thành một bài thi {config.totalQuestions} câu để xem biểu đồ tiến bộ!
               </div>
             )}
           </div>
@@ -245,14 +245,16 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
 
       {/* Exam History List */}
       <div className="glass-card rounded-2xl p-5 space-y-3">
-        <h3 className="text-base font-bold text-slate-900 dark:text-white">Lịch sử các lần thi thử ({examHistory.length})</h3>
-        {examHistory.length === 0 ? (
+        <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          Lịch sử các lần thi thử {config.label} ({classExamHistory.length})
+        </h3>
+        {classExamHistory.length === 0 ? (
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            Bạn chưa hoàn thành bài thi thử nào.
+            Bạn chưa hoàn thành bài thi thử nào cho {config.label}.
           </p>
         ) : (
           <div className="space-y-2.5">
-            {examHistory.map((item) => {
+            {classExamHistory.map((item) => {
               const dt = new Date(item.dateISO).toLocaleString('vi-VN');
               const m = Math.floor(item.durationUsedSec / 60);
               const s = item.durationUsedSec % 60;

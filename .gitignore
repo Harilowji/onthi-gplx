@@ -1,6 +1,10 @@
 node_modules
 dist
 .venv
+__pycache__/
+*.py[cod]
+.env
+.env.*
 data/raw
 debug
 temp_apk

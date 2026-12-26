@@ -152,3 +152,60 @@ test('importProgressJson rejects invalid licenseClass and malformed examHistory 
     assert.equal(validImport.data.examHistory.length, 1);
   }
 });
+
+test('validateExamResult infers oto600 bank from licenseClass when bank is omitted and rejects invalid questionIds', () => {
+  const inferredOto = parseAndValidateProgressJson(
+    JSON.stringify({
+      examHistory: [
+        {
+          id: 'ex-b-no-bank',
+          title: 'Hạng B • Đề số 1',
+          licenseClass: 'B',
+          mode: 'fixed',
+          examSetNumber: 1,
+          dateISO: '2026-06-01T10:00:00.000Z',
+          durationUsedSec: 500,
+          questionIds: [100, 600],
+          answers: { 100: 1, 600: 2 },
+          correctCount: 2,
+          totalCount: 2,
+          failedCritical: false,
+          passed: true,
+        },
+      ],
+    }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(inferredOto.ok, true);
+  if (inferredOto.ok) {
+    assert.deepEqual(inferredOto.data.examHistory[0].answers, { 100: 1, 600: 2 });
+  }
+
+  const badIds = parseAndValidateProgressJson(
+    JSON.stringify({
+      examHistory: [
+        {
+          id: 'ex-bad-ids',
+          title: 'Đề hỏng ID',
+          licenseClass: 'A',
+          mode: 'random',
+          dateISO: '2026-06-01T10:00:00.000Z',
+          durationUsedSec: 120,
+          questionIds: [1, 9999],
+          answers: { 1: 0 },
+          correctCount: 1,
+          totalCount: 2,
+          failedCritical: false,
+          passed: false,
+        },
+      ],
+    }),
+    VALID_250,
+    VALID_600,
+  );
+  assert.equal(badIds.ok, false);
+
+  const oversized = parseAndValidateProgressJson(' '.repeat(5 * 1024 * 1024 + 10), VALID_250, VALID_600);
+  assert.equal(oversized.ok, false);
+});

@@ -50,6 +50,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
   );
   const [onlyShowWrong, setOnlyShowWrong] = useState(false);
   const submittedRef = useRef(false);
+  const deadlineMsRef = useRef<number>(0);
+  const finalizeExamRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (externalReviewResult) {
@@ -76,6 +78,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
       examAnswers,
       config.passScore,
     );
+    const durationUsedSec = Math.min(
+      config.durationSec,
+      Math.max(0, config.durationSec - remainingSec),
+    );
     const result: ExamResult = {
       id: `exam-${Date.now()}`,
       title: activeTitle,
@@ -84,7 +90,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
       mode: activeMode,
       examSetNumber: activeSetNumber,
       dateISO: new Date().toISOString(),
-      durationUsedSec: config.durationSec - remainingSec,
+      durationUsedSec,
       questionIds,
       answers: examAnswers,
       correctCount,
@@ -111,6 +117,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
     saveExamResult,
   ]);
 
+  finalizeExamRef.current = finalizeExam;
+
   // Close submit modal with Escape
   useEffect(() => {
     if (!showSubmitModal) return;
@@ -124,18 +132,20 @@ export const ExamView: React.FC<ExamViewProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [showSubmitModal]);
 
-  // Countdown timer while active
+  // Monotonic deadline countdown timer (immune to answer-click resets and tab throttling drift)
   useEffect(() => {
     if (stage !== 'active') return;
-    if (remainingSec <= 0) {
-      finalizeExam();
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setRemainingSec((s) => (s > 0 ? s - 1 : 0));
-    }, 1000);
+    const tick = () => {
+      const next = Math.max(0, Math.ceil((deadlineMsRef.current - Date.now()) / 1000));
+      setRemainingSec((prev) => (prev === next ? prev : next));
+      if (next <= 0) {
+        finalizeExamRef.current();
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 250);
     return () => window.clearInterval(timer);
-  }, [stage, remainingSec, finalizeExam]);
+  }, [stage]);
 
   const startExam = (mode: 'random' | 'fixed', setNum?: number) => {
     submittedRef.current = false;
@@ -143,7 +153,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     const ids =
       mode === 'random'
         ? buildRandomExamQuestionIds(questions, licenseClass)
-        : fixedSets[(setNum ?? 1) - 1];
+        : fixedSets[(setNum ?? 1) - 1] ?? [];
     setActiveMode(mode);
     setActiveSetNumber(setNum);
     setActiveTitle(
@@ -151,6 +161,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     );
     setQuestionIds(ids);
     setExamAnswers({});
+    deadlineMsRef.current = Date.now() + config.durationSec * 1000;
     setRemainingSec(config.durationSec);
     setShowSubmitModal(false);
     setCurrentResult(null);

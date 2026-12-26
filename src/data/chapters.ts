@@ -266,17 +266,27 @@ function pickRandom<T>(arr: T[], count: number): T[] {
   return copy.slice(0, count);
 }
 
-function pickStrided(pool: number[], count: number, offset: number, step: number): number[] {
+export function pickStrided(pool: number[], count: number, offset: number, step: number): number[] {
+  if (pool.length === 0 || count <= 0) return [];
+  const target = Math.min(count, pool.length);
   const res: number[] = [];
   const seen = new Set<number>();
-  let idx = offset % pool.length;
-  while (res.length < count && seen.size < pool.length) {
-    const val = pool[idx % pool.length];
-    if (!seen.has(val)) {
-      seen.add(val);
-      res.push(val);
+  const safeStep = Math.max(1, Math.floor(Math.abs(step)) || 1);
+  let idx = ((Math.floor(offset) % pool.length) + pool.length) % pool.length;
+  while (res.length < target) {
+    let val = pool[idx];
+    if (seen.has(val)) {
+      let probes = 0;
+      while (seen.has(val) && probes < pool.length) {
+        idx = (idx + 1) % pool.length;
+        val = pool[idx];
+        probes++;
+      }
+      if (seen.has(val)) break;
     }
-    idx += step;
+    seen.add(val);
+    res.push(val);
+    idx = (idx + safeStep) % pool.length;
   }
   return res;
 }
@@ -349,16 +359,19 @@ export function buildFixedExamSets(questions: Question[], cls: LicenseClass = 'A
 
     let i1n = 0, i1c = 0, i2 = 0, i3 = 0, i4 = 0, i5 = 0;
     const sets: number[][] = [];
+    const pushIfDefined = (bucket: number[], pool: number[], idx: number) => {
+      if (idx >= 0 && idx < pool.length) bucket.push(pool[idx]);
+    };
     for (let s = 0; s < 10; s++) {
       const takeCh3 = s < 5 ? 2 : 1;
       const takeCh5 = s < 5 ? 3 : 4;
       const bucket: number[] = [];
-      for (let k = 0; k < 8; k++) bucket.push(ch1Normal[i1n++]);
-      for (let k = 0; k < 2; k++) bucket.push(ch1Crit[i1c++]);
-      bucket.push(ch2[i2++]);
-      for (let k = 0; k < takeCh3; k++) bucket.push(ch3[i3++]);
-      for (let k = 0; k < 9; k++) bucket.push(ch4[i4++]);
-      for (let k = 0; k < takeCh5; k++) bucket.push(ch5[i5++]);
+      for (let k = 0; k < 8; k++) pushIfDefined(bucket, ch1Normal, i1n++);
+      for (let k = 0; k < 2; k++) pushIfDefined(bucket, ch1Crit, i1c++);
+      pushIfDefined(bucket, ch2, i2++);
+      for (let k = 0; k < takeCh3; k++) pushIfDefined(bucket, ch3, i3++);
+      for (let k = 0; k < 9; k++) pushIfDefined(bucket, ch4, i4++);
+      for (let k = 0; k < takeCh5; k++) pushIfDefined(bucket, ch5, i5++);
       bucket.sort((a, b) => a - b);
       sets.push(bucket);
     }

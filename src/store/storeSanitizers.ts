@@ -36,6 +36,8 @@ export const VALID_LICENSE_CLASSES = new Set<LicenseClass>([
 ]);
 
 const VALID_BANKS = new Set<QuestionBankKey>(['moto250', 'oto600']);
+const OTO600_CLASSES = new Set<LicenseClass>(['B', 'C1', 'C', 'D1', 'D2', 'D']);
+const MAX_IMPORT_JSON_BYTES = 5 * 1024 * 1024;
 
 export const DEFAULT_PERSISTED: PersistedData = {
   answers: {},
@@ -108,14 +110,7 @@ export function validateExamResult(
   if (typeof r.durationUsedSec !== 'number' || !Number.isFinite(r.durationUsedSec) || r.durationUsedSec < 0) {
     return null;
   }
-  if (!Array.isArray(r.questionIds)) return null;
-  if (
-    !r.questionIds.every(
-      (qid) => typeof qid === 'number' && Number.isFinite(qid) && Number.isInteger(qid),
-    )
-  ) {
-    return null;
-  }
+  if (!Array.isArray(r.questionIds) || r.questionIds.length === 0) return null;
   if (!r.answers || typeof r.answers !== 'object' || Array.isArray(r.answers)) return null;
   if (
     typeof r.correctCount !== 'number' ||
@@ -149,7 +144,24 @@ export function validateExamResult(
     return null;
   }
 
-  const validIdSet = r.bank === 'oto600' ? validIds600 : validIds250;
+  const inferredBank: QuestionBankKey =
+    r.bank === 'oto600' || r.bank === 'moto250'
+      ? r.bank
+      : r.licenseClass !== undefined && OTO600_CLASSES.has(r.licenseClass as LicenseClass)
+        ? 'oto600'
+        : 'moto250';
+  const validIdSet = inferredBank === 'oto600' ? validIds600 : validIds250;
+  if (
+    !r.questionIds.every(
+      (qid) =>
+        typeof qid === 'number' &&
+        Number.isFinite(qid) &&
+        Number.isInteger(qid) &&
+        validIdSet.has(qid),
+    )
+  ) {
+    return null;
+  }
   const cleanedAnswers = cleanRecord(r.answers, validIdSet, 3);
 
   return {
@@ -222,6 +234,9 @@ export function parseAndValidateProgressJson(
   validIds250: Set<number>,
   validIds600: Set<number>,
 ): { ok: true; data: PersistedData } | { ok: false; error: string } {
+  if (typeof raw !== 'string' || raw.length > MAX_IMPORT_JSON_BYTES) {
+    return { ok: false, error: 'Tệp JSON vượt quá kích thước cho phép (tối đa 5MB).' };
+  }
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);

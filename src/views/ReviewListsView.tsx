@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Bookmark, Flame, RefreshCw } from 'lucide-react';
 import { useActiveBank } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
@@ -8,11 +8,7 @@ interface ReviewListsViewProps {
 }
 
 export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
-  const { questions, questionById, answers, wrongCounts, bookmarks } = useActiveBank();
-
-  // Snapshot IDs for 'current-wrong' on mount/refresh so answering correctly doesn't yank the current card mid-view,
-  // while the global store badge updates instantaneously!
-  const [refreshTick, setRefreshTick] = useState(0);
+  const { bank, questions, questionById, answers, wrongCounts, bookmarks } = useActiveBank();
 
   const liveWrongIds = useMemo(
     () =>
@@ -22,12 +18,17 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
     [questions, answers],
   );
 
-  const [snapshotWrongIds] = useState<number[]>(() => liveWrongIds);
-  const displayedWrongIds = useMemo(() => {
-    if (refreshTick === 0) return snapshotWrongIds;
-    return liveWrongIds;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refreshTick, snapshotWrongIds]);
+  // Snapshot IDs for 'current-wrong' on mount/bank-change/refresh so answering correctly doesn't yank
+  // the active question mid-view, while the global store badge updates instantaneously.
+  const [displayedWrongIds, setDisplayedWrongIds] = useState<number[]>(() => liveWrongIds);
+  const prevBankRef = useRef(bank);
+
+  useEffect(() => {
+    if (prevBankRef.current !== bank) {
+      prevBankRef.current = bank;
+      setDisplayedWrongIds(liveWrongIds);
+    }
+  }, [bank, liveWrongIds]);
 
   const listQuestions = useMemo(() => {
     if (kind === 'current-wrong') {
@@ -81,10 +82,12 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
           </div>
         </div>
 
-        {kind === 'current-wrong' && displayedWrongIds.length !== liveWrongIds.length && (
+        {kind === 'current-wrong' &&
+          (displayedWrongIds.length !== liveWrongIds.length ||
+            displayedWrongIds.some((id, idx) => liveWrongIds[idx] !== id)) && (
           <button
             type="button"
-            onClick={() => setRefreshTick((t) => t + 1)}
+            onClick={() => setDisplayedWrongIds(liveWrongIds)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-700 dark:text-emerald-200 text-xs font-bold transition"
           >
             <RefreshCw className="w-3.5 h-3.5" />
