@@ -17,6 +17,7 @@ import {
 import type { Question, StudyLaunchFilter } from '../types';
 import { useActiveBank } from '../store/useAppStore';
 import { QuestionRunner } from '../components/QuestionRunner';
+import { matchesVietnameseQuery } from '../utils/vietnamese';
 
 interface StudyViewProps {
   initialFilter?: StudyLaunchFilter;
@@ -193,7 +194,7 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
   }, [TOPICS, questions, answers]);
 
   const filteredQuestions = useMemo(() => {
-    const qLower = searchQuery.trim().toLowerCase();
+    const qTrimmed = searchQuery.trim();
     return questions.filter((q) => {
       if (scope === 'critical' && !q.isCritical) return false;
       if (typeof scope === 'number' && q.chapterId !== scope) return false;
@@ -204,9 +205,9 @@ export const StudyView: React.FC<StudyViewProps> = ({ initialFilter }) => {
       if (subFilter === 'critical' && !q.isCritical) return false;
       if (subFilter === 'with-image' && !q.image) return false;
 
-      if (qLower) {
-        const hay = `${q.id} ${q.question} ${q.options.join(' ')}`.toLowerCase();
-        if (!hay.includes(qLower)) return false;
+      if (qTrimmed) {
+        const hay = `${q.id} ${q.question} ${q.options.join(' ')}`;
+        if (!matchesVietnameseQuery(hay, qTrimmed)) return false;
       }
       return true;
     });

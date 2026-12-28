@@ -81,6 +81,7 @@ export const TopNav: React.FC<TopNavProps> = ({
               onClick={() => onNavigate('analytics')}
               className="xl:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-sky-600 dark:text-sky-400 transition"
               title="Kết quả & Thống kê"
+              aria-label="Kết quả và Thống kê"
             >
               <BarChart3 className="w-4 h-4" />
             </button>
@@ -90,6 +91,7 @@ export const TopNav: React.FC<TopNavProps> = ({
             onClick={onOpenSettings}
             className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 transition"
             title="Cài đặt"
+            aria-label="Cài đặt và Sao lưu"
           >
             <Settings className="w-4 h-4" />
           </button>

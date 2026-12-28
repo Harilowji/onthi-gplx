@@ -45,6 +45,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
   const [examAnswers, setExamAnswers] = useState<Record<number, number>>({});
   const [remainingSec, setRemainingSec] = useState(config.durationSec);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [showExitModal, setShowExitModal] = useState(false);
   const [currentResult, setCurrentResult] = useState<ExamResult | null>(
     externalReviewResult ?? null,
   );
@@ -119,18 +120,19 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
   finalizeExamRef.current = finalizeExam;
 
-  // Close submit modal with Escape
+  // Close submit or exit modal with Escape
   useEffect(() => {
-    if (!showSubmitModal) return;
+    if (!showSubmitModal && !showExitModal) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
         setShowSubmitModal(false);
+        setShowExitModal(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showSubmitModal]);
+  }, [showSubmitModal, showExitModal]);
 
   // Monotonic deadline countdown timer (immune to answer-click resets and tab throttling drift)
   useEffect(() => {
@@ -164,6 +166,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
     deadlineMsRef.current = Date.now() + config.durationSec * 1000;
     setRemainingSec(config.durationSec);
     setShowSubmitModal(false);
+    setShowExitModal(false);
     setCurrentResult(null);
     setStage('active');
   };
@@ -201,12 +204,62 @@ export const ExamView: React.FC<ExamViewProps> = ({
           </div>
           <button
             type="button"
-            onClick={() => setStage('hub')}
+            onClick={() => {
+              if (Object.keys(examAnswers).length > 0) {
+                setShowExitModal(true);
+              } else {
+                setStage('hub');
+              }
+            }}
             className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-300 transition"
           >
             Thoát bài thi
           </button>
         </div>
+
+        {showExitModal && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4"
+            onClick={() => setShowExitModal(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="exit-exam-modal-title"
+          >
+            <div
+              className="w-full max-w-md glass-card rounded-2xl p-6 space-y-4 border border-slate-200 dark:border-white/15"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center gap-2.5 text-amber-600 dark:text-amber-400">
+                <AlertTriangle className="w-5 h-5 shrink-0" />
+                <h3 id="exit-exam-modal-title" className="text-base font-bold text-slate-900 dark:text-white">
+                  Xác nhận thoát bài thi?
+                </h3>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Bạn đã chọn đáp án cho <strong>{Object.keys(examAnswers).length}/{activeQuestions.length}</strong> câu. Nếu thoát ngay bây giờ, bài thi sẽ không được lưu vào lịch sử.
+              </p>
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowExitModal(false)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 transition"
+                >
+                  Tiếp tục làm bài
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowExitModal(false);
+                    setStage('hub');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs sm:text-sm font-bold text-white transition"
+                >
+                  Thoát &amp; hủy bài
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         <QuestionRunner
           questions={activeQuestions}

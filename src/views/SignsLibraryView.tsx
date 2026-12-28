@@ -4,6 +4,7 @@ import type { SignGroup, StudyLaunchFilter, TrafficSign } from '../types';
 import { QUESTION_BY_ID_250, QUESTIONS_600, SIGNS } from '../data';
 import { useActiveBank } from '../store/useAppStore';
 import { resolveAssetUrl } from '../utils/assets';
+import { matchesVietnameseQuery } from '../utils/vietnamese';
 
 interface SignsLibraryViewProps {
   onJumpToQuestion: (filter: StudyLaunchFilter) => void;
@@ -92,12 +93,12 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
   }, []);
 
   const filteredSigns = useMemo(() => {
-    const qLower = query.trim().toLowerCase();
+    const qTrimmed = query.trim();
     return SIGNS.filter((s) => {
       if (group !== 'ALL' && s.group !== group) return false;
-      if (qLower) {
-        const hay = `${s.code} ${s.name} ${s.description}`.toLowerCase();
-        if (!hay.includes(qLower)) return false;
+      if (qTrimmed) {
+        const hay = `${s.code} ${s.name} ${s.description}`;
+        if (!matchesVietnameseQuery(hay, qTrimmed)) return false;
       }
       return true;
     });
@@ -143,6 +144,7 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
             {query && (
               <button
                 type="button"
+                aria-label="Xóa từ khóa tìm kiếm"
                 onClick={() => setQuery('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white"
               >
@@ -158,8 +160,18 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
 
       {/* Horizontal Card List matching 474.jpg */}
       {filteredSigns.length === 0 ? (
-        <div className="glass-card rounded-2xl p-10 text-center text-slate-600 dark:text-slate-300">
-          Không tìm thấy biển báo nào phù hợp với từ khóa &ldquo;{query}&rdquo;.
+        <div className="glass-card rounded-2xl p-10 text-center flex flex-col items-center gap-3 text-slate-600 dark:text-slate-300">
+          <p>Không tìm thấy biển báo nào phù hợp với từ khóa &ldquo;{query}&rdquo;.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setGroup('ALL');
+            }}
+            className="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-bold transition"
+          >
+            Đặt lại bộ lọc
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
@@ -223,6 +235,7 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
               </div>
               <button
                 type="button"
+                aria-label="Đóng chi tiết biển báo"
                 onClick={() => setSelectedSign(null)}
                 className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               >

@@ -15,7 +15,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setConfirmReset(false);
+      setStatusMsg(null);
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -94,6 +98,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           </div>
           <button
             type="button"
+            aria-label="Đóng cài đặt"
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
           >
