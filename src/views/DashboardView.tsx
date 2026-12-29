@@ -57,14 +57,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const latestExam = examHistory.find((r) => (r.licenseClass ?? 'A') === licenseClass);
   const classExamCount = examHistory.filter((r) => (r.licenseClass ?? 'A') === licenseClass).length;
 
+  const practicalCardDesc =
+    licenseClass === 'A1'
+      ? '4 bài thi liên hoàn Hạng A1 (≤125cc), bảng trừ điểm & mẹo xe số/ga'
+      : licenseClass === 'A'
+        ? '4 bài thi liên hoàn Hạng A (>125cc), bảng trừ điểm & mẹo xe côn tay'
+        : licenseClass === 'B1'
+          ? '4 bài thi mô tô 3 bánh Hạng B1, thông số làn & mẹo giữ cân bằng'
+          : `11 bài thi sa hình ô tô (${config.label}), bảng trừ điểm & lỗi truất quyền`;
+
+  const headerSubtitle = `${config.vehicleDesc} • Bộ đề Cục CSGT (Công văn 2262 & QĐ 2560, từ 01/06/2025)`;
+
   return (
     <div className="min-h-screen pb-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
         {/* TOP HEADER */}
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
             {/* Traffic Light Triangle 2026 Emblem */}
-            <div className="relative w-14 h-14 rounded-2xl bg-slate-900 dark:bg-gradient-to-br dark:from-amber-400/20 dark:via-slate-800 dark:to-sky-500/20 border border-amber-400/45 flex flex-col items-center justify-center shadow-lg shadow-amber-500/10">
+            <div className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-slate-900 dark:bg-gradient-to-br dark:from-amber-400/20 dark:via-slate-800 dark:to-sky-500/20 border border-amber-400/45 flex flex-col items-center justify-center shadow-lg shadow-amber-500/10">
               <div className="flex items-center gap-1 mb-0.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-sm shadow-red-500/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-sm shadow-amber-400/70" />
@@ -73,38 +84,41 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="text-[11px] font-extrabold tracking-wider text-amber-300">2026</span>
             </div>
 
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 min-w-0">
+                <h1 className="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
                   {questions.length} câu hỏi Ôn thi lý thuyết GPLX
                 </h1>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F5C451] text-slate-950 font-extrabold text-xs tracking-wide shadow">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F5C451] text-slate-950 font-extrabold text-xs tracking-wide shadow shrink-0 whitespace-nowrap">
                   {config.label.toUpperCase()}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                {config.vehicleDesc} • Bộ đề Cục CSGT (Công văn 2262 &amp; QĐ 2560, từ 01/06/2025)
+              <p
+                className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 truncate"
+                title={headerSubtitle}
+              >
+                {headerSubtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap self-end sm:self-auto">
             <ThemeToggleButton />
             <button
               type="button"
               onClick={() => onNavigate('analytics')}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-semibold transition"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-700 dark:text-sky-300 text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap"
             >
-              <BarChart3 className="w-4 h-4" />
+              <BarChart3 className="w-4 h-4 shrink-0" />
               Thống kê
             </button>
             <button
               type="button"
               onClick={onOpenSettings}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap"
               title="Cài đặt & Sao lưu"
             >
-              <Settings className="w-4 h-4" />
+              <Settings className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Cài đặt</span>
             </button>
           </div>
@@ -124,7 +138,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   type="button"
                   data-testid={`license-${item.code}`}
                   onClick={() => updateSettings({ licenseClass: item.code })}
-                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition border ${
+                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border ${
                     active
                       ? 'bg-[#F5C451] text-slate-950 border-amber-400 shadow-sm'
                       : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-900/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10'
@@ -146,7 +160,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
-                Tiến độ học lý thuyết
+                Tiến độ ôn tập (Học tập &amp; Thi thử)
               </span>
               <div className="flex items-baseline gap-2 mt-0.5">
                 <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
@@ -388,7 +402,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div>
                 <div className="text-base font-bold text-slate-900 dark:text-white">Sa hình</div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  4 bài thi liên hoàn Hạng A (&gt;125cc), bảng trừ điểm &amp; mẹo xe côn tay
+                  {practicalCardDesc}
                 </p>
               </div>
             </button>

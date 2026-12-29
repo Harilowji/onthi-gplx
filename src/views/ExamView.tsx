@@ -192,6 +192,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
     [classExamHistory],
   );
 
+  const activeExamOrderById = useMemo(
+    () => Object.fromEntries(activeQuestions.map((q, idx) => [q.id, idx + 1])),
+    [activeQuestions],
+  );
+
   if (stage === 'active') {
     const unanswered = activeQuestions.filter((q) => examAnswers[q.id] === undefined).length;
     return (
@@ -270,6 +275,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           }
           remainingSec={remainingSec}
           onRequestSubmitExam={() => setShowSubmitModal(true)}
+          examOrderById={activeExamOrderById}
         />
 
         {showSubmitModal && (
@@ -320,6 +326,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
     const resultQs: Question[] = currentResult.questionIds
       .map((id) => questionById[id])
       .filter(Boolean);
+    const resultOrderById: Record<number, number> = Object.fromEntries(
+      resultQs.map((q, idx) => [q.id, idx + 1]),
+    );
     const reviewQuestions = onlyShowWrong
       ? resultQs.filter((q) => currentResult.answers[q.id] !== q.correctIndex)
       : resultQs;
@@ -381,8 +390,8 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   </strong>
                   {currentResult.failedCritical && (
                     <span className="ml-2 text-red-600 dark:text-red-300 font-semibold">
-                      • Sai {critWrongQs.length} câu điểm liệt (Câu{' '}
-                      {critWrongQs.map((q) => q.id).join(', ')})
+                      • Sai {critWrongQs.length} câu điểm liệt (
+                      {critWrongQs.map((q) => `Câu ${resultOrderById[q.id]} (#${q.id})`).join(', ')})
                     </span>
                   )}
                 </p>
@@ -447,6 +456,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
           questions={reviewQuestions}
           mode="review"
           examAnswers={currentResult.answers}
+          examOrderById={resultOrderById}
           emptyMessage={`Chúc mừng! Bạn đã làm đúng toàn bộ ${currentResult.totalCount}/${currentResult.totalCount} câu trong bài thi này.`}
         />
       </div>

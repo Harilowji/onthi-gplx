@@ -19,7 +19,7 @@ export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({ compact = 
       type="button"
       onClick={handleToggle}
       data-testid="theme-toggle"
-      className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300/90 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition"
+      className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300/90 dark:bg-slate-800/90 dark:hover:bg-slate-700 border border-slate-300 dark:border-white/10 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap"
       title={isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
       aria-label="Chuyển đổi giao diện Sáng / Tối"
     >

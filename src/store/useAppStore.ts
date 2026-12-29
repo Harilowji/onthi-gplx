@@ -130,10 +130,12 @@ export const useAppStore = create<AppState>()(
           const qs = getQuestionsForBank(bank);
           const qMap = getQuestionMapForBank(bank);
           if (bank === 'oto600') {
+            const nextAnswers = { ...(state.answers600 ?? {}) };
             const nextWrong = { ...(state.wrongCounts600 ?? {}) };
             for (const qid of result.questionIds) {
               const chosen = result.answers[qid];
               if (chosen === undefined) continue;
+              nextAnswers[qid] = chosen;
               const q = qMap[qid] ?? qs.find((item) => item.id === qid);
               if (q && chosen !== q.correctIndex) {
                 nextWrong[qid] = (nextWrong[qid] ?? 0) + 1;
@@ -141,13 +143,16 @@ export const useAppStore = create<AppState>()(
             }
             return {
               examHistory: [result, ...state.examHistory].slice(0, 100),
+              answers600: nextAnswers,
               wrongCounts600: nextWrong,
             };
           }
+          const nextAnswers = { ...state.answers };
           const nextWrongCounts = { ...state.wrongCounts };
           for (const qid of result.questionIds) {
             const chosen = result.answers[qid];
             if (chosen === undefined) continue;
+            nextAnswers[qid] = chosen;
             const q = qMap[qid] ?? qs.find((item) => item.id === qid);
             if (q && chosen !== q.correctIndex) {
               nextWrongCounts[qid] = (nextWrongCounts[qid] ?? 0) + 1;
@@ -155,6 +160,7 @@ export const useAppStore = create<AppState>()(
           }
           return {
             examHistory: [result, ...state.examHistory].slice(0, 100),
+            answers: nextAnswers,
             wrongCounts: nextWrongCounts,
           };
         });

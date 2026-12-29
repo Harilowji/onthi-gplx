@@ -96,7 +96,9 @@ export function App() {
               : view === 'cheatsheet'
                 ? `Tốc độ, sa hình, ${config.criticalTotal} câu điểm liệt & cặp biển hay nhầm (${config.label})`
                 : view === 'practical'
-                  ? `Hướng dẫn bài thi thực hành cho ${config.vehicleDesc} & quy định trừ điểm`
+                  ? config.bank === 'oto600'
+                    ? `11 bài thi sa hình ô tô (${config.vehicleDesc}) & bảng trừ điểm`
+                    : `4 bài thi sa hình mô tô (${config.vehicleDesc}) & quy định trừ điểm`
                   : VIEW_TITLES[view].subtitle
           }
           onNavigate={(v) => navigate(v)}

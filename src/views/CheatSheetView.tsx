@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   GitMerge,
   ShieldAlert,
   Target,
@@ -10,111 +11,18 @@ import {
 import type { StudyLaunchFilter } from '../types';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { resolveAssetUrl } from '../utils/assets';
+import {
+  MOTO_CRITICAL_TIPS,
+  MOTO_KEY_NUMBERS,
+  OTO_CRITICAL_TIPS,
+  OTO_EXTRA_TIPS,
+  OTO_KEY_NUMBERS,
+  type TextSegment,
+} from '../data/cheatSheetData';
 
 interface CheatSheetViewProps {
   onJumpToStudy: (filter: StudyLaunchFilter) => void;
 }
-
-interface KeyNumberItem {
-  badge: string;
-  content: React.ReactNode;
-}
-
-const KEY_NUMBERS: KeyNumberItem[] = [
-  {
-    badge: '16',
-    content: (
-      <>
-        Đủ 16 tuổi đến dưới 18 tuổi: chỉ được điều khiển{' '}
-        <strong className="text-slate-900 dark:text-white">xe gắn máy</strong> (&lt; 50 cm³ hoặc công suất điện &le; 4 kW).
-      </>
-    ),
-  },
-  {
-    badge: '18',
-    content: (
-      <>
-        Đủ 18 tuổi: được cấp GPLX mô tô hạng <strong className="text-slate-900 dark:text-white">A1</strong> (và hạng{' '}
-        <strong className="text-slate-900 dark:text-white">A, B</strong>) theo quy định.
-      </>
-    ),
-  },
-  {
-    badge: '125',
-    content: (
-      <>
-        A1: mô tô hai bánh đến <strong className="text-slate-900 dark:text-white">125 cm³</strong> hoặc động cơ điện
-        đến <strong className="text-slate-900 dark:text-white">11 kW</strong>; không điều khiển mô tô ba bánh.
-      </>
-    ),
-  },
-  {
-    badge: 'A',
-    content: (
-      <>
-        Hạng A: được điều khiển mô tô hai bánh trên{' '}
-        <strong className="text-slate-900 dark:text-white">125 cm³ / trên 11 kW</strong> và các xe thuộc hạng A1.
-      </>
-    ),
-  },
-  {
-    badge: '12',
-    content: (
-      <>
-        GPLX có <strong className="text-slate-900 dark:text-white">12 điểm</strong>; nếu chưa bị trừ hết điểm và 12
-        tháng không bị trừ thêm thì được phục hồi đủ 12 điểm. (Trừ hết 12 điểm: chờ ít nhất{' '}
-        <strong className="text-slate-900 dark:text-white">06 tháng</strong> và thi kiểm tra lại kiến thức).
-      </>
-    ),
-  },
-  {
-    badge: '6',
-    content: (
-      <>
-        Tốc độ mô tô trong khu đông dân cư: đường đôi / đường một chiều từ 2 làn xe cơ giới:{' '}
-        <strong className="text-slate-900 dark:text-white">60 km/h</strong>; đường hai chiều / đường một chiều 1 làn xe
-        cơ giới: <strong className="text-slate-900 dark:text-white">50 km/h</strong>.
-      </>
-    ),
-  },
-  {
-    badge: '7',
-    content: (
-      <>
-        Ngoài khu đông dân cư: đường đôi / đường một chiều từ 2 làn xe cơ giới:{' '}
-        <strong className="text-slate-900 dark:text-white">70 km/h</strong>; đường hai chiều / đường một chiều 1 làn xe
-        cơ giới: <strong className="text-slate-900 dark:text-white">60 km/h</strong>.
-      </>
-    ),
-  },
-  {
-    badge: '5',
-    content: (
-      <>
-        Dừng chờ tàu hỏa tại đường ngang không rào chắn: dừng trước vạch dừng và cách ray ngoài cùng
-        tối thiểu <strong className="text-slate-900 dark:text-white">5 mét</strong>.
-      </>
-    ),
-  },
-  {
-    badge: '0',
-    content: (
-      <>
-        Nồng độ cồn: <strong className="text-slate-900 dark:text-white">Nghiêm cấm tuyệt đối (0 mg/L)</strong> khi điều
-        khiển ô tô, mô tô, xe gắn máy, xe đạp tham gia giao thông.
-      </>
-    ),
-  },
-  {
-    badge: '22h',
-    content: (
-      <>
-        Trong khu đông dân cư từ <strong className="text-slate-900 dark:text-white">22:00 đến 05:00 sáng</strong>: không
-        được bấm còi; khi xin vượt chỉ báo hiệu bằng đèn.
-      </>
-    ),
-  },
-];
 
 const CONFUSING_SIGN_PAIRS = [
   {
@@ -156,11 +64,27 @@ function formatScaleLabel(scale: number): string {
   return `Cỡ Rất lớn ${scale}%`;
 }
 
+function renderSegments(segments: TextSegment[]) {
+  return segments.map((seg, idx) =>
+    seg.bold ? (
+      <strong key={idx} className="text-slate-900 dark:text-white">
+        {seg.text}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{seg.text}</React.Fragment>
+    ),
+  );
+}
+
 export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy }) => {
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const { bank, config, questions } = useActiveBank();
   const fontScale = settings.cheatSheetFontScale ?? 100;
+  const isOto = bank === 'oto600';
+
+  const keyNumbers = isOto ? OTO_KEY_NUMBERS : MOTO_KEY_NUMBERS;
+  const criticalTips = isOto ? OTO_CRITICAL_TIPS : MOTO_CRITICAL_TIPS;
 
   const setFontScale = (next: number) => {
     const clamped = Math.min(140, Math.max(85, next));
@@ -168,15 +92,17 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
   };
 
   return (
-    <div className="max-w-4xl mx-auto pb-28 space-y-6">
-      {/* Main Coral Header matching 476.jpg */}
+    <div className="max-w-4xl mx-auto pb-36 sm:pb-32 space-y-6">
+      {/* Main Coral Header */}
       <div className="space-y-2 px-1">
         <h2 className="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-rose-500 dark:text-[#F4A29E]">
           GHI NHỚ NHANH {questions.length} CÂU ({config.label.toUpperCase()})
         </h2>
         <div className="flex items-center gap-2 text-base sm:text-lg font-bold text-sky-600 dark:text-[#60A5FA]">
           <Target className="w-5 h-5 shrink-0" aria-hidden="true" />
-          <span>Mốc số phải nhớ</span>
+          <span>
+            Mốc số phải nhớ {isOto ? '— Bộ 600 câu Ô tô (Luật 2024)' : '— Bộ 250 câu Mô tô'}
+          </span>
         </div>
       </div>
 
@@ -185,22 +111,51 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
         className="space-y-6"
         style={{ fontSize: `${fontScale}%` }}
       >
-        {/* 2-Column Key Numbers Card matching 476.jpg */}
+        {/* 2-Column Key Numbers Card */}
         <section className="rounded-2xl bg-white dark:bg-[#161E2E] border border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10 shadow-sm dark:shadow-lg">
-          {KEY_NUMBERS.map((item) => (
+          {keyNumbers.map((item) => (
             <div
-              key={item.badge}
+              key={`${bank}-${item.badge}`}
               className="flex items-start gap-3 sm:gap-4 px-4 sm:px-6 py-4"
             >
-              <div className="w-14 sm:w-16 shrink-0 text-center font-extrabold text-[1.3em] text-sky-600 dark:text-[#60A5FA] tabular-nums leading-tight pt-0.5">
+              <div className="min-w-[4.25rem] sm:min-w-[5rem] px-2.5 py-1 rounded-xl bg-sky-500/10 border border-sky-500/20 shrink-0 whitespace-nowrap text-center font-extrabold text-[1.2em] text-sky-600 dark:text-[#60A5FA] tabular-nums leading-tight">
                 {item.badge}
               </div>
-              <p className="flex-1 text-[0.95em] text-slate-700 dark:text-slate-200 leading-relaxed">
-                {item.content}
+              <p className="flex-1 min-w-0 text-[0.95em] text-slate-700 dark:text-slate-200 leading-relaxed pt-0.5">
+                {renderSegments(item.segments)}
               </p>
             </div>
           ))}
         </section>
+
+        {/* Bộ mẹo chuyên sâu cho 600 câu Ô tô */}
+        {isOto && (
+          <section className="glass-card rounded-2xl p-5 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <BookOpen className="w-5 h-5 text-sky-500 dark:text-sky-400 shrink-0" />
+              <h3 className="text-[1.05em] font-bold text-slate-900 dark:text-white">
+                Bộ mẹo trọng tâm riêng cho 600 câu hỏi Ô tô
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {OTO_EXTRA_TIPS.map((group) => (
+                <div
+                  key={group.title}
+                  className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 p-4 space-y-2"
+                >
+                  <div className="text-[0.92em] font-extrabold text-sky-600 dark:text-sky-300">
+                    {group.title}
+                  </div>
+                  <ul className="space-y-1.5 text-[0.86em] text-slate-700 dark:text-slate-200 leading-relaxed">
+                    {group.bullets.map((b, i) => (
+                      <li key={i}>• {b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Quy tắc giải sa hình 5 bước */}
         <section className="glass-card rounded-2xl p-5 space-y-4">
@@ -252,34 +207,25 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
           </div>
         </section>
 
-        {/* Nhóm 20 câu điểm liệt */}
+        {/* Nhóm câu điểm liệt */}
         <section className="glass-card rounded-2xl p-5 space-y-3">
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="w-5 h-5 text-red-500 dark:text-red-400 shrink-0" />
             <h3 className="text-[1.05em] font-bold text-slate-900 dark:text-white">
-              Mẹo nhận diện nhanh {config.criticalTotal} câu điểm liệt ({bank === 'oto600' ? 'bộ 600 câu' : '14–21, 23, 39–40, 43–44, 49–51, 54, 56–58'})
+              Mẹo nhận diện nhanh {config.criticalTotal} câu điểm liệt ({isOto ? 'bộ 600 câu ô tô' : '14–21, 23, 39–40, 43–44, 49–51, 54, 56–58'})
             </h3>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[0.9em] text-slate-700 dark:text-slate-200">
-            <li className="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
-              • Thấy đáp án chứa cụm <strong className="text-slate-900 dark:text-white">&ldquo;Bị nghiêm cấm&rdquo;</strong>,{' '}
-              <strong className="text-slate-900 dark:text-white">&ldquo;Không được phép&rdquo;</strong>,{' '}
-              <strong className="text-slate-900 dark:text-white">&ldquo;Không được vượt&rdquo;</strong> → chọn ngay!
-            </li>
-            <li className="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
-              • Câu hỏi rượu bia: chọn <strong className="text-slate-900 dark:text-white">&ldquo;Người điều khiển&rdquo;</strong> (câu 19 không cấm người ngồi sau).
-            </li>
-            <li className="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
-              • Giao xe cho người chưa đủ tuổi / không GPLX / hết 12 điểm → <strong className="text-slate-900 dark:text-white">Cả ba ý trên</strong>.
-            </li>
-            <li className="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
-              • Đội mũ bảo hiểm: bắt buộc <strong className="text-slate-900 dark:text-white">cả người lái và người ngồi sau</strong> + cài quai đúng quy cách.
-            </li>
+            {criticalTips.map((tip, idx) => (
+              <li key={idx} className="p-3 rounded-xl bg-red-500/10 border border-red-500/25">
+                • {renderSegments(tip.segments)}
+              </li>
+            ))}
           </ul>
           <button
             type="button"
             onClick={() => onJumpToStudy({ chapterId: 'critical' })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white font-bold text-xs sm:text-sm transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500 hover:bg-red-400 text-white font-bold text-xs sm:text-sm"
           >
             <ShieldAlert className="w-4 h-4" />
             Mở ôn ngay {config.criticalTotal} câu điểm liệt
@@ -311,6 +257,8 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
                         <img
                           src={resolveAssetUrl(item.img)}
                           alt={item.name}
+                          loading="lazy"
+                          decoding="async"
                           className="max-h-20 object-contain"
                         />
                       </div>
@@ -326,7 +274,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
         </section>
       </div>
 
-      {/* Sticky Bottom Font Size Control Bar matching 476.jpg */}
+      {/* Sticky Bottom Font Size Control Bar */}
       <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-white/15 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
@@ -334,7 +282,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
               type="button"
               onClick={() => setFontScale(fontScale + 15)}
               disabled={fontScale >= 140}
-              className="p-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-800 dark:text-slate-100 transition"
+              className="p-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-800 dark:text-slate-100"
               title="Phóng to cỡ chữ (+15%)"
               aria-label="Phóng to cỡ chữ"
             >
@@ -344,7 +292,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
               type="button"
               onClick={() => setFontScale(fontScale - 15)}
               disabled={fontScale <= 85}
-              className="p-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-800 dark:text-slate-100 transition"
+              className="p-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 text-slate-800 dark:text-slate-100"
               title="Thu nhỏ cỡ chữ (-15%)"
               aria-label="Thu nhỏ cỡ chữ"
             >
@@ -355,7 +303,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
           <button
             type="button"
             onClick={() => setFontScale(100)}
-            className="px-4 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-sm font-semibold text-slate-800 dark:text-slate-200 transition"
+            className="px-4 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-sm font-semibold text-slate-800 dark:text-slate-200"
             title="Nhấn để đặt lại cỡ chữ mặc định (100%)"
           >
             {formatScaleLabel(fontScale)}

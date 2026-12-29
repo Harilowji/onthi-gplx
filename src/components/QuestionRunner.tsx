@@ -29,6 +29,8 @@ interface QuestionRunnerProps {
   // Exam timer & submission
   remainingSec?: number;
   onRequestSubmitExam?: () => void;
+  /** Maps original question ID -> 1-based position in the exam (for exam & review modes) */
+  examOrderById?: Record<number, number>;
   wrongCountById?: Record<number, number>;
   headerExtra?: React.ReactNode;
   emptyMessage?: string;
@@ -42,6 +44,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   onSelectExamOption,
   remainingSec,
   onRequestSubmitExam,
+  examOrderById,
   wrongCountById,
   headerExtra,
   emptyMessage = 'Không có câu hỏi nào phù hợp với bộ lọc hiện tại.',
@@ -196,20 +199,34 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   };
 
   const answeredCount = questions.filter((q) => activeAnswers[q.id] !== undefined).length;
+  const isExamFlow = mode === 'exam' || mode === 'review';
+  const currentExamPos = isExamFlow ? (examOrderById?.[currentQ.id] ?? currentIndex + 1) : null;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       {/* LEFT PANE (68% -> 8/12 cols on desktop) */}
-      <div className="lg:col-span-8 flex flex-col gap-4">
-        <div className="glass-card rounded-2xl p-5 sm:p-6">
+      <div className="lg:col-span-8 flex flex-col gap-3">
+        <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col min-h-[440px] lg:min-h-[540px]">
+          <div className="flex-1">
           {/* Question Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-white/10">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/35 dark:border-sky-400/30 text-sky-700 dark:text-sky-300 font-bold text-sm tabular-nums">
-                Câu {currentQ.id}
-                <span className="ml-1.5 text-xs font-normal text-sky-600/80 dark:text-sky-400/80 tabular-nums">
-                  ({currentIndex + 1}/{questions.length})
-                </span>
+                {isExamFlow ? (
+                  <>
+                    Câu {currentExamPos}
+                    <span className="ml-1.5 text-xs font-semibold text-sky-600/85 dark:text-sky-400/85 tabular-nums">
+                      (#{currentQ.id})
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Câu {currentQ.id}
+                    <span className="ml-1.5 text-xs font-normal text-sky-600/80 dark:text-sky-400/80 tabular-nums">
+                      ({currentIndex + 1}/{questions.length})
+                    </span>
+                  </>
+                )}
               </span>
               {chapterMeta && (
                 <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -273,7 +290,11 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
             <QuestionImageFrame
               src={currentQ.image}
               alt={currentQ.imageAlt || `Hình minh họa câu ${currentQ.id}`}
-              caption={`Câu ${currentQ.id}: ${currentQ.question}`}
+              caption={
+                isExamFlow
+                  ? `Câu ${currentExamPos} (#${currentQ.id}): ${currentQ.question}`
+                  : `Câu ${currentQ.id}: ${currentQ.question}`
+              }
               nextImageSrc={nextQ?.image}
               externalOpen={lightboxOpen}
               onExternalOpenChange={setLightboxOpen}
@@ -281,7 +302,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
           )}
 
           {/* Answer Options */}
-          <div className="mt-4 flex flex-col gap-2.5">
+          <div key={currentQ.id} className="mt-4 flex flex-col gap-2.5">
             {currentQ.options.map((optText, idx) => {
               const isSelected = selectedOpt === idx;
               const isCorrectOption = idx === currentQ.correctIndex;
@@ -311,16 +332,16 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
 
               return (
                 <button
-                  key={idx}
+                  key={`${currentQ.id}-${idx}`}
                   type="button"
                   onClick={() => handleChooseOption(idx)}
                   disabled={mode === 'review'}
-                  className={`w-full min-h-[44px] text-left flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border transition-all ${cardCls} ${
+                  className={`w-full min-h-[44px] text-left flex items-start gap-3.5 p-3.5 sm:p-4 rounded-xl border ${cardCls} ${
                     mode === 'review' ? 'cursor-default' : 'cursor-pointer'
                   }`}
                 >
                   <span
-                    className={`shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold mt-0.5 transition ${badgeCls}`}
+                    className={`shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold mt-0.5 ${badgeCls}`}
                   >
                     {idx + 1}
                   </span>
@@ -376,51 +397,51 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
             </div>
           )}
 
-          {/* Bottom Navigation Bar */}
-          <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-              disabled={currentIndex === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-slate-800 dark:text-slate-100 transition"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              Câu trước
-            </button>
-
-            {settings.showKeyboardHints && (
-              <div className="hidden xl:flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                <Keyboard className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-                <span>[1-4] Chọn</span>
-                <span>•</span>
-                <span>[←/→] Chuyển câu</span>
-                {currentQ.image && (
-                  <>
-                    <span>•</span>
-                    <span>[Z] Phóng to ảnh</span>
-                  </>
-                )}
-                <span>•</span>
-                <span>[B] Đánh dấu</span>
-                {mode === 'study' && (
-                  <>
-                    <span>•</span>
-                    <span>[R] Làm lại</span>
-                  </>
-                )}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-              disabled={currentIndex >= questions.length - 1}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 disabled:pointer-events-none text-sm font-bold text-white dark:text-slate-950 transition"
-            >
-              Câu tiếp
-              <ChevronRight className="w-4 h-4" />
-            </button>
           </div>
+        </div>
+
+        {/* Sticky Bottom Navigation Bar (fixed position prevents vertical jumping across questions) */}
+        <div className="sticky bottom-3 z-20 glass-card rounded-2xl px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            disabled={currentIndex === 0}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-sm font-semibold text-slate-800 dark:text-slate-100 shrink-0 whitespace-nowrap"
+          >
+            <ChevronLeft className="w-4 h-4" />
+            Câu trước
+          </button>
+
+          {settings.showKeyboardHints && (
+            <div className="hidden xl:flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              <Keyboard className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0" />
+              <span>[1-4] Chọn</span>
+              <span>•</span>
+              <span>[←/→] Chuyển câu</span>
+              <span>•</span>
+              <span className={currentQ.image ? '' : 'opacity-45'} title={currentQ.image ? 'Phóng to ảnh' : 'Chỉ dùng khi câu có hình ảnh'}>
+                [Z] Phóng to ảnh
+              </span>
+              <span>•</span>
+              <span>[B] Đánh dấu</span>
+              {mode === 'study' && (
+                <>
+                  <span>•</span>
+                  <span className={selectedOpt !== undefined ? '' : 'opacity-45'}>[R] Làm lại</span>
+                </>
+              )}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
+            disabled={currentIndex >= questions.length - 1}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 disabled:pointer-events-none text-sm font-bold text-white dark:text-slate-950 shrink-0 whitespace-nowrap"
+          >
+            Câu tiếp
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
@@ -496,17 +517,22 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                 }
               }
 
+              const cellLabel = isExamFlow ? (examOrderById?.[q.id] ?? idx + 1) : q.id;
+              const cellTitle = isExamFlow
+                ? `Câu ${cellLabel} (#${q.id})${q.isCritical ? ' (Điểm liệt)' : ''}`
+                : `Câu ${q.id}${q.isCritical ? ' (Điểm liệt)' : ''}`;
+
               return (
                 <button
                   key={q.id}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`relative h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${cellCls} ${
+                  className={`relative h-9 rounded-lg border text-xs font-bold flex items-center justify-center ${cellCls} ${
                     isCurrent ? 'ring-2 ring-sky-500 dark:ring-sky-400 ring-offset-1 ring-offset-white dark:ring-offset-[#151E32]' : ''
                   }`}
-                  title={`Câu ${q.id}${q.isCritical ? ' (Điểm liệt)' : ''}`}
+                  title={cellTitle}
                 >
-                  {mode === 'exam' ? idx + 1 : q.id}
+                  {cellLabel}
                   {q.isCritical && (
                     <span
                       className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-red-500"

@@ -115,7 +115,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
             <button
               type="button"
               onClick={() => updateSettings({ theme: 'light' })}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-sm font-bold transition ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-sm font-bold ${
                 currentTheme === 'light'
                   ? 'bg-sky-500/15 border-sky-500 text-sky-700'
                   : 'bg-slate-100 dark:bg-slate-900/70 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
@@ -127,7 +127,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
             <button
               type="button"
               onClick={() => updateSettings({ theme: 'dark' })}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-sm font-bold transition ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-sm font-bold ${
                 currentTheme === 'dark'
                   ? 'bg-sky-500/20 border-sky-400 text-sky-300'
                   : 'bg-slate-100 dark:bg-slate-900/70 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
@@ -164,7 +164,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                 Hiển thị gợi ý phím tắt
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Hiện thanh phím tắt nhanh [1-4], [←/→], [Z], [B] dưới khung câu hỏi.
+                Hiện thanh phím tắt nhanh [1-4], [←/→], [Z], [B], [R] dưới khung câu hỏi.
               </div>
             </div>
             <input

@@ -18,6 +18,24 @@ interface AnalyticsViewProps {
   onStartExam: () => void;
 }
 
+function getEvenYAxisTicks(total: number): number[] {
+  if (total <= 0) return [0];
+  let step = 5;
+  if (total % 10 === 0) step = 10;
+  else if (total % 15 === 0) step = 15;
+  else if (total % 5 === 0) step = 5;
+  else step = Math.max(1, Math.ceil(total / 4));
+
+  const ticks: number[] = [];
+  for (let v = 0; v <= total; v += step) {
+    ticks.push(v);
+  }
+  if (ticks[ticks.length - 1] !== total) {
+    ticks.push(total);
+  }
+  return ticks;
+}
+
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   onReviewExam,
   onStartExam,
@@ -29,6 +47,11 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   const classExamHistory = useMemo(
     () => examHistory.filter((r) => (r.licenseClass ?? 'A') === licenseClass),
     [examHistory, licenseClass],
+  );
+
+  const yAxisTicks = useMemo(
+    () => getEvenYAxisTicks(config.totalQuestions),
+    [config.totalQuestions],
   );
 
   const stats = useMemo(() => {
@@ -130,7 +153,9 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
             <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
               {stats.totalCorrect} / {questions.length} đúng
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">Đã trả lời {stats.totalAnswered}/{questions.length} câu</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400">
+              Đã làm {stats.totalAnswered}/{questions.length} câu (Học tập &amp; Thi thử)
+            </div>
           </div>
         </div>
       </div>
@@ -172,7 +197,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
                     stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}
                   />
                   <XAxis dataKey="name" stroke={isDark ? '#94A3B8' : '#64748B'} fontSize={11} />
-                  <YAxis domain={[0, config.totalQuestions]} stroke={isDark ? '#94A3B8' : '#64748B'} fontSize={11} />
+                  <YAxis
+                    domain={[0, config.totalQuestions]}
+                    ticks={yAxisTicks}
+                    allowDecimals={false}
+                    stroke={isDark ? '#94A3B8' : '#64748B'}
+                    fontSize={11}
+                  />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: isDark ? '#0F172A' : '#FFFFFF',

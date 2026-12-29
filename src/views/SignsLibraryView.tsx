@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, ImageOff, Search, X } from 'lucide-react';
 import type { SignGroup, StudyLaunchFilter, TrafficSign } from '../types';
 import { QUESTION_BY_ID_250, QUESTIONS_600, SIGNS } from '../data';
 import { useActiveBank } from '../store/useAppStore';
@@ -56,6 +56,58 @@ function getRelatedIdsForBank(sign: TrafficSign, bank: 'moto250' | 'oto600'): nu
   return mapped;
 }
 
+function SignImage({
+  src,
+  alt,
+  containerClassName,
+  imgClassName,
+  lazy = true,
+}: {
+  src: string;
+  alt: string;
+  containerClassName: string;
+  imgClassName: string;
+  lazy?: boolean;
+}) {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const resolved = resolveAssetUrl(src);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setStatus('loaded');
+    } else {
+      setStatus('loading');
+    }
+  }, [resolved]);
+
+  return (
+    <div
+      className={`${containerClassName} flex items-center justify-center overflow-hidden ${
+        status === 'loaded'
+          ? 'bg-white border border-slate-200 dark:border-transparent shadow-inner'
+          : 'bg-slate-200/80 dark:bg-slate-800/90 border border-slate-200 dark:border-white/10'
+      } ${status === 'loading' ? 'animate-pulse' : ''}`}
+    >
+      {status === 'error' ? (
+        <ImageOff className="w-6 h-6 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+      ) : (
+        <img
+          ref={imgRef}
+          src={resolved}
+          alt={alt}
+          loading={lazy ? 'lazy' : undefined}
+          decoding="async"
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('error')}
+          className={`${imgClassName} ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
+    </div>
+  );
+}
+
 export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQuestion }) => {
   const { bank, questions } = useActiveBank();
   const [group, setGroup] = useState<'ALL' | SignGroup>('ALL');
@@ -108,7 +160,7 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
     <div className="max-w-5xl mx-auto space-y-4">
       {/* Horizontal Underline Tabs + Search Bar matching 474.jpg */}
       <div className="glass-card rounded-2xl overflow-hidden">
-        <div className="flex items-center overflow-x-auto border-b border-slate-200 dark:border-white/10 px-2 sm:px-4">
+        <div className="flex items-center flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap md:overflow-visible gap-x-1 border-b border-slate-200 dark:border-white/10 px-2 sm:px-4">
           {GROUP_TABS.map((t) => {
             const active = group === t.id;
             return (
@@ -116,14 +168,14 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
                 key={t.id}
                 type="button"
                 onClick={() => setGroup(t.id)}
-                className={`relative shrink-0 px-3.5 sm:px-4 py-3.5 text-xs sm:text-sm font-bold whitespace-nowrap transition border-b-2 ${
+                className={`relative shrink-0 px-3 py-3 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 ${
                   active
                     ? 'text-sky-600 dark:text-[#38BDF8] border-sky-600 dark:border-[#38BDF8]'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border-transparent'
                 }`}
               >
                 {t.label}
-                <span className="ml-1.5 text-[11px] opacity-75">
+                <span className="ml-1 text-[11px] opacity-75">
                   ({countsByGroup[t.id] ?? 0})
                 </span>
               </button>
@@ -182,14 +234,14 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
               onClick={() => setSelectedSign(sign)}
               className="w-full rounded-2xl bg-white hover:bg-sky-50/60 dark:bg-[#151E32] dark:hover:bg-[#1B2741] border border-slate-200 dark:border-white/10 hover:border-sky-500/45 dark:hover:border-sky-400/45 p-3.5 sm:p-4 text-left flex items-center gap-4 transition-all shadow-sm"
             >
-              {/* Left: Crisp Sign Image */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-white rounded-xl p-2 flex items-center justify-center border border-slate-200 dark:border-transparent shadow-inner">
-                <img
-                  src={resolveAssetUrl(sign.image)}
-                  alt={`${sign.code} - ${sign.name}`}
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
+              {/* Left: Crisp Sign Image with theme-synced loading skeleton */}
+              <SignImage
+                src={sign.image}
+                alt={`${sign.code} - ${sign.name}`}
+                containerClassName="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl p-2"
+                imgClassName="max-w-full max-h-full object-contain"
+                lazy
+              />
 
               {/* Right: Biển số {code} + Bold Name */}
               <div className="flex-1 min-w-0 space-y-1">
@@ -243,13 +295,13 @@ export const SignsLibraryView: React.FC<SignsLibraryViewProps> = ({ onJumpToQues
               </button>
             </div>
 
-            <div className="bg-white rounded-2xl p-5 flex items-center justify-center border border-slate-200 dark:border-transparent shadow-lg">
-              <img
-                src={resolveAssetUrl(selectedSign.image)}
-                alt={selectedSign.name}
-                className="max-h-52 object-contain"
-              />
-            </div>
+            <SignImage
+              src={selectedSign.image}
+              alt={selectedSign.name}
+              containerClassName="rounded-2xl p-5 min-h-[14rem] shadow-lg"
+              imgClassName="max-h-52 object-contain"
+              lazy={false}
+            />
 
             <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
               {selectedSign.description}

@@ -1,0 +1,368 @@
+export interface TextSegment {
+  text: string;
+  bold?: boolean;
+}
+
+export interface KeyNumberItem {
+  badge: string;
+  segments: TextSegment[];
+}
+
+export interface CriticalTipItem {
+  segments: TextSegment[];
+}
+
+export interface OtoExtraTipGroup {
+  title: string;
+  bullets: string[];
+}
+
+export const MOTO_KEY_NUMBERS: KeyNumberItem[] = [
+  {
+    badge: '16',
+    segments: [
+      { text: 'Đủ 16 tuổi đến dưới 18 tuổi: chỉ được điều khiển ' },
+      { text: 'xe gắn máy', bold: true },
+      { text: ' (< 50 cm³ hoặc công suất điện ≤ 4 kW).' },
+    ],
+  },
+  {
+    badge: '18',
+    segments: [
+      { text: 'Đủ 18 tuổi: được cấp GPLX mô tô hạng ' },
+      { text: 'A1', bold: true },
+      { text: ' (và hạng ' },
+      { text: 'A, B1, B, C1', bold: true },
+      { text: ') theo Luật TTATGTĐB 2024.' },
+    ],
+  },
+  {
+    badge: '125',
+    segments: [
+      { text: 'Hạng A1: mô tô hai bánh đến ' },
+      { text: '125 cm³', bold: true },
+      { text: ' hoặc động cơ điện đến ' },
+      { text: '11 kW', bold: true },
+      { text: '; không điều khiển mô tô ba bánh.' },
+    ],
+  },
+  {
+    badge: 'A',
+    segments: [
+      { text: 'Hạng A: được điều khiển mô tô hai bánh trên ' },
+      { text: '125 cm³ / trên 11 kW', bold: true },
+      { text: ' và các loại xe thuộc hạng A1.' },
+    ],
+  },
+  {
+    badge: '12',
+    segments: [
+      { text: 'GPLX có ' },
+      { text: '12 điểm', bold: true },
+      { text: '; nếu chưa bị trừ hết điểm và 12 tháng không bị trừ thêm thì phục hồi đủ 12 điểm. Trừ hết 12 điểm: chờ ít nhất ' },
+      { text: '06 tháng', bold: true },
+      { text: ' và thi kiểm tra lại kiến thức.' },
+    ],
+  },
+  {
+    badge: '60',
+    segments: [
+      { text: 'Tốc độ mô tô trong khu đông dân cư: đường đôi / đường một chiều từ 2 làn xe cơ giới: ' },
+      { text: '60 km/h', bold: true },
+      { text: '; đường hai chiều / đường một chiều 1 làn xe cơ giới: ' },
+      { text: '50 km/h', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '70',
+    segments: [
+      { text: 'Tốc độ mô tô ngoài khu đông dân cư: đường đôi / đường một chiều từ 2 làn xe cơ giới: ' },
+      { text: '70 km/h', bold: true },
+      { text: '; đường hai chiều / đường một chiều 1 làn xe cơ giới: ' },
+      { text: '60 km/h', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '5m',
+    segments: [
+      { text: 'Dừng chờ tàu hỏa tại đường ngang không rào chắn: dừng trước vạch dừng và cách ray ngoài cùng tối thiểu ' },
+      { text: '5 mét', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '0',
+    segments: [
+      { text: 'Nồng độ cồn: ' },
+      { text: 'Nghiêm cấm tuyệt đối (0 mg/L)', bold: true },
+      { text: ' khi điều khiển ô tô, mô tô, xe gắn máy tham gia giao thông.' },
+    ],
+  },
+  {
+    badge: '22h',
+    segments: [
+      { text: 'Trong khu đông dân cư từ ' },
+      { text: '22:00 đến 05:00 sáng', bold: true },
+      { text: ': không được bấm còi; khi xin vượt chỉ báo hiệu bằng đèn.' },
+    ],
+  },
+];
+
+export const OTO_KEY_NUMBERS: KeyNumberItem[] = [
+  {
+    badge: '18',
+    segments: [
+      { text: 'Đủ 18 tuổi: được cấp GPLX hạng ' },
+      { text: 'B', bold: true },
+      { text: ' (ô tô đến 8 chỗ không kể người lái, tải ≤ 3,5 tấn) và hạng ' },
+      { text: 'C1', bold: true },
+      { text: ' (ô tô tải > 3,5 đến 7,5 tấn).' },
+    ],
+  },
+  {
+    badge: '21',
+    segments: [
+      { text: 'Đủ 21 tuổi: được cấp GPLX hạng ' },
+      { text: 'C', bold: true },
+      { text: ' (ô tô tải trên 7,5 tấn) và hạng ' },
+      { text: 'BE', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '24',
+    segments: [
+      { text: 'Đủ 24 tuổi: được cấp GPLX hạng ' },
+      { text: 'D1', bold: true },
+      { text: ' (9–16 chỗ), ' },
+      { text: 'D2', bold: true },
+      { text: ' (17–29 chỗ) và ' },
+      { text: 'C1E, CE', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '27',
+    segments: [
+      { text: 'Đủ 27 tuổi: được cấp GPLX hạng ' },
+      { text: 'D', bold: true },
+      { text: ' (> 29 chỗ) và ' },
+      { text: 'D1E, D2E, DE', bold: true },
+      { text: '. Tuổi tối đa lái xe > 29 chỗ: ' },
+      { text: '57 tuổi (nam) / 55 tuổi (nữ)', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '12',
+    segments: [
+      { text: 'GPLX có ' },
+      { text: '12 điểm', bold: true },
+      { text: '; 12 tháng không bị trừ thêm được phục hồi đủ 12 điểm. Trừ hết 12 điểm: chờ tối thiểu ' },
+      { text: '06 tháng', bold: true },
+      { text: ' và kiểm tra lại kiến thức.' },
+    ],
+  },
+  {
+    badge: '0',
+    segments: [
+      { text: 'Nồng độ cồn: ' },
+      { text: 'Nghiêm cấm tuyệt đối (0 mg/L)', bold: true },
+      { text: ' trong máu hoặc hơi thở khi điều khiển phương tiện tham gia giao thông.' },
+    ],
+  },
+  {
+    badge: '60',
+    segments: [
+      { text: 'Tốc độ tối đa ô tô trong khu đông dân cư: ' },
+      { text: '60 km/h', bold: true },
+      { text: ' (đường đôi / 1 chiều ≥ 2 làn cơ giới); ' },
+      { text: '50 km/h', bold: true },
+      { text: ' (đường 2 chiều / 1 chiều 1 làn cơ giới).' },
+    ],
+  },
+  {
+    badge: '90',
+    segments: [
+      { text: 'Ô tô con & tải ≤ 3,5 tấn ngoài khu đông dân cư: ' },
+      { text: '90 km/h', bold: true },
+      { text: ' (đường đôi / 1 chiều ≥ 2 làn); ' },
+      { text: '80 km/h', bold: true },
+      { text: ' (đường 2 chiều / 1 chiều 1 làn). (Xe > 30 chỗ / tải > 3,5T: 80 / 70 km/h).' },
+    ],
+  },
+  {
+    badge: '120',
+    segments: [
+      { text: 'Đường cao tốc: tối đa không quá ' },
+      { text: '120 km/h', bold: true },
+      { text: ', tối thiểu ' },
+      { text: '60 km/h', bold: true },
+      { text: ' (nếu không có biển khác). Khoảng cách an toàn: ' },
+      { text: '60→35m, 80→55m, 100→70m, 120→100m', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '4h',
+    segments: [
+      { text: 'Thời gian lái xe ô tô kinh doanh vận tải: không quá ' },
+      { text: '4 giờ liên tục', bold: true },
+      { text: ', tối đa ' },
+      { text: '10 giờ/ngày', bold: true },
+      { text: ' và không quá ' },
+      { text: '48 giờ/tuần', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '25',
+    segments: [
+      { text: 'Niên hạn sử dụng ô tô: ' },
+      { text: '25 năm', bold: true },
+      { text: ' với ô tô chở hàng (xe tải); ' },
+      { text: '20 năm', bold: true },
+      { text: ' với ô tô chở người từ 9 chỗ trở lên (không kể người lái).' },
+    ],
+  },
+  {
+    badge: '5m',
+    segments: [
+      { text: 'Dừng/đỗ an toàn: cách ray đường sắt gần nhất ' },
+      { text: '≥ 5 m', bold: true },
+      { text: '; không đỗ trong phạm vi ' },
+      { text: '5 m', bold: true },
+      { text: ' quanh miệng cống/trụ cứu hỏa; bánh xe cách lề đường ' },
+      { text: '≤ 0,25 m', bold: true },
+      { text: '; cách xe đỗ ngược chiều trên đường hẹp ' },
+      { text: '≥ 20 m', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    badge: '22h',
+    segments: [
+      { text: 'Trong khu đông dân cư từ ' },
+      { text: '22:00 đến 05:00 sáng', bold: true },
+      { text: ': cấm bấm còi, chỉ được báo hiệu xin vượt bằng đèn.' },
+    ],
+  },
+];
+
+export const MOTO_CRITICAL_TIPS: CriticalTipItem[] = [
+  {
+    segments: [
+      { text: 'Thấy đáp án chứa cụm ' },
+      { text: '“Bị nghiêm cấm”', bold: true },
+      { text: ', ' },
+      { text: '“Không được phép”', bold: true },
+      { text: ', ' },
+      { text: '“Không được vượt”', bold: true },
+      { text: ' → chọn ngay!' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Câu hỏi rượu bia: chọn ' },
+      { text: '“Người điều khiển”', bold: true },
+      { text: ' (nghiêm cấm tuyệt đối 0 mg/L đối với người lái, không cấm người ngồi sau).' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Giao xe cho người chưa đủ tuổi / không GPLX / hết 12 điểm → chọn ' },
+      { text: 'Cả ba ý trên', bold: true },
+      { text: '.' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Đội mũ bảo hiểm: bắt buộc ' },
+      { text: 'cả người lái và người ngồi sau', bold: true },
+      { text: ' + cài quai đúng quy cách.' },
+    ],
+  },
+];
+
+export const OTO_CRITICAL_TIPS: CriticalTipItem[] = [
+  {
+    segments: [
+      { text: 'Đáp án chứa cụm ' },
+      { text: '“Bị nghiêm cấm”', bold: true },
+      { text: ', ' },
+      { text: '“Không được phép”', bold: true },
+      { text: ', ' },
+      { text: '“Không được quay đầu / lùi xe”', bold: true },
+      { text: ' → ưu tiên chọn ngay!' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Trên đường cao tốc: ' },
+      { text: 'cấm tuyệt đối lùi xe, quay đầu, đi ngược chiều', bold: true },
+      { text: ' và cấm chạy trên làn dừng khẩn cấp; gặp sự cố phải tấp làn khẩn cấp + đặt biển cảnh báo.' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Nồng độ cồn & ma túy: ' },
+      { text: 'nghiêm cấm tuyệt đối (0 mg/L)', bold: true },
+      { text: ' với người điều khiển phương tiện; không giao xe cho người không đủ điều kiện.' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Qua đường sắt: khi chuông reo, đèn đỏ sáng hoặc cần chắn đang hạ → ' },
+      { text: 'dừng cách ray tối thiểu 5 m', bold: true },
+      { text: ', tuyệt đối không cố vượt hay quay đầu trên đường sắt.' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Cấm vượt xe tại: ' },
+      { text: 'cầu hẹp 1 làn, đầu dốc, đường cong tầm nhìn bị che khuất, nơi đường bộ giao đường sắt', bold: true },
+      { text: ' và khi có xe ưu tiên đang phát tín hiệu.' },
+    ],
+  },
+  {
+    segments: [
+      { text: 'Kỹ thuật xuống dốc dài / đường trơn: ' },
+      { text: 'về số thấp kết hợp phanh động cơ', bold: true },
+      { text: ', không đạp cắt côn / về số N (số 0) thả trôi; xe số tự động không dùng 2 chân ga-phanh.' },
+    ],
+  },
+];
+
+export const OTO_EXTRA_TIPS: OtoExtraTipGroup[] = [
+  {
+    title: 'Cao tốc & Khoảng cách an toàn',
+    bullets: [
+      'Quy tắc trừ 30 nhanh để nhớ khoảng cách (mặt đường khô): tốc độ 80→55m, 100→70m, 120→100m; riêng ≤ 60 km/h thì chủ động giữ khoảng cách an toàn, 60 km/h là 35 m.',
+      'Khi vào cao tốc phải nhường đường cho xe đang chạy trên cao tốc và chạy tăng tốc trên làn tăng tốc trước khi nhập làn.',
+    ],
+  },
+  {
+    title: 'Kỹ thuật lái xe ô tô (Số sàn & Tự động)',
+    bullets: [
+      'Lên dốc nào xuống dốc số đó: về số thấp để tận dụng lực hãm động cơ, tuyệt đối không về số 0 (N) thả trôi.',
+      'Đỗ xe trên đường dốc: đánh lái hướng bánh vào lề đường / chèn bánh, kéo chặt phanh tay và cài số 1 (lên dốc) hoặc số lùi R (xuống dốc) với xe số sàn, về P với xe số tự động.',
+    ],
+  },
+  {
+    title: 'Cấu tạo, Đèn táp-lô & Sửa chữa',
+    bullets: [
+      'Đèn màu ĐỎ (áp suất dầu, nhiệt độ nước làm mát, phanh tay, ắc-quy): cảnh báo nguy hiểm — dừng xe kiểm tra ngay.',
+      'Đèn màu VÀNG (ABS, áp suất lốp TPMS, kiểm tra động cơ Check Engine): cảnh báo lỗi hệ thống — cần kiểm tra bảo dưỡng sớm.',
+      'Kính chắn gió ô tô bắt buộc dùng kính an toàn nhiều lớp; niên hạn xe tải 25 năm, xe chở người ≥ 9 chỗ là 20 năm.',
+    ],
+  },
+  {
+    title: 'Đạo đức nghề nghiệp, PCCC & Cứu hộ',
+    bullets: [
+      'Gặp tai nạn giao thông: giữ nguyên hiện trường, đặt vật cảnh báo từ xa, ưu tiên sơ cứu người bị nạn (cầm máu, cố định xương, gọi 115/CSGT).',
+      'Khi xe xảy ra cháy: tắt ngay khóa điện, đưa mọi người rời khỏi xe, dùng bình bột/CO₂ phun vào gốc lửa từ hướng đầu gió (không mở nắp capo đột ngột).',
+    ],
+  },
+];
