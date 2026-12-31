@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
-import type { ExamResult } from '../types';
+import type { ExamResult, QuestionBankKey } from '../types';
 import {
   QUESTIONS_250,
   QUESTIONS_600,
@@ -9,6 +9,7 @@ import {
   getQuestionsForBank,
 } from '../data';
 import { getChaptersForBank, getLicenseConfig } from '../data/chapters';
+import { applyClearWrongCount, applyStudyAnswer } from './reviewHelpers';
 import {
   DEFAULT_PERSISTED,
   STORE_PERSIST_VERSION,
@@ -24,6 +25,7 @@ export type { AppSettings, ThemeMode };
 interface AppState extends PersistedData {
   recordStudyAnswer: (questionId: number, optionIndex: number, isCorrect: boolean) => void;
   clearStudyAnswer: (questionId: number) => void;
+  clearWrongCount: (questionId: number, bank?: QuestionBankKey) => void;
   toggleBookmark: (questionId: number) => void;
   saveExamResult: (result: ExamResult) => void;
   updateSettings: (patch: Partial<AppSettings>) => void;
@@ -67,24 +69,7 @@ export const useAppStore = create<AppState>()(
       recordStudyAnswer: (questionId, optionIndex, isCorrect) => {
         set((state) => {
           const bank = getLicenseConfig(state.settings.licenseClass).bank;
-          if (bank === 'oto600') {
-            const nextWrong = { ...(state.wrongCounts600 ?? {}) };
-            if (!isCorrect) {
-              nextWrong[questionId] = (nextWrong[questionId] ?? 0) + 1;
-            }
-            return {
-              answers600: { ...(state.answers600 ?? {}), [questionId]: optionIndex },
-              wrongCounts600: nextWrong,
-            };
-          }
-          const nextWrongCounts = { ...state.wrongCounts };
-          if (!isCorrect) {
-            nextWrongCounts[questionId] = (nextWrongCounts[questionId] ?? 0) + 1;
-          }
-          return {
-            answers: { ...state.answers, [questionId]: optionIndex },
-            wrongCounts: nextWrongCounts,
-          };
+          return applyStudyAnswer(state, questionId, optionIndex, isCorrect, bank);
         });
       },
 
@@ -99,6 +84,13 @@ export const useAppStore = create<AppState>()(
           const nextAnswers = { ...state.answers };
           delete nextAnswers[questionId];
           return { answers: nextAnswers };
+        });
+      },
+
+      clearWrongCount: (questionId, bank) => {
+        set((state) => {
+          const targetBank = bank ?? getLicenseConfig(state.settings.licenseClass).bank;
+          return applyClearWrongCount(state, questionId, targetBank);
         });
       },
 

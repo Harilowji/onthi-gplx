@@ -16,6 +16,7 @@ import {
   buildRandomExamQuestionIds,
 } from '../data/chapters';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
+import { summarizeCriticalFailures } from '../store/reviewHelpers';
 import { QuestionRunner } from '../components/QuestionRunner';
 import { evaluateExamAnswers } from '../utils/examScoring';
 
@@ -332,9 +333,19 @@ export const ExamView: React.FC<ExamViewProps> = ({
     const reviewQuestions = onlyShowWrong
       ? resultQs.filter((q) => currentResult.answers[q.id] !== q.correctIndex)
       : resultQs;
-    const critWrongQs = resultQs.filter(
-      (q) => q.isCritical && currentResult.answers[q.id] !== q.correctIndex,
+    const critSummary = summarizeCriticalFailures(
+      resultQs,
+      currentResult.answers,
+      resultOrderById,
     );
+    const wrongChosenCount = resultQs.filter(
+      (q) =>
+        currentResult.answers[q.id] !== undefined &&
+        currentResult.answers[q.id] !== q.correctIndex,
+    ).length;
+    const unansweredCount = resultQs.filter(
+      (q) => currentResult.answers[q.id] === undefined,
+    ).length;
 
     const minsUsed = Math.floor(currentResult.durationUsedSec / 60);
     const secsUsed = currentResult.durationUsedSec % 60;
@@ -379,7 +390,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   {currentResult.passed
                     ? 'ĐẠT KỲ THI SÁT HẠCH'
                     : currentResult.failedCritical
-                      ? 'KHÔNG ĐẠT (SAI CÂU ĐIỂM LIỆT)'
+                      ? critSummary.verdictTitle
                       : 'KHÔNG ĐẠT'}
                 </h2>
                 <p className="text-sm text-slate-700 dark:text-slate-300 mt-1">
@@ -388,10 +399,9 @@ export const ExamView: React.FC<ExamViewProps> = ({
                   <strong className="text-slate-900 dark:text-white">
                     {minsUsed} phút {secsUsed} giây
                   </strong>
-                  {currentResult.failedCritical && (
+                  {currentResult.failedCritical && critSummary.detailText && (
                     <span className="ml-2 text-red-600 dark:text-red-300 font-semibold">
-                      • Sai {critWrongQs.length} câu điểm liệt (
-                      {critWrongQs.map((q) => `Câu ${resultOrderById[q.id]} (#${q.id})`).join(', ')})
+                      • {critSummary.detailText}
                     </span>
                   )}
                 </p>
@@ -423,15 +433,21 @@ export const ExamView: React.FC<ExamViewProps> = ({
           </div>
 
           <div className="mt-5 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 text-xs sm:text-sm">
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-300 font-semibold">
                 <CheckCircle2 className="w-4 h-4" />
                 Đúng: {currentResult.correctCount}
               </span>
               <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-300 font-semibold">
                 <XCircle className="w-4 h-4" />
-                Sai / Chưa làm: {currentResult.totalCount - currentResult.correctCount}
+                Chọn sai: {wrongChosenCount}
               </span>
+              {unansweredCount > 0 && (
+                <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-300 font-semibold">
+                  <AlertTriangle className="w-4 h-4" />
+                  Chưa làm: {unansweredCount}
+                </span>
+              )}
               {currentResult.failedCritical && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-500/20 text-red-700 dark:text-red-200 font-bold text-xs">
                   <ShieldAlert className="w-3.5 h-3.5" />
@@ -447,7 +463,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
                 onChange={(e) => setOnlyShowWrong(e.target.checked)}
                 className="accent-red-500 w-4 h-4"
               />
-              Chỉ xem câu sai ({currentResult.totalCount - currentResult.correctCount})
+              Chỉ xem câu sai / chưa làm ({currentResult.totalCount - currentResult.correctCount})
             </label>
           </div>
         </div>

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Question } from '../types';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
+import { resolveDisplayedStudyOption } from '../store/reviewHelpers';
 import { QuestionImageFrame } from './QuestionImageFrame';
 
 export type RunnerMode = 'study' | 'exam' | 'review';
@@ -32,6 +33,7 @@ interface QuestionRunnerProps {
   /** Maps original question ID -> 1-based position in the exam (for exam & review modes) */
   examOrderById?: Record<number, number>;
   wrongCountById?: Record<number, number>;
+  onDismissWrongCount?: (questionId: number) => void;
   headerExtra?: React.ReactNode;
   emptyMessage?: string;
 }
@@ -46,16 +48,18 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
   onRequestSubmitExam,
   examOrderById,
   wrongCountById,
+  onDismissWrongCount,
   headerExtra,
   emptyMessage = 'Không có câu hỏi nào phù hợp với bộ lọc hiện tại.',
 }) => {
-  const { settings, recordStudyAnswer, clearStudyAnswer, toggleBookmark } = useAppStore();
+  const { settings, recordStudyAnswer, toggleBookmark } = useAppStore();
   const { answers: studyAnswers, bookmarks, chapters } = useActiveBank();
 
   const [currentIndex, setCurrentIndex] = useState(() =>
     Math.min(Math.max(0, initialIndex), Math.max(0, questions.length - 1)),
   );
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isRetrying, setIsRetrying] = useState(false);
   const autoAdvanceTimer = useRef<number | null>(null);
 
   const listKey = useMemo(() => questions.map((q) => q.id).join(','), [questions]);
@@ -86,21 +90,31 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
     }
   }, [listKey, initialIndex, questions.length]);
 
+  const currentQ = questions[currentIndex];
+  const nextQ = questions[currentIndex + 1];
+
   useEffect(() => {
     setLightboxOpen(false);
+    setIsRetrying(false);
     return () => {
       if (autoAdvanceTimer.current) {
         window.clearTimeout(autoAdvanceTimer.current);
       }
     };
-  }, [currentIndex]);
-
-  const currentQ = questions[currentIndex];
-  const nextQ = questions[currentIndex + 1];
+  }, [currentIndex, currentQ?.id]);
 
   const activeAnswers = mode === 'study' ? studyAnswers : examAnswers || {};
-  const selectedOpt = currentQ ? activeAnswers[currentQ.id] : undefined;
+  const storedSelectedOpt = currentQ ? activeAnswers[currentQ.id] : undefined;
+  const selectedOpt =
+    mode === 'study' ? resolveDisplayedStudyOption(storedSelectedOpt, isRetrying) : storedSelectedOpt;
   const isBookmarked = currentQ ? bookmarks.includes(currentQ.id) : false;
+
+  const startRetry = () => {
+    if (autoAdvanceTimer.current) {
+      window.clearTimeout(autoAdvanceTimer.current);
+    }
+    setIsRetrying(true);
+  };
 
   const chapterMeta = useMemo(
     () => (currentQ ? chapters.find((c) => c.id === currentQ.chapterId) : undefined),
@@ -117,6 +131,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
     }
 
     const isCorrect = optIdx === currentQ.correctIndex;
+    setIsRetrying(false);
     recordStudyAnswer(currentQ.id, optIdx, isCorrect);
 
     if (autoAdvanceTimer.current) {
@@ -161,7 +176,7 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
       toggleBookmark(currentQ.id);
     } else if ((e.key === 'r' || e.key === 'R') && mode === 'study' && selectedOpt !== undefined) {
       e.preventDefault();
-      clearStudyAnswer(currentQ.id);
+      startRetry();
     } else if (e.key === 'Enter') {
       e.preventDefault();
       if (mode === 'exam') {
@@ -247,13 +262,30 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {onDismissWrongCount && (wrongCountById?.[currentQ.id] ?? 0) > 0 && (
+                <button
+                  type="button"
+                  data-testid="dismiss-wrong-count-btn"
+                  onClick={() => onDismissWrongCount(currentQ.id)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 whitespace-nowrap"
+                  title="Gỡ câu này khỏi danh sách Hay sai (không ảnh hưởng lịch sử đáp án)"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Đã thuộc (Gỡ)
+                </button>
+              )}
+              {mode === 'study' && isRetrying && storedSelectedOpt !== undefined && (
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300 text-xs font-semibold">
+                  Chọn đáp án mới
+                </span>
+              )}
               {mode === 'study' && selectedOpt !== undefined && (
                 <button
                   type="button"
                   data-testid="reload-question-btn"
-                  onClick={() => clearStudyAnswer(currentQ.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                  onClick={startRetry}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
                     selectedOpt !== currentQ.correctIndex
                       ? 'bg-amber-500/20 hover:bg-amber-500/30 border-amber-500/50 text-amber-700 dark:text-amber-300'
                       : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
@@ -386,8 +418,8 @@ export const QuestionRunner: React.FC<QuestionRunnerProps> = ({
                   </span>
                   <button
                     type="button"
-                    onClick={() => clearStudyAnswer(currentQ.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition shrink-0"
+                    onClick={startRetry}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Làm lại ngay (R)

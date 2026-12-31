@@ -26,8 +26,8 @@ const VIEW_TITLES: Record<Exclude<AppView, 'dashboard'>, { title: string; subtit
     subtitle: '25 câu / 19 phút • Đạt từ 23/25 và không sai câu điểm liệt',
   },
   'frequent-wrong': {
-    title: 'Danh sách câu Hay sai',
-    subtitle: 'Xếp hạng theo số lần trả lời sai nhiều nhất',
+    title: 'Câu Hay sai',
+    subtitle: 'Từng sai • Xếp giảm dần theo số lần sai (Học tập & Thi thử)',
   },
   'current-wrong': {
     title: 'Danh sách câu Đang sai',

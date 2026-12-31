@@ -308,7 +308,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div>
                 <div className="text-lg font-bold text-slate-900 dark:text-white">Hay sai</div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Xếp hạng các câu sai nhiều lần để ôn xoáy sâu
+                  Từng sai • Xếp giảm dần theo số lần sai để ôn xoáy sâu
                 </p>
               </div>
             </button>

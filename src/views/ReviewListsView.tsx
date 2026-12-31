@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertCircle, Bookmark, Flame, RefreshCw } from 'lucide-react';
-import { useActiveBank } from '../store/useAppStore';
+import { useActiveBank, useAppStore } from '../store/useAppStore';
+import { getCurrentWrongIds, sortFrequentWrongIds } from '../store/reviewHelpers';
 import { QuestionRunner } from '../components/QuestionRunner';
 
 interface ReviewListsViewProps {
@@ -8,13 +9,11 @@ interface ReviewListsViewProps {
 }
 
 export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
+  const clearWrongCount = useAppStore((s) => s.clearWrongCount);
   const { bank, questions, questionById, answers, wrongCounts, bookmarks } = useActiveBank();
 
   const liveWrongIds = useMemo(
-    () =>
-      questions.filter((q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex).map(
-        (q) => q.id,
-      ),
+    () => getCurrentWrongIds(questions, answers),
     [questions, answers],
   );
 
@@ -35,10 +34,8 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
       return displayedWrongIds.map((id) => questionById[id]).filter(Boolean);
     }
     if (kind === 'frequent-wrong') {
-      return Object.entries(wrongCounts)
-        .filter(([, cnt]) => cnt > 0)
-        .sort((a, b) => b[1] - a[1] || Number(a[0]) - Number(b[0]))
-        .map(([id]) => questionById[Number(id)])
+      return sortFrequentWrongIds(wrongCounts)
+        .map((id) => questionById[id])
         .filter(Boolean);
     }
     return bookmarks.map((id) => questionById[id]).filter(Boolean);
@@ -56,8 +53,8 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
     if (kind === 'frequent-wrong') {
       return {
         icon: <Flame className="w-5 h-5 text-orange-400" />,
-        title: `Câu hay làm sai (${listQuestions.length} câu)`,
-        desc: 'Được xếp hạng giảm dần theo số lần làm sai tích lũy qua cả lúc học tập và thi thử.',
+        title: `Từng sai • Xếp theo số lần sai (${listQuestions.length} câu)`,
+        desc: 'Gồm các câu đã từng trả lời sai (≥ 1 lần), xếp giảm dần theo số lần sai qua Học tập & Thi thử. Bấm “Đã thuộc (Gỡ)” khi đã nắm chắc.',
         empty: 'Chưa ghi nhận câu hỏi nào bị làm sai. Hãy tiếp tục giữ phong độ!',
       };
     }
@@ -100,6 +97,9 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
         questions={listQuestions}
         mode="study"
         wrongCountById={kind === 'frequent-wrong' ? wrongCounts : undefined}
+        onDismissWrongCount={
+          kind === 'frequent-wrong' ? (qid) => clearWrongCount(qid, bank) : undefined
+        }
         emptyMessage={headerInfo.empty}
       />
     </div>

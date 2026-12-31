@@ -5,6 +5,14 @@ import {
   migratePersistedState,
   parseAndValidateProgressJson,
 } from '../src/store/storeSanitizers.ts';
+import {
+  applyClearWrongCount,
+  applyStudyAnswer,
+  getCurrentWrongIds,
+  resolveDisplayedStudyOption,
+  sortFrequentWrongIds,
+  summarizeCriticalFailures,
+} from '../src/store/reviewHelpers.ts';
 
 const VALID_250 = new Set([1, 2, 3, 10, 25]);
 const VALID_600 = new Set([1, 2, 3, 100, 600]);
@@ -208,4 +216,89 @@ test('validateExamResult infers oto600 bank from licenseClass when bank is omitt
 
   const oversized = parseAndValidateProgressJson(' '.repeat(5 * 1024 * 1024 + 10), VALID_250, VALID_600);
   assert.equal(oversized.ok, false);
+});
+
+test('applyClearWrongCount removes wrongCount strictly for the target bank (250 vs 600) without mutating answers', () => {
+  const state = {
+    answers: { 14: 1, 20: 0 },
+    wrongCounts: { 14: 3, 20: 1 },
+    answers600: { 14: 2, 100: 1 },
+    wrongCounts600: { 14: 2, 100: 4 },
+  };
+
+  // Clear question 14 in moto250 only
+  const patch250 = applyClearWrongCount(state, 14, 'moto250');
+  const next250 = { ...state, ...patch250 };
+  assert.deepEqual(next250.wrongCounts, { 20: 1 });
+  assert.deepEqual(next250.wrongCounts600, { 14: 2, 100: 4 });
+  assert.deepEqual(next250.answers, { 14: 1, 20: 0 });
+  assert.deepEqual(next250.answers600, { 14: 2, 100: 1 });
+
+  // Clear question 100 in oto600 only
+  const patch600 = applyClearWrongCount(next250, 100, 'oto600');
+  const next600 = { ...next250, ...patch600 };
+  assert.deepEqual(next600.wrongCounts600, { 14: 2 });
+  assert.deepEqual(next600.wrongCounts, { 20: 1 });
+  assert.deepEqual(next600.answers600, { 14: 2, 100: 1 });
+
+  // Frequent-wrong sort keeps >= 1 and orders descending by count, then ID asc
+  assert.deepEqual(sortFrequentWrongIds({ 5: 1, 2: 3, 9: 3, 1: 0 }), [2, 9, 5]);
+});
+
+test('local retry preserves Đang sai in store until a new answer is actually submitted', () => {
+  const qs = [
+    { id: 10, correctIndex: 0 },
+    { id: 11, correctIndex: 2 },
+  ];
+  let state = {
+    answers: { 10: 1 }, // Q10 is currently wrong
+    wrongCounts: { 10: 1 },
+    answers600: {},
+    wrongCounts600: {},
+  };
+
+  // User clicks "Làm lại câu" (isRetrying = true) without choosing a new answer yet:
+  // UI hides old choice, but persisted store keeps Q10 in Đang sai
+  assert.equal(resolveDisplayedStudyOption(state.answers[10], true), undefined);
+  assert.deepEqual(getCurrentWrongIds(qs, state.answers), [10]);
+
+  // User submits another wrong answer -> stays in Đang sai and increments wrongCount
+  state = { ...state, ...applyStudyAnswer(state, 10, 2, false, 'moto250') };
+  assert.deepEqual(getCurrentWrongIds(qs, state.answers), [10]);
+  assert.equal(state.wrongCounts[10], 2);
+
+  // User submits the correct answer -> removed from Đang sai, wrongCount preserved
+  state = { ...state, ...applyStudyAnswer(state, 10, 0, true, 'moto250') };
+  assert.deepEqual(getCurrentWrongIds(qs, state.answers), []);
+  assert.equal(state.wrongCounts[10], 2);
+});
+
+test('summarizeCriticalFailures distinguishes unanswered vs wrongly chosen critical questions', () => {
+  const qs = [
+    { id: 19, correctIndex: 1, isCritical: true },
+    { id: 44, correctIndex: 0, isCritical: true },
+    { id: 50, correctIndex: 2, isCritical: false },
+  ];
+  const order = { 19: 3, 44: 12, 50: 15 };
+
+  // Unanswered critical only
+  const onlyUnanswered = summarizeCriticalFailures(qs, { 44: 0, 50: 2 }, order);
+  assert.equal(onlyUnanswered.unansweredCount, 1);
+  assert.equal(onlyUnanswered.wrongChosenCount, 0);
+  assert.equal(onlyUnanswered.verdictTitle, 'KHÔNG ĐẠT (CHƯA LÀM CÂU ĐIỂM LIỆT)');
+  assert.match(onlyUnanswered.detailText, /Câu 3 \(#19\) \(Chưa làm\)/);
+
+  // Wrongly chosen critical only
+  const onlyWrong = summarizeCriticalFailures(qs, { 19: 0, 44: 0, 50: 2 }, order);
+  assert.equal(onlyWrong.wrongChosenCount, 1);
+  assert.equal(onlyWrong.unansweredCount, 0);
+  assert.equal(onlyWrong.verdictTitle, 'KHÔNG ĐẠT (SAI CÂU ĐIỂM LIỆT)');
+  assert.equal(onlyWrong.detailText, 'Sai 1 câu điểm liệt (Câu 3 (#19))');
+
+  // Mixed: 1 wrong + 1 unanswered
+  const mixed = summarizeCriticalFailures(qs, { 19: 0, 50: 2 }, order);
+  assert.equal(mixed.wrongChosenCount, 1);
+  assert.equal(mixed.unansweredCount, 1);
+  assert.match(mixed.detailText, /Câu 3 \(#19\)/);
+  assert.match(mixed.detailText, /Câu 12 \(#44\) \(Chưa làm\)/);
 });
