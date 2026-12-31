@@ -251,7 +251,7 @@ const MOTO_SPECS: Record<'A1' | 'A' | 'B1', MotoPracticalSpec> = {
     rOut: '3,5m',
     laneWidth: '1,5m',
     straightWidth: '1,5 m',
-    classTag: 'Hạng B1 (3 bánh)',
+    classTag: 'Hạng B1 - 3 bánh',
     tipTitle: 'Mẹo điều khiển mô tô 3 bánh khi thi Hạng B1',
     tips: [
       'Luôn giảm tốc thật chậm trước khi vào cua; đánh lái gấp ở tốc độ cao dễ làm nhấc bánh phụ hoặc nghiêng thùng xe.',

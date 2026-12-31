@@ -98,7 +98,7 @@ const MotoSvgDiagram: React.FC<{ spec: MotoPracticalSpec; activeId: number }> = 
         <rect x="345" y="75" width="16" height="58" fill="#EF4444" rx="2" />
         <rect x="445" y="142" width="16" height="58" fill="#EF4444" rx="2" />
         <path
-          d="M 40 138 Q 100 138, 153 165 T 253 112 T 353 165 T 453 112 T 575 138"
+          d="M 40 138 C 90 138, 110 168, 153 168 C 198 168, 208 106, 253 106 C 298 106, 308 168, 353 168 C 398 168, 408 106, 453 106 C 498 106, 520 138, 575 138"
           fill="none"
           stroke="#38BDF8"
           strokeWidth="3.5"

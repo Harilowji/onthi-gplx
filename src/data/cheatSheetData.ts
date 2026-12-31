@@ -17,6 +17,146 @@ export interface OtoExtraTipGroup {
   bullets: string[];
 }
 
+export interface MnemonicItem {
+  label: string;
+  rule: string;
+  note?: string;
+}
+
+export interface MnemonicGroup {
+  id: 'concepts' | 'signs' | 'formulas' | 'situations';
+  title: string;
+  subtitle: string;
+  accent: 'sky' | 'amber' | 'emerald' | 'pink';
+  items: MnemonicItem[];
+}
+
+export const QUICK_MNEMONIC_GROUPS: MnemonicGroup[] = [
+  {
+    id: 'concepts',
+    title: 'Khái niệm & Quy tắc cốt lõi',
+    subtitle: 'Mẹo bản chất áp dụng chung cho 250 & 600 câu',
+    accent: 'sky',
+    items: [
+      {
+        label: 'Làn đường & Khổ giới hạn',
+        rule: 'Làn đường = đủ 2 vế (chiều dọc + chiều rộng); Khổ giới hạn = đủ 2 vế (chiều rộng + chiều cao).',
+      },
+      {
+        label: '3 hệ xe tách biệt (biển cấm)',
+        rule: 'Xe gắn máy (không có người ngồi) – Mô tô (có người ngồi) – Ô tô → cấm xe này không cấm xe kia.',
+      },
+      {
+        label: 'Xe 3 bánh (ba gác)',
+        rule: 'Là “con lai” mô tô + ô tô → bị cấm khi gặp biển cấm mô tô 2 bánh HOẶC cấm ô tô con.',
+      },
+      {
+        label: '4 loại ô tô (nhỏ → lớn)',
+        rule: 'Xe con → Xe tải → Máy kéo → Đầu kéo rơ-moóc (Cấm nhỏ = cấm lớn; Cấm lớn ≠ cấm nhỏ).',
+      },
+      {
+        label: 'Vòng xuyến',
+        rule: '“Có trái – Không phải”: Có biển báo vòng xuyến nhường bên trái; Không có biển nhường bên phải.',
+      },
+      {
+        label: 'Câu hỏi bắt đầu bằng “Quan sát...”',
+        rule: 'Khi các đáp án đều bắt đầu bằng “Quan sát...” → chọn câu dài và đầy đủ nhất.',
+        note: 'Mẹo theo cấu trúc đáp án chuẩn bộ đề CSGT',
+      },
+      {
+        label: 'Tay ga & Phanh an toàn',
+        rule: 'Tay ga “Tăng từ từ – Giảm thật nhanh”; phanh an toàn = giảm hết ga + kết hợp đồng thời cả phanh trước & sau.',
+      },
+    ],
+  },
+  {
+    id: 'signs',
+    title: 'Khẩu quyết Biển báo (hình ảnh)',
+    subtitle: 'Nhận diện nhanh không cần học vẹt mã biển',
+    accent: 'amber',
+    items: [
+      {
+        label: '4 dấu toán học',
+        rule: '+ (Giao đường cùng cấp) | − (Cấm đi ngược chiều) | × (Đường sắt giao vuông góc) | = (Giao đường hai chiều).',
+      },
+      {
+        label: 'Biển tốc độ',
+        rule: 'Viền ĐỎ là tốc độ tối đa – Nền XANH là tốc độ tối thiểu.',
+      },
+      {
+        label: 'Đường đôi (“Ly ngửa – Ly úp”)',
+        rule: 'Ly ngửa (dải phân cách trên) = Bắt đầu đường đôi; Ly úp (dưới) = Kết thúc đường đôi; mũi tên thẳng đứng = Chướng ngại vật.',
+      },
+      {
+        label: 'Độ dốc (“Lên 9 – Xuống 10”)',
+        rule: '9% là dốc lên nguy hiểm, 10% là dốc xuống nguy hiểm (hoặc nhìn đường chéo vàng–đen từ trái sang phải).',
+      },
+      {
+        label: 'Ổ gà vs Gờ giảm tốc (“1 gờ – 2 gà”)',
+        rule: 'Hình 1 cục nhô lên = Gờ giảm tốc; hình 2 cục lồi lõm = Ổ gà / Đường lồi lõm.',
+      },
+      {
+        label: 'Cầu vượt vs Hầm chui',
+        rule: '“Lên cầu – Xuống hầm”; Cầu vượt liên thông có chữ trên mũi tên, cầu vượt cắt qua không có chữ.',
+      },
+      {
+        label: 'Vạch kẻ đường',
+        rule: '“Trắng phân làn – Vàng phân chiều” (Trắng phân làn cùng chiều; Vàng phân 2 chiều ngược nhau).',
+      },
+      {
+        label: 'Biển STOP vs Đường cấm',
+        rule: 'Biển STOP cấm cả xe ưu tiên; Đường cấm / Cấm đi ngược chiều vẫn trừ xe ưu tiên đang làm nhiệm vụ.',
+      },
+    ],
+  },
+  {
+    id: 'formulas',
+    title: 'Tốc độ, Khoảng cách, Tuổi & Phân hạng',
+    subtitle: 'Công thức chuẩn Luật TTATGTĐB 2024 & CSGT 2025',
+    accent: 'emerald',
+    items: [
+      {
+        label: 'Tốc độ khu đông dân cư',
+        rule: 'Đường đôi / 1 chiều ≥ 2 làn: 60 km/h | Đường 2 chiều / 1 chiều 1 làn: 50 km/h | Xe gắn máy & chuyên dùng: tối đa 40 km/h.',
+      },
+      {
+        label: 'Khoảng cách an toàn (V_max − 30)',
+        rule: 'Lấy tốc độ tối đa trừ 30, chọn số bằng hoặc sát nhất (60 → 35m; 80 → 55m; 100 → 70m; 120 → 100m).',
+      },
+      {
+        label: 'Độ tuổi lái xe',
+        rule: 'Loại số 30, chọn số tuổi lớn nhất (18, 24, 27, 57); đủ 16 đến dưới 18 tuổi chỉ lái xe gắn máy.',
+        note: 'Mẹo chọn nhanh đáp án chuẩn CSGT 2025',
+      },
+      {
+        label: 'Phân hạng mới (từ 2025)',
+        rule: 'Hạng ghép chữ E (BE, CE, DE) → bỏ E lấy chữ đầu (B, C, D); A1 ≤ 125cc; A lái được cả A1 & A; B1 là mô tô 3 bánh.',
+      },
+    ],
+  },
+  {
+    id: 'situations',
+    title: 'Sa hình 5 bước & Mẹo ngã tư',
+    subtitle: 'Thứ tự ưu tiên & xử lý nhanh câu hỏi hình vẽ',
+    accent: 'pink',
+    items: [
+      {
+        label: '5 bước giải sa hình',
+        rule: 'Nhất chớm → Nhì ưu (“Hỏa – Quân – Công – Thương”) → Tam đường (biển phụ nét đậm) → Tứ hướng (tay phải không vướng) → Ngũ hướng đi (Rẽ phải → Đi thẳng → Rẽ trái).',
+      },
+      {
+        label: 'Ngã tư nhiều xe hỏi “Xe nào vi phạm?”',
+        rule: 'Chọn đáp án không có chữ “xe con”.',
+        note: 'Mẹo theo đáp án chuẩn bộ đề CSGT — vẫn nên đối chiếu mũi tên làn',
+      },
+      {
+        label: 'Dừng trước đường sắt',
+        rule: 'Dừng trước vạch dừng và cách ray ngoài cùng tối thiểu 5 m (6 m đúng, 3 m sai).',
+      },
+    ],
+  },
+];
+
 export const MOTO_KEY_NUMBERS: KeyNumberItem[] = [
   {
     badge: '16',

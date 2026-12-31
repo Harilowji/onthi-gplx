@@ -4,6 +4,7 @@ import {
   BookOpen,
   GitMerge,
   ShieldAlert,
+  Sparkles,
   Target,
   ZoomIn,
   ZoomOut,
@@ -17,8 +18,36 @@ import {
   OTO_CRITICAL_TIPS,
   OTO_EXTRA_TIPS,
   OTO_KEY_NUMBERS,
+  QUICK_MNEMONIC_GROUPS,
+  type MnemonicGroup,
   type TextSegment,
 } from '../data/cheatSheetData';
+
+const MNEMONIC_ACCENT_STYLES: Record<
+  MnemonicGroup['accent'],
+  { border: string; header: string; pill: string }
+> = {
+  sky: {
+    border: 'border-sky-500/30 dark:border-sky-400/25',
+    header: 'text-sky-700 dark:text-sky-300',
+    pill: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+  },
+  amber: {
+    border: 'border-amber-500/30 dark:border-amber-400/25',
+    header: 'text-amber-700 dark:text-amber-300',
+    pill: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+  },
+  emerald: {
+    border: 'border-emerald-500/30 dark:border-emerald-400/25',
+    header: 'text-emerald-700 dark:text-emerald-300',
+    pill: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+  },
+  pink: {
+    border: 'border-pink-500/30 dark:border-pink-400/25',
+    header: 'text-pink-700 dark:text-pink-300',
+    pill: 'bg-pink-500/15 text-pink-700 dark:text-pink-300',
+  },
+};
 
 interface CheatSheetViewProps {
   onJumpToStudy: (filter: StudyLaunchFilter) => void;
@@ -126,6 +155,64 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
               </p>
             </div>
           ))}
+        </section>
+
+        {/* Khẩu quyết giải nhanh (Thầy Hải & Thầy Chiến) - dùng chung 250 & 600 câu */}
+        <section className="glass-card rounded-2xl p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400 shrink-0" />
+              <h3 className="text-[1.05em] font-bold text-slate-900 dark:text-white">
+                Khẩu quyết giải nhanh (Chọn lọc bản chất &amp; công thức)
+              </h3>
+            </div>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-[0.75em] font-bold whitespace-nowrap shrink-0">
+              Áp dụng 250 &amp; 600 câu
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {QUICK_MNEMONIC_GROUPS.map((group) => {
+              const style = MNEMONIC_ACCENT_STYLES[group.accent];
+              return (
+                <div
+                  key={group.id}
+                  className={`rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border p-4 space-y-3 ${style.border}`}
+                >
+                  <div>
+                    <div className={`text-[0.95em] font-extrabold ${style.header}`}>
+                      {group.title}
+                    </div>
+                    <p className="text-[0.76em] text-slate-500 dark:text-slate-400 mt-0.5">
+                      {group.subtitle}
+                    </p>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item.label}
+                        className="rounded-lg bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 p-3 space-y-1"
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`px-2 py-0.5 rounded-md text-[0.76em] font-extrabold ${style.pill}`}>
+                            {item.label}
+                          </span>
+                        </div>
+                        <p className="text-[0.86em] text-slate-700 dark:text-slate-200 leading-relaxed">
+                          {item.rule}
+                        </p>
+                        {item.note && (
+                          <p className="text-[0.74em] text-amber-700 dark:text-amber-300/90 italic">
+                            * {item.note}
+                          </p>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         {/* Bộ mẹo chuyên sâu cho 600 câu Ô tô */}
