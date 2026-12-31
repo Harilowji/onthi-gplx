@@ -12,3 +12,8 @@ temp_apk
 prompt_*.md
 tsconfig.tsbuildinfo
 .DS_Store
+cu_shots/
+*.log
+*.bak
+*.tmp
+*.old
