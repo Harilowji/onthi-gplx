@@ -14,7 +14,9 @@ import type { ExamResult, Question } from '../types';
 import {
   buildFixedExamSets,
   buildRandomExamQuestionIds,
+  getLicenseConfig,
 } from '../data/chapters';
+import { getQuestionMapForBank } from '../data';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { summarizeCriticalFailures } from '../store/reviewHelpers';
 import { QuestionRunner } from '../components/QuestionRunner';
@@ -55,6 +57,19 @@ export const ExamView: React.FC<ExamViewProps> = ({
   const deadlineMsRef = useRef<number>(0);
   const finalizeExamRef = useRef<() => void>(() => {});
 
+  const prevLicenseRef = useRef(licenseClass);
+
+  useEffect(() => {
+    if (prevLicenseRef.current !== licenseClass) {
+      prevLicenseRef.current = licenseClass;
+      if (stage === 'active') {
+        setStage('hub');
+        setShowSubmitModal(false);
+        setShowExitModal(false);
+      }
+    }
+  }, [licenseClass, stage]);
+
   useEffect(() => {
     if (externalReviewResult) {
       setCurrentResult(externalReviewResult);
@@ -85,7 +100,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
       Math.max(0, config.durationSec - remainingSec),
     );
     const result: ExamResult = {
-      id: `exam-${Date.now()}`,
+      id: `exam-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       title: activeTitle,
       licenseClass,
       bank,
@@ -324,8 +339,11 @@ export const ExamView: React.FC<ExamViewProps> = ({
   }
 
   if (stage === 'result' && currentResult) {
+    const resultBank =
+      currentResult.bank ?? getLicenseConfig(currentResult.licenseClass ?? licenseClass).bank;
+    const resultQuestionById = getQuestionMapForBank(resultBank);
     const resultQs: Question[] = currentResult.questionIds
-      .map((id) => questionById[id])
+      .map((id) => resultQuestionById[id])
       .filter(Boolean);
     const resultOrderById: Record<number, number> = Object.fromEntries(
       resultQs.map((q, idx) => [q.id, idx + 1]),

@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
   GitMerge,
+  ImageOff,
   ShieldAlert,
   Sparkles,
   Target,
@@ -13,6 +14,7 @@ import type { StudyLaunchFilter } from '../types';
 import { useActiveBank, useAppStore } from '../store/useAppStore';
 import { resolveAssetUrl } from '../utils/assets';
 import {
+  CONFUSING_SIGN_PAIRS,
   MOTO_CRITICAL_TIPS,
   MOTO_KEY_NUMBERS,
   OTO_CRITICAL_TIPS,
@@ -53,38 +55,47 @@ interface CheatSheetViewProps {
   onJumpToStudy: (filter: StudyLaunchFilter) => void;
 }
 
-const CONFUSING_SIGN_PAIRS = [
-  {
-    title: 'Đường đôi vs Kết thúc đường đôi',
-    left: { code: 'W.235', name: 'Bắt đầu đường đôi', img: './images/signs/W_235.png', note: 'Cục dải phân cách nằm ở PHÍA TRÊN.' },
-    right: { code: 'W.236', name: 'Kết thúc đường đôi', img: './images/signs/W_236.png', note: 'Cục dải phân cách nằm ở PHÍA DƯỚI.' },
-  },
-  {
-    title: 'Giao đường KHÔNG ưu tiên vs Giao đường ƯU TIÊN',
-    left: { code: 'W.207a', name: 'Giao với đường không ưu tiên', img: './images/signs/W_207a.png', note: 'Mũi tên to đâm thẳng (mình đang trên đường ưu tiên).' },
-    right: { code: 'W.208', name: 'Giao với đường ưu tiên', img: './images/signs/W_208.png', note: 'Tam giác ngược duy nhất -> phải nhường đường.' },
-  },
-  {
-    title: 'Đường hai chiều vs Giao với đường hai chiều',
-    left: { code: 'W.204', name: 'Đường hai chiều', img: './images/signs/W_204.png', note: 'Hai mũi tên ĐỨNG ngược chiều nhau.' },
-    right: { code: 'W.234', name: 'Giao nhau với đường hai chiều', img: './images/signs/W_234.png', note: 'Hai mũi tên NẰM NGANG ngược chiều nhau.' },
-  },
-  {
-    title: 'Tốc độ TỐI ĐA vs Tốc độ TỐI THIỂU',
-    left: { code: 'P.127', name: 'Tốc độ tối đa 50 km/h', img: './images/signs/P_127.png', note: 'Tròn trắng viền ĐỎ: không được chạy vượt quá.' },
-    right: { code: 'R.306', name: 'Tốc độ tối thiểu 60 km/h', img: './images/signs/R_306.png', note: 'Tròn XANH số trắng: không được chạy chậm hơn.' },
-  },
-  {
-    title: 'Đi thẳng phải theo vs Đường một chiều',
-    left: { code: 'R.301a', name: 'Hướng đi thẳng phải theo', img: './images/signs/R_301a.png', note: 'Hình TRÒN nền xanh -> hiệu lệnh bắt buộc đi thẳng.' },
-    right: { code: 'I.407a', name: 'Đường một chiều', img: './images/signs/I_407a.png', note: 'Hình VUÔNG nền xanh -> chỉ dẫn đường một chiều.' },
-  },
-  {
-    title: 'Cấm rẽ trái vs Cấm quay đầu xe',
-    left: { code: 'P.123a', name: 'Cấm rẽ trái', img: './images/signs/P_123a.png', note: 'Cấm rẽ trái nhưng VẪN ĐƯỢC quay đầu xe.' },
-    right: { code: 'P.124a', name: 'Cấm quay đầu xe', img: './images/signs/P_124a.png', note: 'Cấm quay đầu xe nhưng VẪN ĐƯỢC rẽ trái.' },
-  },
-];
+const CheatSheetSignImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading');
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const resolved = resolveAssetUrl(src);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    } else {
+      setStatus('loading');
+    }
+  }, [resolved]);
+
+  return (
+    <div
+      className={`rounded-lg p-2 h-24 w-full flex items-center justify-center overflow-hidden ${
+        status === 'loaded'
+          ? 'bg-white border border-slate-200 dark:border-transparent'
+          : 'bg-slate-200/80 dark:bg-slate-800/90 border border-slate-200 dark:border-white/10'
+      } ${status === 'loading' ? 'animate-pulse' : ''}`}
+    >
+      {status === 'error' ? (
+        <ImageOff className="w-6 h-6 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+      ) : (
+        <img
+          ref={imgRef}
+          src={resolved}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setStatus('loaded')}
+          onError={() => setStatus('error')}
+          className={`max-h-20 object-contain transition-opacity ${
+            status === 'loaded' ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
+    </div>
+  );
+};
 
 function formatScaleLabel(scale: number): string {
   if (scale === 100) return 'Cỡ Mặc định';
@@ -340,15 +351,7 @@ export const CheatSheetView: React.FC<CheatSheetViewProps> = ({ onJumpToStudy })
                       key={item.code}
                       className="rounded-xl bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 p-3 flex flex-col items-center text-center gap-2"
                     >
-                      <div className="bg-white rounded-lg p-2 h-24 w-full flex items-center justify-center border border-slate-200 dark:border-transparent">
-                        <img
-                          src={resolveAssetUrl(item.img)}
-                          alt={item.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="max-h-20 object-contain"
-                        />
-                      </div>
+                      <CheatSheetSignImage src={item.img} alt={item.name} />
                       <span className="text-[0.75em] font-extrabold text-sky-600 dark:text-sky-400">{item.code}</span>
                       <div className="text-[0.82em] font-bold text-slate-900 dark:text-white">{item.name}</div>
                       <p className="text-[0.75em] text-slate-500 dark:text-slate-400 leading-snug">{item.note}</p>

@@ -17,6 +17,112 @@ export interface OtoExtraTipGroup {
   bullets: string[];
 }
 
+export interface ConfusingSignItem {
+  code: string;
+  name: string;
+  img: string;
+  note: string;
+}
+
+export interface ConfusingSignPair {
+  title: string;
+  left: ConfusingSignItem;
+  right: ConfusingSignItem;
+}
+
+export const CONFUSING_SIGN_PAIRS: ConfusingSignPair[] = [
+  {
+    title: 'Đường đôi vs Kết thúc đường đôi',
+    left: {
+      code: 'W.235',
+      name: 'Bắt đầu đường đôi',
+      img: './images/signs/W_235.png',
+      note: 'Cục dải phân cách nằm ở PHÍA TRÊN.',
+    },
+    right: {
+      code: 'W.236',
+      name: 'Kết thúc đường đôi',
+      img: './images/signs/W_236.png',
+      note: 'Cục dải phân cách nằm ở PHÍA DƯỚI.',
+    },
+  },
+  {
+    title: 'Giao đường KHÔNG ưu tiên vs Giao đường ƯU TIÊN',
+    left: {
+      code: 'W.207a',
+      name: 'Giao với đường không ưu tiên',
+      img: './images/signs/W_207a.png',
+      note: 'Mũi tên to đâm thẳng (mình đang trên đường ưu tiên).',
+    },
+    right: {
+      code: 'W.208',
+      name: 'Giao với đường ưu tiên',
+      img: './images/signs/W_208.png',
+      note: 'Tam giác ngược duy nhất -> phải nhường đường.',
+    },
+  },
+  {
+    title: 'Đường hai chiều vs Giao với đường hai chiều',
+    left: {
+      code: 'W.204',
+      name: 'Đường hai chiều',
+      img: './images/signs/W_204.png',
+      note: 'Hai mũi tên ĐỨNG ngược chiều nhau.',
+    },
+    right: {
+      code: 'W.234',
+      name: 'Giao nhau với đường hai chiều',
+      img: './images/signs/W_234.png',
+      note: 'Hai mũi tên NẰM NGANG ngược chiều nhau.',
+    },
+  },
+  {
+    title: 'Tốc độ TỐI ĐA vs Tốc độ TỐI THIỂU',
+    left: {
+      code: 'P.127',
+      name: 'Tốc độ tối đa 50 km/h',
+      img: './images/signs/P_127.png',
+      note: 'Tròn trắng viền ĐỎ: không được chạy vượt quá.',
+    },
+    right: {
+      code: 'R.306',
+      name: 'Tốc độ tối thiểu 60 km/h',
+      img: './images/signs/R_306.png',
+      note: 'Tròn XANH số trắng: không được chạy chậm hơn.',
+    },
+  },
+  {
+    title: 'Đi thẳng phải theo vs Đường một chiều',
+    left: {
+      code: 'R.301a',
+      name: 'Hướng đi thẳng phải theo',
+      img: './images/signs/R_301a.png',
+      note: 'Hình TRÒN nền xanh -> hiệu lệnh bắt buộc đi thẳng.',
+    },
+    right: {
+      code: 'I.407a',
+      name: 'Đường một chiều',
+      img: './images/signs/I_407a.png',
+      note: 'Hình VUÔNG nền xanh -> chỉ dẫn đường một chiều.',
+    },
+  },
+  {
+    title: 'Cấm rẽ trái vs Cấm quay đầu xe',
+    left: {
+      code: 'P.123a',
+      name: 'Cấm rẽ trái',
+      img: './images/signs/P_123a.png',
+      note: 'Cấm rẽ trái nhưng VẪN ĐƯỢC quay đầu xe.',
+    },
+    right: {
+      code: 'P.124a',
+      name: 'Cấm quay đầu xe',
+      img: './images/signs/P_124a.png',
+      note: 'Cấm quay đầu xe nhưng VẪN ĐƯỢC rẽ trái.',
+    },
+  },
+];
+
 export interface MnemonicItem {
   label: string;
   rule: string;

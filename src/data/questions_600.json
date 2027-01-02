@@ -37,7 +37,7 @@
     "question": "Khổ giới hạn của đường bộ được hiểu như thế nào là đúng?",
     "options": [
       "Khổ giới hạn của đường bộ là khoảng trống có kích thước giới hạn về chiều rộng, chiều cao của đường bộ để các xe, bao gồm cả hàng hoá xếp trên xe đi qua được an toàn và được xác định theo quy chuẩn, tiêu chuẩn kỹ thuật của đường bộ.",
-      "Là khoảng trống có kích thước giới hạn về chiều rộng của đường, cầu, bến phà, hầm trên đường b ộ để các xe kể cả hàng hóa xếp trên xe đi qua được an toàn.",
+      "Là khoảng trống có kích thước giới hạn về chiều rộng của đường, cầu, bến phà, hầm trên đường bộ để các xe kể cả hàng hóa xếp trên xe đi qua được an toàn.",
       "Là khoảng trống có kích thước giới hạn về chiều cao của cầu, bến phà, hầm trên đường bộ để các xe đi qua được an toàn."
     ],
     "correctIndex": 0,
@@ -510,7 +510,7 @@
     "chapterId": 1,
     "isCritical": true,
     "inHangA": true,
-    "question": "Người điều khiển xe mô tô phải phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn trong các trường hợp nào dưới đây?",
+    "question": "Người điều khiển xe mô tô phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn trong các trường hợp nào dưới đây?",
     "options": [
       "Đường hẹp, đường vòng, đường quanh co, đường đèo, dốc.",
       "Nơi cầu, cống hẹp, đập tràn, đường ngầm, hầm chui, hầm đường bộ.",
@@ -534,8 +534,8 @@
       "Người tham gia giao thông đường bộ ở phía trước và phía sau người điều khiển phải dừng lại; người tham gia giao thông đường bộ ở phía bên phải và phía bên trái người điều khiển được đi tất cả các hướng."
     ],
     "correctIndex": 3,
-    "explanation": "Hiệu lệnh CSGT giơ tay thẳng đứng: tất cả các hướng đều phải dừng lại, trừ những xe đã đi vào bên trong khu vực giao nhau được phép đi tiếp.",
-    "tip": "Giơ thẳng đứng: TẤT CẢ DỪNG (trừ xe đã lỡ vào trong ngã tư).",
+    "explanation": "Hiệu lệnh CSGT giơ hai tay dang ngang: phía trước và phía sau CSGT phải dừng lại; phía bên phải và bên trái CSGT được đi tất cả các hướng.",
+    "tip": "Dang ngang: Trước & Sau DỪNG, Phải & Trái ĐI mọi hướng.",
     "image": "./images/questions_600/q_36.png",
     "imageAlt": "Hình minh họa câu 36"
   },
@@ -961,8 +961,8 @@
       "Chở tối đa hai người phía sau khi chở người bệnh đi cấp cứu, áp giải người có hành vi vi phạm pháp luật, trẻ em dưới 12 tuổi và người già yếu hoặc người khuyết tật."
     ],
     "correctIndex": 0,
-    "explanation": "[Câu điểm liệt] Không được buông cả hai tay, kéo/đẩy xe khác, hoặc dùng chân chống/vật khác quệt xuống đường khi xe đang chạy.",
-    "tip": "Chọn nhóm hành vi nguy hiểm 'buông hai tay, kéo đẩy, quệt chân chống' (ý 1)."
+    "explanation": "[Câu điểm liệt] Cấm buông cả hai tay, đứng/nằm điều khiển xe, hoặc dùng chân chống/vật khác quệt xuống đường khi xe đang chạy.",
+    "tip": "Buông hai tay, đứng nằm trên xe, quệt chân chống -> hành vi cấm (ý 1)."
   },
   {
     "id": 65,
@@ -2489,7 +2489,7 @@
     "id": 165,
     "chapterId": 1,
     "isCritical": true,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Người điều khiển phương tiện tham gia giao thông đường bộ phải quan sát, giảm tốc độ hoặc dừng lại để bảo đảm an toàn trong các trường hợp nào dưới đây?",
     "options": [
       "Tại nơi có vạch kẻ đường hoặc báo hiệu khác dành cho người đi bộ hoặc tại nơi mà người đi bộ, xe lăn của người khuyết tật đang qua đường.",
@@ -2498,8 +2498,8 @@
       "Cả ba ý trên."
     ],
     "correctIndex": 3,
-    "explanation": "Phải quan sát, giảm tốc độ hoặc dừng lại khi gặp báo hiệu nguy hiểm, tầm nhìn hạn chế, cầu cống hẹp, vật nuôi trên đường hoặc điểm dừng xe có khách lên xuống.",
-    "tip": "Tất cả các tình huống tiềm ẩn rủi ro -> 'Cả ba ý trên'."
+    "explanation": "[Câu điểm liệt] Người điều khiển phương tiện phải quan sát, giảm tốc độ hoặc dừng lại bảo đảm an toàn tại nơi dành cho người đi bộ/xe lăn, nơi giao nhau cùng mức với đường bộ/đường sắt, đường hẹp đèo dốc, khu vực trường học, bệnh viện, chợ, khu vực thi công hoặc hiện trường tai nạn.",
+    "tip": "Tất cả 3 nhóm tình huống nguy hiểm cần giảm tốc/dừng lại -> chọn \"Cả ba ý trên\"."
   },
   {
     "id": 166,
@@ -2675,7 +2675,7 @@
     "chapterId": 1,
     "isCritical": false,
     "inHangA": false,
-    "question": "Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như như thế nào?",
+    "question": "Việc lưu hành xe ô tô của người nước ngoài đăng ký tại nước ngoài có tay lái ở bên phải tham gia giao thông tại Việt Nam, xe cơ giới nước ngoài do người nước ngoài đưa vào Việt Nam du lịch được quy định như thế nào?",
     "options": [
       "Phải chấp hành quy định của pháp luật về trật tự, an toàn giao thông đường bộ của Việt Nam. Trường hợp điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác thì áp dụng theo điều ước quốc tế đó.",
       "Tham gia giao thông đúng trong phạm vi, tuyến đường, thời gian đã được cơ quan có thẩm quyền của Việt Nam cấp phép.",
@@ -2724,10 +2724,10 @@
     "options": [
       "Xe cứu hộ giao thông đường bộ phải có dấu hiệu nhận diện, niêm yết thông tin trên xe, gắn thiết bị giám sát hành trình và thiết bị ghi nhận hình ảnh người lái xe.",
       "Phải tuân thủ quy định của pháp luật về khối lượng hàng hóa chuyên chở của xe cứu hộ và khối lượng của xe được cứu hộ ghi trên Chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường.",
-      "Cả hai ý trên. NĂNG PHÒNG CHÁY, CHỮA CHÁY VÀ CỨU HỘ, CỨU NẠN"
+      "Cả hai ý trên."
     ],
     "correctIndex": 2,
-    "explanation": "Đáp án đúng là phương án 3: \"Cả hai ý trên. NĂNG PHÒNG CHÁY, CHỮA CHÁY VÀ CỨU HỘ, CỨU NẠN\".",
+    "explanation": "Đáp án đúng là phương án 3: \"Cả hai ý trên.\".",
     "tip": "Đọc kỹ từ khóa trong câu hỏi và đối chiếu quy định Luật TTATGTĐB 2024."
   },
   {
@@ -4581,12 +4581,14 @@
     "inHangA": false,
     "question": "Biển nào cấm các loại xe cơ giới đi vào, trừ xe máy hai bánh, xe gắn máy và các loại xe ưu tiên theo quy định?",
     "options": [
-      "Biển 1.                                    3. Biển 1 và biển 3.",
-      "Biển 2.                                    4. Cả ba biển."
+      "Biển 1.",
+      "Biển 2.",
+      "Biển 1 và biển 3.",
+      "Cả ba biển."
     ],
     "correctIndex": 0,
-    "explanation": "Đáp án đúng là phương án 1: \"Biển 1.                                    3. Biển 1 và biển 3.\".",
-    "tip": "Quan sát kỹ hình dáng, màu sắc và ý nghĩa nhóm biển báo (Cấm / Nguy hiểm / Hiệu lệnh / Chỉ dẫn).",
+    "explanation": "Biển 1 (P.103a - Cấm xe ô tô) cấm tất cả các loại xe cơ giới kể cả mô tô 3 bánh đi qua, trừ xe mô tô hai bánh, xe gắn máy và các xe ưu tiên theo quy định.",
+    "tip": "Biển P.103a (hình ô tô con gạch chéo đỏ) cấm xe cơ giới trừ xe máy 2 bánh -> Biển 1.",
     "image": "./images/questions_600/q_301.png",
     "imageAlt": "Hình minh họa câu 301"
   },
@@ -4597,12 +4599,14 @@
     "inHangA": false,
     "question": "Biển nào cấm xe ô tô tải?",
     "options": [
-      "Cả ba biển.                          3. Biển 1 và biển 3.",
-      "Biển 2 và biển 3.                 4. Biển 1 và biển 2."
+      "Cả ba biển.",
+      "Biển 2 và biển 3.",
+      "Biển 1 và biển 3.",
+      "Biển 1 và biển 2."
     ],
-    "correctIndex": 1,
-    "explanation": "Đáp án đúng là phương án 2: \"Biển 2 và biển 3.                 4. Biển 1 và biển 2.\".",
-    "tip": "Quan sát kỹ hình dáng, màu sắc và ý nghĩa nhóm biển báo (Cấm / Nguy hiểm / Hiệu lệnh / Chỉ dẫn).",
+    "correctIndex": 3,
+    "explanation": "Biển 1 (P.103a) cấm ô tô (cấm nhỏ thì cấm lớn nên cấm cả ô tô tải); Biển 2 (P.107) cấm ô tô khách và ô tô tải; Biển 3 (P.108) chỉ cấm kéo rơ-moóc. Do đó Biển 1 và biển 2 cấm xe ô tô tải.",
+    "tip": "Cấm nhỏ = cấm lớn (P.103a cấm cả tải) + P.107 cấm trực tiếp tải -> Biển 1 và biển 2 (ý 4).",
     "image": "./images/questions_600/q_302.png",
     "imageAlt": "Hình minh họa câu 302"
   },
@@ -4662,7 +4666,7 @@
     "id": 306,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": false,
+    "inHangA": true,
     "question": "Biển nào báo hiệu cấm xe mô tô hai bánh đi vào?",
     "options": [
       "Biển 1.",
@@ -4670,8 +4674,8 @@
       "Biển 3."
     ],
     "correctIndex": 0,
-    "explanation": "Đáp án đúng là phương án 1: \"Biển 1.\".",
-    "tip": "Quan sát kỹ hình dáng, màu sắc và ý nghĩa nhóm biển báo (Cấm / Nguy hiểm / Hiệu lệnh / Chỉ dẫn).",
+    "explanation": "Biển 1 (P.104) vẽ hình người lái mô tô hai bánh bị gạch chéo đỏ -> báo hiệu cấm xe mô tô đi vào.",
+    "tip": "Biển có hình xe máy bị gạch đỏ là Biển 1.",
     "image": "./images/questions_600/q_306.png",
     "imageAlt": "Hình minh họa câu 306"
   },
@@ -5148,7 +5152,7 @@
     "id": 334,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Đường cấm súc vật vận tải hàng hóa.",
@@ -5156,8 +5160,8 @@
       "Đường cấm súc vật vận tải hàng hóa hoặc hành khách dù kéo xe hay chở trên lưng đi qua."
     ],
     "correctIndex": 2,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển P.140 (hình con vật kéo xe bị gạch đỏ) báo đường cấm súc vật vận tải hàng hóa hoặc hành khách dù kéo xe hay chở trên lưng đi qua.",
+    "tip": "Biển cấm súc vật kéo/thồ áp dụng cho cả chở hàng hóa lẫn hành khách -> ý 3.",
     "image": "./images/questions_600/q_334.png",
     "imageAlt": "Hình minh họa câu 334"
   },
@@ -5172,8 +5176,8 @@
       "Tốc độ tối thiểu cho phép về ban đêm cho các phương tiện là 70 km/h."
     ],
     "correctIndex": 0,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển P.127b quy định tốc độ tối đa cho phép về ban đêm là 70 km/h trong khung giờ ghi trên biển phụ (22:00 - 5:00).",
+    "tip": "Biển nền đen có chữ 'ĐÊM 70' = Tốc độ TỐI ĐA về ban đêm.",
     "image": "./images/questions_600/q_335.png",
     "imageAlt": "Hình minh họa câu 335"
   },
@@ -5298,7 +5302,7 @@
     "id": 343,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển nào cấm máy kéo?",
     "options": [
       "Biển 1 và biển 2.",
@@ -5307,8 +5311,8 @@
       "Cả ba biển."
     ],
     "correctIndex": 2,
-    "explanation": "Biển 1 (P.104) cấm xe mô tô; Biển 2 (P.106a) cấm ô tô tải (hiệu lực cấm cả máy kéo và xe máy chuyên dùng); Biển 3 (P.108) cấm máy kéo/xe kéo rơ moóc. Vì vậy cả Biển 2 và Biển 3 đều cấm máy kéo.",
-    "tip": "Biển cấm ô tô tải (P.106a) cũng cấm luôn máy kéo -> chọn Biển 2 và 3.",
+    "explanation": "Biển 1 (P.108) cấm xe kéo rơ-moóc; Biển 2 (P.107a) cấm trực tiếp máy kéo; Biển 3 (P.106a) cấm ô tô tải (cấm nhỏ thì cấm lớn nên cấm cả máy kéo). Vì vậy Biển 2 và biển 3 đều cấm máy kéo.",
+    "tip": "P.107a cấm máy kéo + P.106a cấm ô tô tải (cấm luôn máy kéo) -> Biển 2 và biển 3.",
     "image": "./images/questions_600/q_343.png",
     "imageAlt": "Hình minh họa câu 343"
   },
@@ -5356,8 +5360,8 @@
       "Hướng trái và phải không cấm xe cơ giới."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển chính P.105 (cấm ô tô và mô tô) kết hợp biển phụ S.503d (mũi tên chỉ hai hướng trái & phải) nghĩa là cấm các loại xe cơ giới và xe mô tô rẽ về bên trái và bên phải.",
+    "tip": "Nhìn biển phụ mũi tên 2 bên trái/phải -> chọn 'đi về bên trái và bên phải' (ý 2).",
     "image": "./images/questions_600/q_346.png",
     "imageAlt": "Hình minh họa câu 346"
   },
@@ -5451,11 +5455,13 @@
     "inHangA": false,
     "question": "Biển nào báo hiệu chiều dài đoạn đường phải giữ cự ly tối thiểu giữa hai xe?",
     "options": [
-      "Biển 1.                   2. Biển 2.                   3. Cả hai biển."
+      "Biển 1.",
+      "Biển 2.",
+      "Cả hai biển."
     ],
     "correctIndex": 0,
-    "explanation": "Đáp án đúng là phương án 1: \"Biển 1.                   2. Biển 2.                   3. Cả hai biển.\".",
-    "tip": "Quan sát kỹ hình dáng, màu sắc và ý nghĩa nhóm biển báo (Cấm / Nguy hiểm / Hiệu lệnh / Chỉ dẫn).",
+    "explanation": "Biển 1 kết hợp biển phụ S.501 (có hai mũi tên chỉ lên hai bên \"800m\") báo hiệu chiều dài đoạn đường phải giữ cự ly tối thiểu 8 m; Biển 2 dùng biển phụ S.502 (không có mũi tên) báo khoảng cách 200 m đến nơi bắt đầu hiệu lực.",
+    "tip": "Biển phụ có 2 mũi tên lên = Chiều dài đoạn đường (Biển 1).",
     "image": "./images/questions_600/q_352.png",
     "imageAlt": "Hình minh họa câu 352"
   },
@@ -5488,8 +5494,8 @@
       "Được phép đỗ xe và dừng xe theo hướng bên phải."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển P.130 (nền xanh gạch chéo chữ X đỏ) là Cấm dừng và đỗ xe; biển phụ mũi tên chỉ sang phải (S.503a) quy định phạm vi cấm nằm về hướng bên phải biển.",
+    "tip": "Gạch chữ X = Cấm DỪNG & ĐỖ; mũi tên sang phải = hướng bên phải (ý 2).",
     "image": "./images/questions_600/q_354.png",
     "imageAlt": "Hình minh họa câu 354"
   },
@@ -5545,7 +5551,7 @@
     "id": 358,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển này có ý nghĩa như thế nào?",
     "options": [
       "Cấm ô tô buýt.",
@@ -5553,8 +5559,8 @@
       "Cấm xe ô tô con."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển tròn viền đỏ vẽ hình xe khách bị gạch chéo đỏ (P.107a/cấm xe khách) báo hiệu đường cấm xe ô tô khách đi qua.",
+    "tip": "Phân biệt rõ biển cấm xe khách (ý 2) với biển cấm xe buýt.",
     "image": "./images/questions_600/q_358.png",
     "imageAlt": "Hình minh họa câu 358"
   },
@@ -5562,7 +5568,7 @@
     "id": 359,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển này có ý nghĩa như thế nào?",
     "options": [
       "Hạn chế chiều cao của xe và hàng.",
@@ -5570,8 +5576,8 @@
       "Hạn chế chiều dài của xe và hàng."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển P.118 (hai mũi tên chỉ ngang hướng vào nhau kèm trị số mét) báo hiệu hạn chế chiều ngang của xe và hàng.",
+    "tip": "Hai tam giác chỉ vào theo phương ngang = Hạn chế chiều ngang (ý 2).",
     "image": "./images/questions_600/q_359.png",
     "imageAlt": "Hình minh họa câu 359"
   },
@@ -5612,15 +5618,17 @@
     "id": 362,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": false,
-    "question": "Biển nào báo hiệu hạn chế tốc độ của phương tiện không vượt quá trị số ghi trên biển? 1 2",
+    "inHangA": true,
+    "question": "Biển nào báo hiệu hạn chế tốc độ của phương tiện không vượt quá trị số ghi trên biển?",
     "options": [
       "Biển 1.",
       "Biển 2."
     ],
     "correctIndex": 1,
-    "explanation": "Đáp án đúng là phương án 2: \"Biển 2.\".",
-    "tip": "Quan sát kỹ hình dáng, màu sắc và ý nghĩa nhóm biển báo (Cấm / Nguy hiểm / Hiệu lệnh / Chỉ dẫn)."
+    "explanation": "Biển 1 (R.306 - tròn xanh chữ trắng) quy định tốc độ TỐI THIỂU; Biển 2 (P.127 - tròn trắng viền đỏ) hạn chế tốc độ TỐI ĐA không được vượt quá 50 km/h.",
+    "tip": "Không vượt quá (tối đa) = biển viền ĐỎ (Biển 2).",
+    "image": "./images/questions_600/q_362.png",
+    "imageAlt": "Biển 1 xanh ghi 60 (tốc độ tối thiểu), Biển 2 đỏ ghi 50 (tốc độ tối đa)"
   },
   {
     "id": 363,
@@ -5683,8 +5691,8 @@
       "Báo hiệu tốc độ tối thiểu cho phép các xe cơ giới chạy."
     ],
     "correctIndex": 1,
-    "explanation": "Biển nền xanh có nhánh rẽ kèm ô bàn cờ đỏ-trắng và ghi '300 m' là biển chỉ dẫn khoảng cách đến làn đường cứu nạn (làn thoát xe khẩn cấp cho xe mất phanh trên đèo dốc).",
-    "tip": "Ô bàn cờ đỏ-trắng trên nhánh rẽ = Làn đường cứu nạn (ý 1).",
+    "explanation": "Biển R.306 (biển hiệu lệnh, nền xanh số trắng 60) báo hiệu tốc độ TỐI THIỂU cho phép các xe cơ giới chạy (không được chạy chậm hơn 60 km/h).",
+    "tip": "Nền XANH số trắng = Tốc độ TỐI THIỂU (ý 2).",
     "image": "./images/questions_600/q_366.png",
     "imageAlt": "Hình minh họa câu 366"
   },
@@ -5973,7 +5981,7 @@
     "id": 383,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển nào báo hiệu \"Giao nhau với đường ưu tiên\"?",
     "options": [
       "Biển 1 và biển 3.",
@@ -5981,8 +5989,8 @@
       "Biển 3."
     ],
     "correctIndex": 1,
-    "explanation": "Biển 3 (W.208) là biển tam giác cân đỉnh chúc xuống dưới (tam giác ngược) báo hiệu 'Giao nhau với đường ưu tiên' (phải nhường đường).",
-    "tip": "Tam giác lộn ngược duy nhất trong bộ biển = Giao với đường ưu tiên (Biển 3).",
+    "explanation": "Biển 1 (W.207a) là giao nhau với đường không ưu tiên; Biển 2 (W.208 - tam giác cân đỉnh chúc xuống) là biển \"Giao nhau với đường ưu tiên\" (phải nhường đường); Biển 3 (I.401) là bắt đầu đường ưu tiên.",
+    "tip": "Tam giác ngược duy nhất = Giao nhau với đường ưu tiên -> Biển 2.",
     "image": "./images/questions_600/q_383.png",
     "imageAlt": "Hình minh họa câu 383"
   },
@@ -6061,7 +6069,7 @@
     "id": 388,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển nào báo hiệu \"Giao nhau với đường không ưu tiên\"?",
     "options": [
       "Biển 1.",
@@ -6069,8 +6077,8 @@
       "Biển 3."
     ],
     "correctIndex": 1,
-    "explanation": "Biển 1 (W.207a) vẽ mũi tên thẳng to cắt ngang vạch nhỏ là biển 'Giao nhau với đường không ưu tiên'.",
-    "tip": "Mũi tên to đâm thẳng trong tam giác vàng = Biển 1.",
+    "explanation": "Biển 1 (W.205a) là giao nhau cùng cấp; Biển 2 (W.207a - mũi tên to thẳng cắt vạch nhỏ) báo hiệu \"Giao nhau với đường không ưu tiên\"; Biển 3 (W.208) là giao nhau với đường ưu tiên.",
+    "tip": "Mũi tên to đâm thẳng cắt nhánh nhỏ = Giao với đường không ưu tiên -> Biển 2.",
     "image": "./images/questions_600/q_388.png",
     "imageAlt": "Hình minh họa câu 388"
   },
@@ -6130,7 +6138,7 @@
     "id": 392,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển nào báo hiệu \"Đường đôi\"?",
     "options": [
       "Biển 1.",
@@ -6138,8 +6146,8 @@
       "Biển 3."
     ],
     "correctIndex": 1,
-    "explanation": "Biển 3 (W.235) vẽ hai mũi tên đi hai bên và có dải phân cách đen ở đầu trên -> báo hiệu sắp đến đoạn 'Đường đôi' (có dải phân cách giữa).",
-    "tip": "Đầu dải phân cách ở TRÊN (hai mũi tên tách ra/đi vào đoạn đôi) = Đường đôi (Biển 3).",
+    "explanation": "Biển 1 (I.406) là được ưu tiên qua đường hẹp; Biển 2 (W.235 - dải phân cách nằm phía trên) báo hiệu bắt đầu \"Đường đôi\"; Biển 3 (W.236 - dải phân cách nằm phía dưới) báo hiệu kết thúc đường đôi.",
+    "tip": "Đầu dải phân cách ở TRÊN (\"Ly ngửa\") = Bắt đầu đường đôi -> Biển 2.",
     "image": "./images/questions_600/q_392.png",
     "imageAlt": "Hình minh họa câu 392"
   },
@@ -6189,8 +6197,8 @@
       "Biển 3."
     ],
     "correctIndex": 0,
-    "explanation": "Biển 2 (W.234) có 2 mũi tên nằm ngang ngược chiều báo hiệu giao nhau với đường hai chiều; Biển 1 (W.204) là báo hiệu đang đi trên đường hai chiều.",
-    "tip": "Giao VỚI đường hai chiều (cắt ngang) = mũi tên nằm NGANG (Biển 2).",
+    "explanation": "Biển 1 (W.234) vẽ hai mũi tên nằm ngang ngược chiều nhau báo hiệu sắp 'Giao nhau với đường hai chiều'.",
+    "tip": "Hai mũi tên nằm NGANG ngược chiều = Giao với đường hai chiều (Biển 1).",
     "image": "./images/questions_600/q_395.png",
     "imageAlt": "Hình minh họa câu 395"
   },
@@ -6198,7 +6206,7 @@
     "id": 396,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển nào báo hiệu \"Đường hai chiều\"?",
     "options": [
       "Biển 1.",
@@ -6206,8 +6214,8 @@
       "Biển 3."
     ],
     "correctIndex": 1,
-    "explanation": "Biển 1 (W.204) hai mũi tên đen ngược chiều song song trong tam giác vàng báo hiệu 'Đường hai chiều'. Biển 2 và 3 áp dụng cho đoạn đường hẹp.",
-    "tip": "Tam giác vàng có 2 mũi tên lên-xuống = Đường hai chiều (Biển 1).",
+    "explanation": "Biển 1 (W.205a) là giao nhau đường cùng cấp; Biển 2 (W.204 - hai mũi tên đứng song song ngược chiều) báo hiệu \"Đường hai chiều\"; Biển 3 (W.236) là kết thúc đường đôi.",
+    "tip": "Hai mũi tên ĐỨNG ngược chiều nhau = Đường hai chiều -> Biển 2.",
     "image": "./images/questions_600/q_396.png",
     "imageAlt": "Hình minh họa câu 396"
   },
@@ -6556,15 +6564,15 @@
     "id": 417,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Chỗ ngoặt nguy hiểm có nguy cơ lật xe bên phải khi đường cong vòng sang trái.",
       "Chỗ ngoặt nguy hiểm có nguy cơ lật xe bên trái khi đường cong vòng sang phải."
     ],
     "correctIndex": 0,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển W.245/cảnh báo chỗ ngoặt nguy hiểm vòng sang trái với hình xe nghiêng về bên phải báo hiệu nguy cơ lật xe bên phải khi đường cong vòng sang trái.",
+    "tip": "Nhìn hướng mũi tên cong sang TRÁI -> lực ly tâm dễ gây lật xe về bên PHẢI (ý 1).",
     "image": "./images/questions_600/q_417.png",
     "imageAlt": "Hình minh họa câu 417"
   },
@@ -6572,7 +6580,7 @@
     "id": 418,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Báo trước đoạn đường có gió ngang.",
@@ -6580,8 +6588,8 @@
       "Báo trước sắp đến bến phà."
     ],
     "correctIndex": 2,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển W.213 vẽ hình chiếc phà chở xe qua sông báo trước sắp đến bến phà.",
+    "tip": "Hình tàu/phà chở ô tô trên mặt nước = Sắp đến bến phà (ý 3).",
     "image": "./images/questions_600/q_418.png",
     "imageAlt": "Hình minh họa câu 418"
   },
@@ -6605,15 +6613,15 @@
     "id": 420,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Báo hiệu đường có ổ gà, lồi lõm.",
       "Báo hiệu đường có gồ giảm tốc phía trước."
     ],
     "correctIndex": 1,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển W.221b vẽ một gờ nổi lên duy nhất báo hiệu phía trước có gờ giảm tốc trên mặt đường.",
+    "tip": "Khẩu quyết \"1 gờ – 2 gà\": 1 cục nhô lên = Gờ giảm tốc (ý 2).",
     "image": "./images/questions_600/q_420.png",
     "imageAlt": "Hình minh họa câu 420"
   },
@@ -6621,7 +6629,7 @@
     "id": 421,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo dưới đây có ý nghĩa như thế nào?",
     "options": [
       "Để báo trước gần tới đoạn đường có hiện tượng đất đá từ trên ta luy dương sụt lở bất ngờ gây nguy hiểm cho xe cộ và người đi đường.",
@@ -6629,8 +6637,8 @@
       "Để cảnh báo những đoạn nền đường yếu, đoạn đường đang theo dõi lún mà việc vận hành xe ở tốc độ cao có thể gây nguy hiểm."
     ],
     "correctIndex": 2,
-    "explanation": "Biển nền xanh có nhánh rẽ kèm ô bàn cờ đỏ-trắng và ghi '300 m' là biển chỉ dẫn khoảng cách đến làn đường cứu nạn (làn thoát xe khẩn cấp cho xe mất phanh trên đèo dốc).",
-    "tip": "Ô bàn cờ đỏ-trắng trên nhánh rẽ = Làn đường cứu nạn (ý 1).",
+    "explanation": "Biển báo cảnh báo đoạn nền đường yếu, đang theo dõi lún mà việc vận hành xe ở tốc độ cao có thể gây nguy hiểm.",
+    "tip": "Biển cảnh báo nền đường yếu / theo dõi lún -> ý 3.",
     "image": "./images/questions_600/q_421.png",
     "imageAlt": "Hình minh họa câu 421"
   },
@@ -6655,7 +6663,7 @@
     "id": 423,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Để báo trước gần tới đoạn đường có hiện tượng đất đá từ trên ta luy dương sụt lở bất ngờ gây nguy hiểm cho xe cộ và người đi đường.",
@@ -6663,8 +6671,8 @@
       "Để cảnh báo những đoạn nền đường yếu, đoạn đường đang theo dõi lún mà việc vận hành xe ở tốc độ cao có thể gây nguy hiểm."
     ],
     "correctIndex": 1,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển W.223/W.222a (hình bánh xe làm văng đá sỏi) báo trước nơi có kết cấu mặt đường rời rạc, khi xe đi qua làm đá sỏi văng lên gây nguy hiểm.",
+    "tip": "Hình bánh xe bắn đá sỏi = Mặt đường rời rạc, đá sỏi văng lên (ý 2).",
     "image": "./images/questions_600/q_423.png",
     "imageAlt": "Hình minh họa câu 423"
   },
@@ -6688,15 +6696,15 @@
     "id": 425,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển báo này có ý nghĩa như thế nào?",
     "options": [
       "Báo hiệu khu vực nguy hiểm thường xuyên có sét đánh.",
       "Báo hiệu khu vực có đường dây điện cắt ngang phía trên tuyến đường."
     ],
     "correctIndex": 1,
-    "explanation": "Biển W.221b trong nhóm báo hiệu đường gồ ghề, ổ gà, lồi lõm cảnh báo mặt đường phía trước có ổ gà, lồi lõm gây xóc nảy, người lái xe cần giảm tốc độ.",
-    "tip": "Câu 186 theo bộ đáp án chính thức chọn 'Báo hiệu đường có ổ gà, lồi lõm' (ý 1).",
+    "explanation": "Biển W.239b (hình tia sét trong tam giác cảnh báo kèm dây điện phía trên) báo hiệu khu vực có đường dây điện cắt ngang phía trên tuyến đường.",
+    "tip": "Tia điện phía trên = Đường dây điện cắt ngang phía trên tuyến đường (ý 2).",
     "image": "./images/questions_600/q_425.png",
     "imageAlt": "Hình minh họa câu 425"
   },
@@ -6794,8 +6802,8 @@
       "Chỉ hướng đường phải theo."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển R.411 ('Hướng đi trên mỗi làn đường phải theo') báo hiệu cho người lái xe biết số lượng làn đường và hướng đi quy định trên từng làn.",
+    "tip": "Biển xanh có nhiều mũi tên chia làn bởi vạch đứt = R.411 (ý 2).",
     "image": "./images/questions_600/q_431.png",
     "imageAlt": "Hình minh họa câu 431"
   },
@@ -7040,8 +7048,8 @@
       "Biển chỉ dẫn khu vực đỗ xe trên các tuyến đường đối ngoại."
     ],
     "correctIndex": 0,
-    "explanation": "Biển số 1 (hình chữ nhật xanh ghi 'QUỐC LỘ 1 - HÀ NỘI - QUỐC LỘ 6') là biển chỉ dẫn báo hiệu 'Cầu vượt liên thông'.",
-    "tip": "Biển 1 báo hiệu 'Cầu vượt liên thông' (ý 3).",
+    "explanation": "Biển 1 (S.508 / DP.131a khu vực) có chữ ZONE, hình cấm đỗ xe kèm giờ 6:00 - 18:00 bị gạch chéo đen -> chỉ dẫn hết hiệu lực cấm đỗ xe theo giờ trong khu vực.",
+    "tip": "Biển số 1 có khung giờ '6:00 - 18:00' -> hết cấm đỗ xe theo giờ (ý 1).",
     "image": "./images/questions_600/q_445.png",
     "imageAlt": "Hình minh họa câu 445"
   },
@@ -7373,7 +7381,7 @@
     "id": 465,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển này có ý nghĩa như thế nào?",
     "options": [
       "Chỉ dẫn sắp đến vị trí nhập làn xe.",
@@ -7381,8 +7389,8 @@
       "Chỉ dẫn vị trí nhập làn cách trạm thu phí 250 m."
     ],
     "correctIndex": 1,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển chỉ dẫn IE.454/lối nhập làn trên đường cao tốc có ghi trị số \"250 m\" chỉ dẫn vị trí nhập làn xe cách 250 m.",
+    "tip": "Đọc trực tiếp trị số khoảng cách 250 m trên biển nhập làn -> ý 2.",
     "image": "./images/questions_600/q_465.png",
     "imageAlt": "Hình minh họa câu 465"
   },
@@ -7407,7 +7415,7 @@
     "id": 467,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển này có ý nghĩa như thế nào?",
     "options": [
       "Bắt đầu đường cao tốc.",
@@ -7416,8 +7424,8 @@
       "Ý 1 và ý 3."
     ],
     "correctIndex": 3,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển nền xanh lá cây (IE.452) có biểu tượng đường cao tốc, mã tuyến CT.01 TP.HCM – Trung Lương cùng hai biển tốc độ tối đa 100 km/h và tối thiểu 60 km/h báo hiệu bắt đầu đường cao tốc, tên/ký hiệu tuyến và giới hạn tốc độ tối đa – tối thiểu.",
+    "tip": "Biển nền xanh cao tốc ghi đủ tên tuyến + tốc độ tối đa/tối thiểu -> chọn \"Ý 1 và ý 3\".",
     "image": "./images/questions_600/q_467.png",
     "imageAlt": "Hình minh họa câu 467"
   },
@@ -7442,7 +7450,7 @@
     "id": 469,
     "chapterId": 5,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Biển này có ý nghĩa như thế nào?",
     "options": [
       "Chỉ dẫn đến trạm kiểm tra tải trọng xe.",
@@ -7450,8 +7458,8 @@
       "Chỉ dẫn khoảng cách đến trạm kiểm tra tải trọng xe cách 750 m."
     ],
     "correctIndex": 2,
-    "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "explanation": "Biển chỉ dẫn có biểu tượng cân tải trọng kèm chữ số \"750 m\" chỉ dẫn khoảng cách đến trạm kiểm tra tải trọng xe cách 750 m.",
+    "tip": "Đọc trực tiếp khoảng cách 750 m đến trạm kiểm tra tải trọng xe -> ý 3.",
     "image": "./images/questions_600/q_469.png",
     "imageAlt": "Hình minh họa câu 469"
   },
@@ -7552,7 +7560,9 @@
     ],
     "correctIndex": 1,
     "explanation": "Biển mũi tên đen lớn trên nền vàng là biển chỉ dẫn hướng rẽ, đặt ở đoạn đường cong có bán kính cong nhỏ để nhắc người lái xe chuẩn bị chuyển hướng.",
-    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2)."
+    "tip": "Mũi tên đen nền vàng lớn = Chỉ dẫn hướng rẽ đường cong gấp (ý 2).",
+    "image": "./images/questions_600/q_475.png",
+    "imageAlt": "Biển mũi tên đen nền vàng W.247 / chỉ dẫn hướng rẽ đường cong nguy hiểm"
   },
   {
     "id": 476,
@@ -7719,7 +7729,7 @@
     "options": [
       "Vị trí dừng xe của các phương tiện vận tải hành khách công cộng.",
       "Báo cho người điều khiển được dừng phương tiện trong phạm vi phần mặt đường có bố trí vạch để tránh ùn tắc giao thông.",
-      "Dùng để xác định vị trí giữa các phương tiện trên đường. TÌNH HUỐNG GIAO THÔNG"
+      "Dùng để xác định vị trí giữa các phương tiện trên đường."
     ],
     "correctIndex": 0,
     "explanation": "Đáp án đúng là phương án 1: \"Vị trí dừng xe của các phương tiện vận tải hành khách công cộng.\".",
@@ -7757,8 +7767,8 @@
       "Xe mô tô, xe khách, xe tải, xe con."
     ],
     "correctIndex": 1,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Bước 1 (Nhất chớm): Xe tải đã vào trong giao lộ đi trước. Bước 2 (Tam đường): Xe mô tô đi trên đường ưu tiên (có biển W.207) đi tiếp. Bước 3 (Tứ hướng): Xe khách đi thẳng trước xe con rẽ trái.",
+    "tip": "Thứ tự: Xe tải (đã vào giao lộ) -> Xe mô tô (đường ưu tiên) -> Xe khách (đi thẳng) -> Xe con (rẽ trái).",
     "image": "./images/questions_600/q_487.png",
     "imageAlt": "Hình minh họa câu 487"
   },
@@ -7766,7 +7776,7 @@
     "id": 488,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
     "options": [
       "Xe công an đi làm nhiệm vụ khẩn cấp, xe con, xe tải, xe khách.",
@@ -7775,8 +7785,8 @@
       "Xe con, xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách."
     ],
     "correctIndex": 0,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Bước 1 (Nhì ưu): Xe công an đang phát tín hiệu ưu tiên đi đầu tiên. Bước 2 (Tam đường): Xe con đi trên đường ưu tiên (biển W.207a) đi thứ hai. Bước 3 (Ngũ hướng): Trên đường không ưu tiên (W.208), xe tải đi thẳng đi trước xe khách rẽ trái -> Xe công an, xe con, xe tải, xe khách.",
+    "tip": "Công an ưu tiên (1) -> Xe con trên đường ưu tiên (2) -> Tải đi thẳng (3) -> Khách rẽ trái (4).",
     "image": "./images/questions_600/q_488.png",
     "imageAlt": "Hình minh họa câu 488"
   },
@@ -7784,7 +7794,7 @@
     "id": 489,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
     "options": [
       "Xe tải, xe công an đi làm nhiệm vụ khẩn cấp, xe khách, xe con.",
@@ -7793,8 +7803,8 @@
       "Xe công an đi làm nhiệm vụ khẩn cấp, xe tải, xe khách, xe con."
     ],
     "correctIndex": 3,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Bước 1 (Nhì ưu): Xe công an đi làm nhiệm vụ khẩn cấp đi đầu tiên. Bước 2 (Tam đường): Xe tải đi trên nhánh đường ưu tiên (biển I.401 + biển phụ S.506b) đi thứ hai. Bước 3: Trên đường không ưu tiên, xe khách đi thẳng đi trước xe con rẽ trái -> Xe công an, xe tải, xe khách, xe con.",
+    "tip": "Công an ưu tiên (1) -> Xe tải trên đường ưu tiên (2) -> Khách đi thẳng (3) -> Xe con rẽ trái (4).",
     "image": "./images/questions_600/q_489.png",
     "imageAlt": "Hình minh họa câu 489"
   },
@@ -7811,8 +7821,8 @@
       "Xe con, xe mô tô, xe tải."
     ],
     "correctIndex": 2,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Ngã tư đồng cấp không vòng xuyến -> xét quy tắc 'bên phải không vướng': Xe mô tô bên phải trống đi trước -> tiếp đến xe con bên phải trống -> cuối cùng là xe tải.",
+    "tip": "Ngã tư đồng cấp: bên phải xe nào trống xe đó đi trước (Mô tô -> Xe con -> Xe tải).",
     "image": "./images/questions_600/q_490.png",
     "imageAlt": "Hình minh họa câu 490"
   },
@@ -7893,8 +7903,8 @@
       "Xe cứu thương đi làm nhiệm vụ cấp cứu."
     ],
     "correctIndex": 1,
-    "explanation": "Xe mô tô đi trên đường có biển báo hiệu đường ưu tiên (giao với đường không ưu tiên); xe con gặp biển tam giác ngược phải nhường đường -> Xe mô tô được đi trước.",
-    "tip": "Mô tô trên đường ưu tiên -> Xe mô tô đi trước.",
+    "explanation": "Áp dụng 'Nhì ưu': Xe cứu thương đang phát tín hiệu ưu tiên đi làm nhiệm vụ cấp cứu luôn được quyền đi trước xe mô tô.",
+    "tip": "Xe ưu tiên (Cứu thương) luôn đi trước mọi xe (trừ xe đã chớm vào giao lộ).",
     "image": "./images/questions_600/q_495.png",
     "imageAlt": "Hình minh họa câu 495"
   },
@@ -7935,15 +7945,15 @@
     "id": 498,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Xe nào được quyền đi trước trong trường hợp này?",
     "options": [
       "Xe công an đi làm nhiệm vụ khẩn cấp.",
       "Xe chữa cháy đi làm nhiệm vụ chữa cháy."
     ],
     "correctIndex": 1,
-    "explanation": "Xe mô tô đi trên đường có biển báo hiệu đường ưu tiên (giao với đường không ưu tiên); xe con gặp biển tam giác ngược phải nhường đường -> Xe mô tô được đi trước.",
-    "tip": "Mô tô trên đường ưu tiên -> Xe mô tô đi trước.",
+    "explanation": "Theo thứ tự xe ưu tiên (\"Hỏa – Quân – Công – Thương\"), xe chữa cháy đi làm nhiệm vụ chữa cháy được quyền đi trước xe công an.",
+    "tip": "Khẩu quyết \"Hỏa – Quân – Công – Thương\": Chữa cháy luôn đi trước Công an (ý 2).",
     "image": "./images/questions_600/q_498.png",
     "imageAlt": "Hình minh họa câu 498"
   },
@@ -8044,8 +8054,8 @@
       "Xe mô tô, xe tải, xe con, xe khách."
     ],
     "correctIndex": 2,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Theo quy tắc 'nhường bên trái' tại vòng xuyến: Xe mô tô có đường bên trái thông thoáng (đã/sắp thoát) đi trước, lần lượt đến xe tải -> xe khách -> xe con.",
+    "tip": "Vòng xuyến: nhớ thứ tự 'Mô tô -> Tải -> Khách -> Con' (ý 3).",
     "image": "./images/questions_600/q_504.png",
     "imageAlt": "Hình minh họa câu 504"
   },
@@ -8114,8 +8124,8 @@
       "Chỉ xe tải vi phạm."
     ],
     "correctIndex": 0,
-    "explanation": "Xe tải đỗ bên trái ngược chiều đường; xe con và xe mô tô đỗ đè lên vạch trắng dành cho người đi bộ qua đường. Vậy cả ba xe đều vi phạm.",
-    "tip": "Đỗ ngược chiều + đè vạch đi bộ -> Cả ba xe vi phạm.",
+    "explanation": "Biển P.130 (Cấm dừng và đỗ xe) gắn biển phụ S.503c có mũi tên chỉ cả phía trước và phía sau mặt biển, nên cả xe tải (trước biển) và xe mô tô (sau biển) đều vi phạm.",
+    "tip": "Thấy mũi tên 2 chiều dưới biển cấm dừng/đỗ -> Cả hai xe vi phạm.",
     "image": "./images/questions_600/q_508.png",
     "imageAlt": "Hình minh họa câu 508"
   },
@@ -8264,8 +8274,8 @@
       "Xe mô tô."
     ],
     "correctIndex": 1,
-    "explanation": "Xe mô tô đi trên đường có biển báo hiệu đường ưu tiên (giao với đường không ưu tiên); xe con gặp biển tam giác ngược phải nhường đường -> Xe mô tô được đi trước.",
-    "tip": "Mô tô trên đường ưu tiên -> Xe mô tô đi trước.",
+    "explanation": "Cả xe mô tô và xe con đều gặp đèn xanh. Theo quy tắc ưu tiên hướng rẽ tại nơi giao nhau đồng cấp: xe rẽ phải (xe mô tô) được đi trước xe rẽ trái (xe con).",
+    "tip": "Cùng đèn xanh: Rẽ phải -> Đi thẳng -> Rẽ trái (Xe mô tô đi trước).",
     "image": "./images/questions_600/q_517.png",
     "imageAlt": "Hình minh họa câu 517"
   },
@@ -8547,7 +8557,7 @@
     "id": 534,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Theo hướng mũi tên, thứ tự các xe đi như thế nào là đúng quy tắc giao thông?",
     "options": [
       "Xe khách và xe tải, xe con.",
@@ -8555,8 +8565,8 @@
       "Xe con, xe khách, xe tải."
     ],
     "correctIndex": 0,
-    "explanation": "Xe mô tô + xe đạp đang đi trên đường ưu tiên nên đi trước. Giữa hai xe trên đường không ưu tiên: xe con (A) đi thẳng đi trước xe con (B) rẽ trái.",
-    "tip": "Đường ưu tiên đi trước (Mô tô + Xe đạp) -> Xe con (A) đi thẳng -> Xe con (B) rẽ trái.",
+    "explanation": "Ngã ba giao nhau cùng cấp: xe khách và xe tải đều rẽ phải (hướng đi không giao cắt nhau và được ưu tiên theo hướng rẽ) nên cùng đi trước; xe con rẽ trái đi sau cùng.",
+    "tip": "Cùng cấp: xe khách và xe tải rẽ phải đi trước, xe con rẽ trái đi sau cùng (ý 1).",
     "image": "./images/questions_600/q_534.png",
     "imageAlt": "Hình minh họa câu 534"
   },
@@ -8710,8 +8720,8 @@
       "Xe khách (A), xe mô tô (D)."
     ],
     "correctIndex": 0,
-    "explanation": "Quan sát biển phân làn: Xe con (E) đi vào làn dành cho xe mô tô và xe mô tô (D) đi vào làn dành cho xe ô tô -> xe con (E) và xe mô tô (D) vi phạm.",
-    "tip": "Nhìn xe đi nhầm làn: Xe con (E) + Xe mô tô (D) -> ý 3.",
+    "explanation": "Biển phân làn quy định 2 làn trái cho ô tô, làn phải cho mô tô/xe máy: Xe con (E) đi vào làn mô tô và xe mô tô (C) đi vào làn ô tô nên vi phạm.",
+    "tip": "Soi chữ cái trên từng xe sai làn: E (xe con trong làn xe máy) và C (mô tô trong làn ô tô).",
     "image": "./images/questions_600/q_543.png",
     "imageAlt": "Hình minh họa câu 543"
   },
@@ -8892,7 +8902,7 @@
     "inHangA": false,
     "question": "Trong hình dưới, những xe nào chấp hành quy tắc giao thông?",
     "options": [
-      "Xe tải ( D), xe con (B).",
+      "Xe tải (D), xe con (B).",
       "Xe con (A), xe con (C), xe con (E), xe buýt (G).",
       "Xe con (A), xe con (B), xe tải (D)."
     ],
@@ -9000,8 +9010,8 @@
       "Xe con, xe tải."
     ],
     "correctIndex": 1,
-    "explanation": "Xe con đi đúng hướng mũi tên đèn xanh; xe khách và xe tải đi sai hướng mũi tên/vượt đèn đỏ -> Xe khách, xe tải vi phạm.",
-    "tip": "Xe con đúng, còn lại Khách & Tải vi phạm -> ý 3.",
+    "explanation": "Xe con đi đúng làn và hướng mũi tên xanh. Xe tải đi không đúng hướng mũi tên cho phép theo đèn tín hiệu -> Xe tải vi phạm.",
+    "tip": "Xe tải đi sai đèn mũi tên -> Xe tải vi phạm.",
     "image": "./images/questions_600/q_560.png",
     "imageAlt": "Hình minh họa câu 560"
   },
@@ -9017,8 +9027,8 @@
       "Xe khách, xe tải."
     ],
     "correctIndex": 2,
-    "explanation": "Xe con rẽ phải đúng hướng mũi tên đèn xanh; còn xe khách, xe tải và xe mô tô đều đi sai hướng mũi tên hoặc vượt đèn đỏ.",
-    "tip": "Chỉ xe con đúng -> 3 xe còn lại (Xe khách, xe tải, xe mô tô) vi phạm.",
+    "explanation": "Xe con đi đúng hướng mũi tên đèn xanh; xe khách và xe tải đi sai hướng mũi tên/vượt đèn đỏ -> Xe khách, xe tải vi phạm.",
+    "tip": "Xe con đúng, còn lại Khách & Tải vi phạm -> ý 3.",
     "image": "./images/questions_600/q_561.png",
     "imageAlt": "Hình minh họa câu 561"
   },
@@ -9026,7 +9036,7 @@
     "id": 562,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Các xe đi theo hướng mũi tên, xe nào vi phạm quy tắc giao thông?",
     "options": [
       "Xe con, xe tải, xe khách.",
@@ -9035,8 +9045,8 @@
       "Cả bốn xe."
     ],
     "correctIndex": 1,
-    "explanation": "Xe con đi đúng hướng mũi tên đèn xanh; xe khách và xe tải đi sai hướng mũi tên/vượt đèn đỏ -> Xe khách, xe tải vi phạm.",
-    "tip": "Xe con đúng, còn lại Khách & Tải vi phạm -> ý 3.",
+    "explanation": "Quan sát đèn mũi tên: làn giữa đèn ĐỎ cấm đi thẳng, làn trái/phải đèn XANH cho rẽ. Xe con rẽ phải theo mũi tên xanh nên đi đúng; xe tải, xe khách và xe mô tô đều đi thẳng sai hướng/vượt đèn đỏ nên vi phạm.",
+    "tip": "Chỉ xe con rẽ phải đúng đèn xanh -> 3 xe còn lại (Xe tải, xe khách, xe mô tô) vi phạm (ý 2).",
     "image": "./images/questions_600/q_562.png",
     "imageAlt": "Hình minh họa câu 562"
   },
@@ -9044,7 +9054,7 @@
     "id": 563,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Các xe đi theo hướng mũi tên, xe nào vi phạm quy tắc giao thông?",
     "options": [
       "Xe khách, xe tải.",
@@ -9053,8 +9063,8 @@
       "Xe khách, xe tải, xe con."
     ],
     "correctIndex": 0,
-    "explanation": "Xe con đi đúng hướng mũi tên đèn xanh; xe khách và xe tải đi sai hướng mũi tên/vượt đèn đỏ -> Xe khách, xe tải vi phạm.",
-    "tip": "Xe con đúng, còn lại Khách & Tải vi phạm -> ý 3.",
+    "explanation": "Quan sát đèn tín hiệu mũi tên theo làn: xe khách và xe tải đi không đúng hướng mũi tên cho phép / vượt đèn đỏ nên vi phạm quy tắc giao thông.",
+    "tip": "Xe khách và xe tải đi sai hiệu lệnh đèn mũi tên -> chọn \"Xe khách, xe tải.\" (ý 1).",
     "image": "./images/questions_600/q_563.png",
     "imageAlt": "Hình minh họa câu 563"
   },
@@ -9097,17 +9107,17 @@
     "id": 566,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Trong hình dưới, những xe nào vi phạm quy tắc giao thông?",
     "options": [
       "Xe con (A), xe con (B), xe tải (D).",
       "Xe tải (D), xe con (E), xe buýt (G).",
-      "Xe tải ( D), xe con (B).",
+      "Xe tải (D), xe con (B).",
       "Xe con (B), xe con (C)."
     ],
     "correctIndex": 2,
-    "explanation": "Quan sát biển phân làn: Xe con (E) đi vào làn dành cho xe mô tô và xe mô tô (D) đi vào làn dành cho xe ô tô -> xe con (E) và xe mô tô (D) vi phạm.",
-    "tip": "Nhìn xe đi nhầm làn: Xe con (E) + Xe mô tô (D) -> ý 3.",
+    "explanation": "Xe con (B) chạy đè lên vạch kép màu vàng nét liền phân chia hai chiều xe chạy; xe tải (D) đi vào làn đường dành riêng cho xe buýt (có vạch liền và chữ XE BUÝT) -> Xe tải (D) và xe con (B) vi phạm.",
+    "tip": "Soi xe đè vạch liền vàng (B) và xe tải vào làn XE BUÝT (D) -> ý 3.",
     "image": "./images/questions_600/q_566.png",
     "imageAlt": "Hình minh họa câu 566"
   },
@@ -9123,8 +9133,8 @@
       "Xe mô tô, xe con, xe của bạn."
     ],
     "correctIndex": 2,
-    "explanation": "Xe đạp đang đi gần nhất và bên phải hướng chuyển; tiếp theo là xe mô tô bên phải tới; xe của bạn rẽ trái/nhường bên phải nên đi sau cùng -> Xe đạp, xe mô tô, xe của bạn.",
-    "tip": "Xe của bạn rẽ trái đi cuối cùng -> 'Xe đạp, xe mô tô, xe của bạn' (ý 3).",
+    "explanation": "Xe của bạn gặp biển W.208 (nhường đường ưu tiên) nên đi sau cùng. Trên đường ưu tiên, xe mô tô đi thẳng đi trước xe con rẽ trái -> Thứ tự: Xe mô tô, xe con, xe của bạn.",
+    "tip": "Có biển tam giác ngược -> xe của bạn đi CUỐI CÙNG (ý 3).",
     "image": "./images/questions_600/q_567.png",
     "imageAlt": "Hình minh họa câu 567"
   },
@@ -9140,8 +9150,8 @@
       "Xe mô tô, xe con, xe của bạn."
     ],
     "correctIndex": 1,
-    "explanation": "Xe đạp đang đi gần nhất và bên phải hướng chuyển; tiếp theo là xe mô tô bên phải tới; xe của bạn rẽ trái/nhường bên phải nên đi sau cùng -> Xe đạp, xe mô tô, xe của bạn.",
-    "tip": "Xe của bạn rẽ trái đi cuối cùng -> 'Xe đạp, xe mô tô, xe của bạn' (ý 3).",
+    "explanation": "Cả xe con và xe của bạn đều trên đường ưu tiên (nhưng xe con ở bên phải xe của bạn theo hướng đường ưu tiên nên đi trước); xe mô tô trên đường nhánh nhường -> Xe con, xe của bạn, xe mô tô.",
+    "tip": "Xe con bên phải đường ưu tiên -> Xe của bạn -> Xe mô tô (ý 2).",
     "image": "./images/questions_600/q_568.png",
     "imageAlt": "Hình minh họa câu 568"
   },
@@ -9404,7 +9414,7 @@
     "id": 584,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
     "options": [
       "Xe của bạn, xe tải, xe con.",
@@ -9413,8 +9423,8 @@
       "Xe của bạn, xe con, xe tải."
     ],
     "correctIndex": 3,
-    "explanation": "Xe đạp đang đi gần nhất và bên phải hướng chuyển; tiếp theo là xe mô tô bên phải tới; xe của bạn rẽ trái/nhường bên phải nên đi sau cùng -> Xe đạp, xe mô tô, xe của bạn.",
-    "tip": "Xe của bạn rẽ trái đi cuối cùng -> 'Xe đạp, xe mô tô, xe của bạn' (ý 3).",
+    "explanation": "Theo biển I.401 kèm biển phụ S.506b, đường ưu tiên rẽ sang trái nên xe của bạn đang trên đường ưu tiên được đi đầu tiên. Trên đường không ưu tiên, xe con đi thẳng có đường bên phải không vướng đi trước xe tải -> Xe của bạn, xe con, xe tải.",
+    "tip": "Biển phụ nét đậm rẽ trái = xe của bạn trên đường ưu tiên đi trước -> ý 4.",
     "image": "./images/questions_600/q_584.png",
     "imageAlt": "Hình minh họa câu 584"
   },
@@ -9487,7 +9497,7 @@
     "id": 589,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
     "options": [
       "Xe con, xe tải, xe của bạn.",
@@ -9495,8 +9505,8 @@
       "Xe tải, xe của bạn, xe con."
     ],
     "correctIndex": 1,
-    "explanation": "Xe đạp đang đi gần nhất và bên phải hướng chuyển; tiếp theo là xe mô tô bên phải tới; xe của bạn rẽ trái/nhường bên phải nên đi sau cùng -> Xe đạp, xe mô tô, xe của bạn.",
-    "tip": "Xe của bạn rẽ trái đi cuối cùng -> 'Xe đạp, xe mô tô, xe của bạn' (ý 3).",
+    "explanation": "Ngã tư đồng cấp không có biển báo: xe tải đi thẳng có bên phải trống đi đầu tiên; tiếp đến xe con ở bên phải xe của bạn đi thẳng đi thứ hai; xe của bạn rẽ trái phải nhường cả hai xe nên đi cuối cùng.",
+    "tip": "Cùng cấp: xe tải đi thẳng (1) -> xe con bên phải đi thẳng (2) -> xe bạn rẽ trái sau cùng (ý 2).",
     "image": "./images/questions_600/q_589.png",
     "imageAlt": "Hình minh họa câu 589"
   },
@@ -9554,7 +9564,7 @@
     "id": 593,
     "chapterId": 6,
     "isCritical": false,
-    "inHangA": true,
+    "inHangA": false,
     "question": "Các xe đi theo thứ tự nào là đúng quy tắc giao thông đường bộ?",
     "options": [
       "Xe tải, xe đạp, xe của bạn.",
@@ -9562,8 +9572,8 @@
       "Xe của bạn, xe tải, xe đạp."
     ],
     "correctIndex": 2,
-    "explanation": "Xe đạp đang đi gần nhất và bên phải hướng chuyển; tiếp theo là xe mô tô bên phải tới; xe của bạn rẽ trái/nhường bên phải nên đi sau cùng -> Xe đạp, xe mô tô, xe của bạn.",
-    "tip": "Xe của bạn rẽ trái đi cuối cùng -> 'Xe đạp, xe mô tô, xe của bạn' (ý 3).",
+    "explanation": "Tại nơi giao nhau đồng cấp: xe của bạn đi thẳng và có phía bên phải trống nên đi đầu tiên; tiếp theo là xe tải đi thẳng; xe đạp rẽ trái / quay đầu đi sau cùng -> Xe của bạn, xe tải, xe đạp.",
+    "tip": "Xe bạn đi thẳng, bên phải trống -> đi đầu tiên: Xe của bạn, xe tải, xe đạp (ý 3).",
     "image": "./images/questions_600/q_593.png",
     "imageAlt": "Hình minh họa câu 593"
   },

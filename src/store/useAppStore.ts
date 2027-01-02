@@ -40,7 +40,14 @@ const VALID_IDS_600 = new Set(QUESTIONS_600.map((q) => q.id));
 const safeLocalStorage: StateStorage = {
   getItem: (name) => {
     try {
-      return window.localStorage.getItem(name);
+      const raw = window.localStorage.getItem(name);
+      if (raw === null) return null;
+      // Validate JSON envelope so corrupted/truncated localStorage never throws during Zustand hydration
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return null;
+      }
+      return raw;
     } catch {
       return null;
     }
@@ -213,6 +220,20 @@ export const useAppStore = create<AppState>()(
       storage: createJSONStorage(() => safeLocalStorage),
       migrate: (persistedState, version) =>
         migratePersistedState(persistedState, version, VALID_IDS_250, VALID_IDS_600),
+      // Always sanitize hydrated state even when stored version === STORE_PERSIST_VERSION
+      // (Zustand skips `migrate` on same-version payloads, which could otherwise inject corrupted fields).
+      merge: (persistedState, currentState) => {
+        const sanitized = migratePersistedState(
+          persistedState,
+          STORE_PERSIST_VERSION,
+          VALID_IDS_250,
+          VALID_IDS_600,
+        );
+        return {
+          ...currentState,
+          ...sanitized,
+        };
+      },
       partialize: (state): PersistedData => ({
         answers: state.answers,
         wrongCounts: state.wrongCounts,

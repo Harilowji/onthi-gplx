@@ -30,9 +30,26 @@ const GROUP_BADGE: Record<SignGroup, string> = {
 };
 
 const normalizeQuestionText = (s: string) =>
-  s.toLowerCase().replace(/[\s.,;:!?]+/g, ' ').trim();
+  s.normalize('NFC').toLowerCase().replace(/[\s.,;:!?'"“”()-]+/g, ' ').trim();
 
-// Precompute normalized question-text -> ID index for O(1) cross-bank lookup
+// Known phrasing-variant pairs between moto250 and oto600 (identical visual question, slightly different wording)
+const EXPLICIT_250_TO_600_ID: Record<number, number> = {
+  129: 306,
+  238: 543,
+  244: 561,
+};
+
+// Precompute exact 1-to-1 question fingerprint (prompt + options + correctIndex) -> oto600 ID
+// so generic prompts like "Biển này có ý nghĩa như thế nào?" map to the exact counterpart without colliding.
+const QUESTION_600_ID_BY_FINGERPRINT: Map<string, number> = (() => {
+  const map = new Map<string, number>();
+  for (const q of QUESTIONS_600) {
+    const key = `${normalizeQuestionText(q.question)}||${q.options.map(normalizeQuestionText).join('|')}||${q.correctIndex}`;
+    if (!map.has(key)) map.set(key, q.id);
+  }
+  return map;
+})();
+
 const QUESTION_600_ID_BY_TEXT: Map<string, number> = (() => {
   const map = new Map<string, number>();
   for (const q of QUESTIONS_600) {
@@ -46,9 +63,15 @@ function getRelatedIdsForBank(sign: TrafficSign, bank: 'moto250' | 'oto600'): nu
   if (bank !== 'oto600') return sign.relatedQuestionIds;
   const mapped: number[] = [];
   for (const oldId of sign.relatedQuestionIds) {
-    const oldQ = QUESTION_BY_ID_250[oldId];
-    if (!oldQ) continue;
-    const matchId = QUESTION_600_ID_BY_TEXT.get(normalizeQuestionText(oldQ.question));
+    let matchId: number | undefined = EXPLICIT_250_TO_600_ID[oldId];
+    if (matchId === undefined) {
+      const oldQ = QUESTION_BY_ID_250[oldId];
+      if (!oldQ) continue;
+      const fp = `${normalizeQuestionText(oldQ.question)}||${oldQ.options.map(normalizeQuestionText).join('|')}||${oldQ.correctIndex}`;
+      matchId =
+        QUESTION_600_ID_BY_FINGERPRINT.get(fp) ??
+        QUESTION_600_ID_BY_TEXT.get(normalizeQuestionText(oldQ.question));
+    }
     if (matchId !== undefined && !mapped.includes(matchId)) {
       mapped.push(matchId);
     }
@@ -75,8 +98,8 @@ function SignImage({
 
   useEffect(() => {
     const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setStatus('loaded');
+    if (img && img.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
     } else {
       setStatus('loading');
     }

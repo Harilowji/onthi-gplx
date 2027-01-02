@@ -302,3 +302,43 @@ test('summarizeCriticalFailures distinguishes unanswered vs wrongly chosen criti
   assert.match(mixed.detailText, /Câu 3 \(#19\)/);
   assert.match(mixed.detailText, /Câu 12 \(#44\) \(Chưa làm\)/);
 });
+
+test('migratePersistedState safely sanitizes severely corrupted same-version (v2) payloads', () => {
+  const corruptedV2 = {
+    answers: null,
+    wrongCounts: 'not-an-object',
+    bookmarks: 'corrupted-string',
+    answers600: [1, 2, 3],
+    wrongCounts600: { 1: -5, 2: 'bad' },
+    bookmarks600: [null, 'abc', 100, 99999],
+    examHistory: { broken: true },
+    settings: {
+      theme: 'neon-pink',
+      licenseClass: 'HACKED',
+      cheatSheetFontScale: Number.NaN,
+      autoAdvanceOnCorrect: 'yes',
+    },
+  };
+
+  const safe = migratePersistedState(corruptedV2, 2, VALID_250, VALID_600);
+  assert.deepEqual(safe.answers, {});
+  assert.deepEqual(safe.wrongCounts, {});
+  assert.deepEqual(safe.bookmarks, []);
+  assert.deepEqual(safe.answers600, {});
+  assert.deepEqual(safe.wrongCounts600, {});
+  assert.deepEqual(safe.bookmarks600, [100]);
+  assert.deepEqual(safe.examHistory, []);
+  assert.equal(safe.settings.theme, 'dark');
+  assert.equal(safe.settings.licenseClass, 'A');
+  assert.equal(safe.settings.cheatSheetFontScale, 100);
+  assert.equal(safe.settings.autoAdvanceOnCorrect, true);
+  assert.equal(safe.settings.showKeyboardHints, true);
+
+  // Also test null / primitive / array top-level payloads
+  for (const bad of [null, undefined, 'raw-string', 42, [1, 2, 3]]) {
+    const recovered = migratePersistedState(bad, 2, VALID_250, VALID_600);
+    assert.deepEqual(recovered.answers, {});
+    assert.deepEqual(recovered.examHistory, []);
+    assert.equal(recovered.settings.licenseClass, 'A');
+  }
+});

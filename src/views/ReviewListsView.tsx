@@ -26,8 +26,13 @@ export const ReviewListsView: React.FC<ReviewListsViewProps> = ({ kind }) => {
     if (prevBankRef.current !== bank) {
       prevBankRef.current = bank;
       setDisplayedWrongIds(liveWrongIds);
+      return;
     }
-  }, [bank, liveWrongIds]);
+    // If all answers were cleared (e.g. via Reset Progress in Settings), clear the snapshot too
+    if (Object.keys(answers).length === 0 && displayedWrongIds.length > 0) {
+      setDisplayedWrongIds([]);
+    }
+  }, [bank, liveWrongIds, answers, displayedWrongIds.length]);
 
   const listQuestions = useMemo(() => {
     if (kind === 'current-wrong') {
